@@ -1,0 +1,191 @@
+WEBVTT
+
+00:00:11.991 --> 00:00:12.930
+The decline throttle.
+
+00:00:14.620 --> 00:00:16.540
+At the checkout, a card is refused.
+
+00:00:17.137 --> 00:00:19.143
+Usually that no comes from the card's bank.
+
+00:00:19.569 --> 00:00:20.551
+Sometimes it comes from us:
+
+00:00:20.935 --> 00:00:22.599
+our own order system stops the try,
+
+00:00:22.983 --> 00:00:24.305
+and nothing is sent to the bank.
+
+00:00:24.817 --> 00:00:26.140
+That is the decline throttle.
+
+00:00:29.280 --> 00:00:30.347
+Why refuse a card ourselves?
+
+00:00:31.200 --> 00:00:31.900
+Card testing.
+
+00:00:32.437 --> 00:00:33.760
+In autumn twenty twenty-six,
+
+00:00:34.144 --> 00:00:35.978
+a script placed more than thirty-two
+
+00:00:36.064 --> 00:00:37.728
+thousand attack orders in the United
+
+00:00:37.899 --> 00:00:39.264
+States in under six weeks,
+
+00:00:39.820 --> 00:00:41.782
+each fake identity trying again about
+
+00:00:41.910 --> 00:00:44.171
+every ten seconds, to learn which card
+
+00:00:44.215 --> 00:00:44.915
+numbers worked.
+
+00:00:48.209 --> 00:00:48.909
+The rule:
+
+00:00:49.147 --> 00:00:51.195
+too many card refusals on one account
+
+00:00:51.323 --> 00:00:53.201
+within an hour, and that account's next
+
+00:00:53.371 --> 00:00:54.566
+card tries stop with us.
+
+00:00:55.078 --> 00:00:56.187
+The count runs down by itself,
+
+00:00:56.913 --> 00:00:58.235
+so the pause clears by itself.
+
+00:01:01.673 --> 00:01:03.422
+It first paused a try on the evening
+
+00:01:03.593 --> 00:01:04.745
+of the twenty-ninth of October.
+
+00:01:05.171 --> 00:01:07.390
+In under an hour it stopped two hundred
+
+00:01:07.475 --> 00:01:09.353
+and forty-seven tries on two hundred and
+
+00:01:09.395 --> 00:01:12.126
+eighteen accounts, none classed as a real customer.
+
+00:01:15.349 --> 00:01:16.330
+It is not free.
+
+00:01:16.885 --> 00:01:18.208
+Since the attack went quiet,
+
+00:01:18.634 --> 00:01:20.768
+it has paused about one account a day
+
+00:01:20.896 --> 00:01:22.133
+with no sign of the attack:
+
+00:01:22.602 --> 00:01:24.608
+twenty-two accounts in twenty-five days,
+
+00:01:25.120 --> 00:01:26.357
+to the twenty-sixth of November.
+
+00:01:26.696 --> 00:01:28.914
+Each had already been refused again and
+
+00:01:28.957 --> 00:01:30.194
+again before we stepped in.
+
+00:01:33.685 --> 00:01:35.348
+Our server answers with an ordinary
+
+00:01:35.477 --> 00:01:37.397
+decline, and no charge is made.
+
+00:01:37.866 --> 00:01:38.566
+Waiting works:
+
+00:01:39.061 --> 00:01:40.511
+the pause lifts within the hour.
+
+00:01:41.023 --> 00:01:42.901
+A second card on the same account does not.
+
+00:01:43.285 --> 00:01:45.290
+And the throttle has no reset for one
+
+00:01:45.375 --> 00:01:46.075
+account's pause.
+
+00:01:49.238 --> 00:01:49.938
+What does it count?
+
+00:01:50.475 --> 00:01:52.352
+Card tries a customer makes at checkout in
+
+00:01:52.395 --> 00:01:54.486
+the United States, with a typed card or
+
+00:01:54.528 --> 00:01:55.228
+a saved one.
+
+00:01:55.552 --> 00:01:57.088
+The scheduled rebills of a subscription
+
+00:01:57.344 --> 00:01:59.051
+are never counted and never paused.
+
+00:02:02.358 --> 00:02:04.705
+For a single account, one override exists:
+
+00:02:05.259 --> 00:02:05.959
+the allow list.
+
+00:02:06.369 --> 00:02:07.990
+An account on it is still counted,
+
+00:02:08.417 --> 00:02:09.117
+but never paused.
+
+00:02:09.569 --> 00:02:11.232
+At the last read, on the second of
+
+00:02:11.275 --> 00:02:12.555
+November, it was empty.
+
+00:02:12.848 --> 00:02:14.597
+Six customers, checked by hand,
+
+00:02:14.981 --> 00:02:16.645
+were approved for it two days later;
+
+00:02:17.029 --> 00:02:18.352
+no record shows them added,
+
+00:02:18.651 --> 00:02:20.272
+and more are waiting on a decision.
+
+00:02:22.834 --> 00:02:23.772
+The decline throttle:
+
+00:02:24.114 --> 00:02:26.332
+our own no, for up to an hour.
+
+00:02:26.972 --> 00:02:28.722
+It turned away hundreds of the script's
+
+00:02:28.764 --> 00:02:30.556
+tries, starting on its first evening,
+
+00:02:31.026 --> 00:02:33.772
+and every account it pauses is logged.
+

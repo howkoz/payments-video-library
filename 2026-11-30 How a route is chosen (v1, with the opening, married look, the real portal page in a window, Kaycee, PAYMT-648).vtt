@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:11.906 --> 00:00:13.954
+How a route is chosen, by design.
+
+00:00:16.106 --> 00:00:18.196
+One card payment, and several processor
+
+00:00:18.410 --> 00:00:19.306
+accounts that could take it.
+
+00:00:19.690 --> 00:00:20.501
+Which one gets it?
+
+00:00:20.927 --> 00:00:21.823
+There is a written order:
+
+00:00:22.335 --> 00:00:24.383
+cost first, then where the order ships,
+
+00:00:24.895 --> 00:00:26.986
+then who started it, then the card's range.
+
+00:00:27.455 --> 00:00:29.077
+And under all of it, approval.
+
+00:00:32.341 --> 00:00:33.706
+Today, nothing chooses.
+
+00:00:34.346 --> 00:00:36.181
+The processor follows the path the calling
+
+00:00:36.351 --> 00:00:38.655
+system uses, and moving a market needs a
+
+00:00:38.698 --> 00:00:39.637
+developer and a release.
+
+00:00:40.319 --> 00:00:42.623
+Cost, the card's range and the approval
+
+00:00:42.751 --> 00:00:44.202
+history never reach the decision.
+
+00:00:47.550 --> 00:00:48.574
+In the orchestrator's design,
+
+00:00:49.171 --> 00:00:50.366
+fixed rules come first.
+
+00:00:50.921 --> 00:00:52.841
+A payment that cannot work is refused.
+
+00:00:53.481 --> 00:00:55.315
+Each payment goes to the account built for
+
+00:00:55.358 --> 00:00:56.058
+its source:
+
+00:00:56.211 --> 00:00:58.217
+web, phone order, or rebill.
+
+00:00:58.555 --> 00:01:00.517
+And a rebill returns to the processor that
+
+00:01:00.560 --> 00:01:02.139
+took the subscription's first payment.
+
+00:01:04.325 --> 00:01:05.135
+The account matters.
+
+00:01:05.605 --> 00:01:06.885
+In two European markets,
+
+00:01:07.482 --> 00:01:09.658
+subscription sign-ups approved ninety-five
+
+00:01:09.743 --> 00:01:11.365
+times in a hundred on the web account,
+
+00:01:11.663 --> 00:01:13.839
+and only half the time on the phone-order account.
+
+00:01:17.150 --> 00:01:18.686
+Then the ladder, as designed.
+
+00:01:19.326 --> 00:01:20.691
+Among the accounts still allowed,
+
+00:01:21.075 --> 00:01:22.099
+the cheapest ranks first.
+
+00:01:22.654 --> 00:01:24.190
+But the comparison is made on this
+
+00:01:24.318 --> 00:01:25.299
+payment's own slice:
+
+00:01:25.683 --> 00:01:27.560
+its ship-to state, its source,
+
+00:01:28.030 --> 00:01:28.730
+its card range.
+
+00:01:29.134 --> 00:01:29.834
+The aim:
+
+00:01:30.030 --> 00:01:31.950
+no single average hides a state,
+
+00:01:32.334 --> 00:01:33.034
+or a bank.
+
+00:01:36.204 --> 00:01:38.593
+And by design, approval is the floor.
+
+00:01:39.148 --> 00:01:40.982
+The cheapest account never wins if its
+
+00:01:41.110 --> 00:01:42.817
+approval on that slice is under the floor.
+
+00:01:43.500 --> 00:01:45.419
+The floor is the market's middle approval
+
+00:01:45.676 --> 00:01:47.510
+over thirty days, less five points.
+
+00:01:48.060 --> 00:01:50.278
+A slice with too few payments falls back
+
+00:01:50.364 --> 00:01:51.815
+one level, and says so.
+
+00:01:55.211 --> 00:01:55.936
+Where does it stand?
+
+00:01:56.619 --> 00:01:57.643
+The order is written down.
+
+00:01:58.112 --> 00:02:00.501
+In test mode, the engine checks its rules
+
+00:02:00.715 --> 00:02:02.891
+top to bottom, and can split payments by
+
+00:02:02.933 --> 00:02:03.633
+a fixed share.
+
+00:02:03.948 --> 00:02:05.142
+It can test six things:
+
+00:02:05.868 --> 00:02:08.001
+none is cost, state or card range.
+
+00:02:08.769 --> 00:02:10.689
+No real shopper's payment runs through it yet.
+
+00:02:14.206 --> 00:02:15.144
+Next comes parity:
+
+00:02:15.443 --> 00:02:18.003
+in shadow, the new engine must agree with
+
+00:02:18.088 --> 00:02:20.307
+today's decisions ninety-nine times in a
+
+00:02:20.350 --> 00:02:21.544
+hundred, for ten days.
+
+00:02:21.928 --> 00:02:23.848
+Only after that gate can the ladder be
+
+00:02:23.891 --> 00:02:24.591
+switched on.
+
+00:02:24.701 --> 00:02:26.109
+Replayed on October's orders,
+
+00:02:26.578 --> 00:02:28.498
+the state and card range step adds about
+
+00:02:28.541 --> 00:02:29.821
+a thousand approved orders,
+
+00:02:30.248 --> 00:02:31.400
+most of them in the United States:
+
+00:02:31.826 --> 00:02:34.131
+a replay on paper, not a real result.
+
+00:02:36.637 --> 00:02:37.789
+How a route will be chosen,
+
+00:02:38.215 --> 00:02:38.915
+by design:
+
+00:02:39.239 --> 00:02:41.415
+fixed rules first, then the cheapest
+
+00:02:41.543 --> 00:02:42.909
+account on the payment's own slice,
+
+00:02:43.293 --> 00:02:45.357
+and never below the approval floor.
+
