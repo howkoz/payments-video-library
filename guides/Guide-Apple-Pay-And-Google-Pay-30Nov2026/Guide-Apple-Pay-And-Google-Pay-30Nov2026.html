@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Pay And Google Pay</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+.warn ul,.now ul{margin:6px 0 0;padding-left:22px}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+</style></head><body><div class="wrap">
+
+<h1>Apple Pay and Google Pay</h1>
+<p class="sub">How a phone wallet payment works for our customers, and where we see it. For Customer Service. Every number says which payments it counts, and its dates.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-Apple-Pay-And-Google-Pay-01Dec2026.mp4">Watch this guide as a 4-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 326" role="img" aria-label="Apple Pay in United States dollars, 1 Jan to 31 Oct 2026: at checkout 39,785 of 42,958 approved (92.6%), rebills on a stored token 26,217 of 39,335 (66.7%).">
+ <rect x="0" y="0" width="920" height="326" rx="14" fill="#ffffff"/>
+ <defs><marker id="f0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Apple Pay in United States dollars: approved tries</text>
+<rect x="20" y="52" width="430" height="200" rx="14" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<rect x="44" y="76" width="56" height="96" rx="10" fill="#0f766e"/><rect x="50" y="88" width="44" height="64" rx="4" fill="#ffffff" opacity="0.9"/><circle cx="72" cy="162" r="4" fill="#ffffff"/>
+<text x="124" y="98" font-size="19" font-weight="700" fill="#0f766e">At checkout</text>
+<text x="124" y="140" font-size="30" font-weight="700" fill="#1f2937">39,785 of 42,958</text>
+<text x="124" y="168" font-size="16" fill="#1f2937">approved (92.6%)</text>
+<text x="124" y="192" font-size="13" fill="#5b6b7d">the customer is there, paying now</text>
+<rect x="44" y="214" width="380" height="16" rx="8" fill="#e3e8ee"/><rect x="44" y="214" width="352" height="16" rx="8" fill="#0f766e"/>
+<rect x="470" y="52" width="430" height="200" rx="14" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+<rect x="494" y="76" width="56" height="96" rx="10" fill="#a16207"/><rect x="500" y="88" width="44" height="64" rx="4" fill="#ffffff" opacity="0.9"/><circle cx="522" cy="162" r="4" fill="#ffffff"/>
+<text x="574" y="98" font-size="19" font-weight="700" fill="#a16207">Rebill on a stored token</text>
+<text x="574" y="140" font-size="30" font-weight="700" fill="#1f2937">26,217 of 39,335</text>
+<text x="574" y="168" font-size="16" fill="#1f2937">approved (66.7%)</text>
+<text x="574" y="192" font-size="13" fill="#5b6b7d">nobody is there, we charge it</text>
+<rect x="494" y="214" width="380" height="16" rx="8" fill="#e3e8ee"/><rect x="494" y="214" width="253" height="16" rx="8" fill="#a16207"/>
+<text x="460" y="284" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Two different moments. Never use one number to answer the other.</text>
+<text x="460" y="308" text-anchor="middle" font-size="13" fill="#5b6b7d">Worldpay transaction export, payment tries, 1 Jan to 31 Oct 2026.</text>
+</svg>
+<p class="cap">Figure 1. Apple Pay in United States dollars, 1 January to 31 October 2026, payment tries. At checkout the customer is there. On a rebill, nobody is there.</p>
+</div>
+<div class="now"><b>Two moments, two numbers</b>
+<ul>
+ <li>At checkout, the customer pays now, with the phone.</li>
+ <li>On a rebill, we charge the wallet card saved on the subscription. Nobody is there.</li>
+ <li>Never use the checkout number to answer a rebill question. Never use the rebill number at checkout.</li>
+</ul></div>
+<h2>Part 1. What a phone wallet payment is</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="A wallet payment in four steps: the phone wallet keeps the card as a token, the customer approves with face or fingerprint, Worldpay gets the token, the card's bank decides. A typed card can get the bank's identity window: in Europe on a phone 2,457 of 11,205 never came back. Apple Pay asks for no bank window.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <defs><marker id="f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+<text x="20" y="28" font-size="18" font-weight="700" fill="#1f2937">A wallet payment in four steps</text>
+<rect x="20" y="40" width="200" height="104" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="120" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">1. Phone wallet</text>
+<text x="120" y="102" text-anchor="middle" font-size="14" fill="#1f2937">the card is kept</text>
+<text x="120" y="122" text-anchor="middle" font-size="14" fill="#1f2937">as a token</text>
+<path d="M222 92 L241 92" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f1)"/>
+<rect x="245" y="40" width="200" height="104" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="345" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">2. Approve</text>
+<text x="345" y="102" text-anchor="middle" font-size="14" fill="#1f2937">face, fingerprint</text>
+<text x="345" y="122" text-anchor="middle" font-size="14" fill="#1f2937">or passcode</text>
+<path d="M447 92 L466 92" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f1)"/>
+<rect x="470" y="40" width="200" height="104" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+<text x="570" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">3. Processor</text>
+<text x="570" y="102" text-anchor="middle" font-size="14" fill="#1f2937">Worldpay gets</text>
+<text x="570" y="122" text-anchor="middle" font-size="14" fill="#1f2937">the token</text>
+<path d="M672 92 L691 92" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f1)"/>
+<rect x="695" y="40" width="200" height="104" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+<text x="795" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">4. The card's bank</text>
+<text x="795" y="102" text-anchor="middle" font-size="14" fill="#1f2937">decides:</text>
+<text x="795" y="122" text-anchor="middle" font-size="14" fill="#1f2937">yes or no</text>
+<text x="20" y="172" font-size="13" fill="#5b6b7d">The shop never receives the card number. Steps 1 and 2: how wallets work in general, not measured by us.</text>
+<rect x="20" y="190" width="430" height="150" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+<text x="40" y="220" font-size="17" font-weight="700" fill="#b91c1c">A typed card</text>
+<text x="40" y="246" font-size="14" fill="#1f2937">The bank can open its identity window</text>
+<text x="40" y="266" font-size="14" fill="#1f2937">(3-D Secure) and wait for the cardholder.</text>
+<text x="40" y="296" font-size="15" font-weight="700" fill="#1f2937">Europe, on a phone: 2,457 of 11,205</text>
+<text x="40" y="318" font-size="13" fill="#1f2937">never came back (21.9%), 9 Sep to 16 Nov 2026.</text>
+<rect x="470" y="190" width="430" height="150" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="490" y="220" font-size="17" font-weight="700" fill="#0f766e">Apple Pay</text>
+<text x="490" y="246" font-size="14" fill="#1f2937">No bank window is asked for.</text>
+<text x="490" y="266" font-size="14" fill="#1f2937">The face or the fingerprint has already answered.</text>
+<text x="490" y="296" font-size="13" fill="#1f2937">Google Pay: a card kept only in the Google</text>
+<text x="490" y="316" font-size="13" fill="#1f2937">account can still get the bank's check.</text>
+</svg>
+<p class="cap">Figure 2. A wallet payment in four steps. A typed card can get the bank's identity window. An Apple Pay payment asks for none.</p>
+</div>
+<ul>
+ <li>A phone wallet is Apple Pay or Google Pay on the customer's phone.</li>
+ <li>The wallet keeps the card as a token. A token is a stand-in number that replaces the card number.</li>
+ <li>The customer approves the payment with a face, a fingerprint or the phone's passcode.</li>
+ <li>The token goes to our processor, Worldpay, and on to the card's bank. The shop never receives the card number.</li>
+</ul>
+<p class="note">The four lines above describe how the wallets work in general. We did not measure them.</p>
+<p>A wallet changes one more thing: the bank's identity window.</p>
+<ul>
+ <li>With a typed card, the card's bank can open its own window. It asks the cardholder to prove who they are. This check is 3-D Secure (3DS).</li>
+ <li>In Europe, shoppers on a phone never came back from that window 2,457 of 11,205 times (21.9%). On a computer: 136 of 1,542 (8.8%). Dates: 9 September to 16 November 2026.</li>
+ <li>An Apple Pay payment asks for no bank window. The face or the fingerprint has already answered.</li>
+ <li>A Google Pay card kept only in the customer's Google account, not on the phone, can still get the bank's check. This is general knowledge, not measured on our payments.</li>
+</ul>
+<h2>Part 2. Where customers use them, by region</h2>
+<div class="card">
+<svg viewBox="0 0 920 400" role="img" aria-label="Wallet payment tries by region, 1 Jan to 19 Nov 2026: North America 109,738 of 116,268 (94.4%), Europe 6,434 (5.5%), Latin America 96, Asia none.">
+ <rect x="0" y="0" width="920" height="400" rx="14" fill="#ffffff"/>
+ <defs><marker id="f2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Wallet payment tries by region, 1 Jan to 19 Nov 2026</text>
+<text x="20" y="86" font-size="16" font-weight="700" fill="#1f2937">North America</text>
+<rect x="180" y="70" width="510" height="22" rx="4" fill="#0f766e"/>
+<text x="700" y="86" font-size="14" font-weight="700" fill="#0f766e">109,738 of 116,268 (94.4%)</text>
+<text x="180" y="112" font-size="12" fill="#5b6b7d">United States dollar 89,759, Canadian dollar 19,979</text>
+<text x="20" y="148" font-size="16" font-weight="700" fill="#1f2937">Europe</text>
+<rect x="180" y="132" width="30" height="22" rx="4" fill="#1e40af"/>
+<text x="220" y="148" font-size="14" font-weight="700" fill="#1e40af">6,434 of 116,268 (5.5%)</text>
+<text x="180" y="174" font-size="12" fill="#5b6b7d">euro 3,231, pound sterling 2,874, Swiss franc 329</text>
+<text x="20" y="210" font-size="16" font-weight="700" fill="#1f2937">Latin America</text>
+<rect x="180" y="194" width="2" height="22" rx="4" fill="#a16207"/>
+<text x="192" y="210" font-size="14" font-weight="700" fill="#a16207">96 of 116,268 (0.1%)</text>
+<text x="180" y="236" font-size="12" fill="#5b6b7d">Mexican peso 74, Costa Rican colon 22</text>
+<text x="20" y="272" font-size="16" font-weight="700" fill="#1f2937">Asia</text>
+<text x="190" y="272" font-size="14" font-weight="700" fill="#5b6b7d">none</text>
+<text x="180" y="298" font-size="12" fill="#5b6b7d">no wallet try</text>
+<rect x="20" y="326" width="880" height="56" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+<text x="40" y="350" font-size="14" font-weight="700" fill="#1f2937">Apple Pay: seven currencies, all through Worldpay.</text>
+<text x="40" y="371" font-size="14" fill="#1f2937">Google Pay: United States dollars only. Android shoppers in Europe have no wallet option today.</text>
+</svg>
+<p class="cap">Figure 3. Wallet payment tries by region, 1 January to 19 November 2026. Checkout and rebills together.</p>
+</div>
+<ul>
+ <li>From 1 January to 19 November 2026, Worldpay carried 116,268 wallet payment tries for us.</li>
+ <li>93,137 of 116,268 were approved (80.1%). This counts checkout and rebills together.</li>
+ <li>North America had 109,738 of 116,268 tries (94.4%). Europe had 6,434 (5.5%). Latin America had 96 (0.1%). Asia had none.</li>
+ <li>Apple Pay runs in seven currencies, all through Worldpay.</li>
+ <li>Google Pay runs in United States dollars only. In Europe, Android shoppers have no wallet option today.</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>Currency</th><th>Region</th><th>Wallet tries</th></tr>
+ <tr><td>United States dollar (USD)</td><td>North America</td><td>89,759</td></tr>
+ <tr><td>Canadian dollar (CAD)</td><td>North America</td><td>19,979</td></tr>
+ <tr><td>Euro (EUR)</td><td>Europe</td><td>3,231</td></tr>
+ <tr><td>Pound sterling (GBP)</td><td>Europe</td><td>2,874</td></tr>
+ <tr><td>Swiss franc (CHF)</td><td>Europe</td><td>329</td></tr>
+ <tr><td>Mexican peso (MXN)</td><td>Latin America</td><td>74</td></tr>
+ <tr><td>Costa Rican colon (CRC)</td><td>Latin America</td><td>22</td></tr>
+</table></div>
+<p class="note">Worldpay transaction export, 1 January to 19 November 2026 (the export ends on 19 November). Counted on 26 November 2026. A try is one payment attempt, not one shopper.</p>
+<p>The week of 16 November (16 to 21 November 2026), from the payment service log. Checkout and rebills together:</p>
+<ul>
+ <li>Apple Pay: 2,150 of 2,798 orders approved (76.8%). This includes the Mexican peso and Costa Rican colon rows.</li>
+ <li>Google Pay: 153 of 202 orders approved (75.7%).</li>
+</ul>
+<h3>On our checkout</h3>
+<p>The United States checkout, read on 26 November 2026, shows the wallets in two places:</p>
+<ul>
+ <li>At the top, under "Express checkout": "Buy with Apple Pay" and "Pay with Google Pay".</li>
+ <li>In step 3, "Payment": New credit card, Apple Pay, Google Pay, PayPal, and Health Savings Account or Flexible Spending Account (HSA or FSA).</li>
+</ul>
+<h3>Where we see wallet payments</h3>
+<div class="card">
+<svg viewBox="0 0 920 380" role="img" aria-label="Three records see a wallet payment. Worldpay's own record sees approvals and declines. Our payment record keeps the declines and loses the approvals: of 99,411 wallet payments, 79,817 left no trace in it. The payment service log sees each wallet request and is kept about 15 days.">
+ <rect x="0" y="0" width="920" height="380" rx="14" fill="#ffffff"/>
+ <defs><marker id="f3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+<rect x="20" y="130" width="190" height="90" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="115" y="166" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">A wallet payment</text>
+<text x="115" y="190" text-anchor="middle" font-size="13" fill="#1f2937">Apple Pay or Google Pay</text>
+<rect x="330" y="20" width="570" height="92" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="352" y="50" font-size="17" font-weight="700" fill="#0f766e">Worldpay's own record</text>
+<text x="352" y="76" font-size="14" fill="#1f2937">sees approvals and declines</text>
+<text x="352" y="98" font-size="14" fill="#5b6b7d">We count wallets from it.</text>
+<path d="M212 175 L324 66" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f3)"/>
+<rect x="330" y="130" width="570" height="92" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+<text x="352" y="160" font-size="17" font-weight="700" fill="#b91c1c">Our payment record</text>
+<text x="352" y="186" font-size="14" fill="#1f2937">keeps the declines, loses the approvals</text>
+<text x="352" y="208" font-size="14" font-weight="700" fill="#b91c1c">79,817 of 99,411 wallet payments: no trace</text>
+<path d="M212 175 L324 176" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f3)"/>
+<rect x="330" y="240" width="570" height="92" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+<text x="352" y="270" font-size="17" font-weight="700" fill="#1f2937">The payment service log</text>
+<text x="352" y="296" font-size="14" fill="#1f2937">sees each wallet request</text>
+<text x="352" y="318" font-size="14" fill="#5b6b7d">kept about 15 days</text>
+<path d="M212 175 L324 286" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f3)"/>
+<text x="20" y="362" font-size="13" fill="#5b6b7d">Wallet payments 1 Jan to 17 Oct 2026 (PAYMT-432 version 3.1). Never read a wallet approval from our payment record.</text>
+</svg>
+<p class="cap">Figure 4. Three records see a wallet payment. Only Worldpay's own record keeps the approvals.</p>
+</div>
+<ul>
+ <li>Worldpay's own record sees every wallet try, approved or declined. We count wallets from it.</li>
+ <li>Our payment record keeps a wallet's declines and loses its approvals.</li>
+ <li>Of the 99,411 phone-wallet payments (1 Jan to 17 Oct 2026), 79,817 left no trace in our own payment record.</li>
+ <li>19,594 share an order with our record. The processor approved 1,039 of those, while our record shows only their declines.</li>
+ <li>The payment service log sees each Apple Pay and Google Pay request. It is kept about 15 days. The stored copy starts on 9 September 2026.</li>
+ <li>The Worldpay export names Google Pay only from October 2026: 133 rows in October, 144 to 19 November. For Google Pay before October, the payment service log is the count to use.</li>
+</ul>
+<div class="warn"><b>Do not read a wallet payment from our payment record.</b>
+<ul>
+ <li>A wallet approval does not reach our payment record.</li>
+ <li>So a decline with no approval there does not show that the customer was not charged.</li>
+ <li>Ask the Payments team to check Worldpay's own record.</li>
+</ul></div>
+<h2>Part 3. Checkout, and a rebill on a stored wallet</h2>
+<div class="card">
+<svg viewBox="0 0 920 432" role="img" aria-label="Two moments. At checkout the customer taps the wallet, approves with face or fingerprint, and the bank answers now: Apple Pay in United States dollars 39,785 of 42,958 approved. On a rebill the saved token is charged with nobody there: 26,217 of 39,335 approved.">
+ <rect x="0" y="0" width="920" height="432" rx="14" fill="#ffffff"/>
+ <defs><marker id="f4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+<text x="20" y="22" font-size="18" font-weight="700" fill="#1f2937">Two moments for the same wallet</text>
+<rect x="20" y="34" width="880" height="160" rx="14" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="40" y="62" font-size="16" font-weight="700" fill="#0f766e">AT CHECKOUT: the customer is there</text>
+<rect x="40" y="76" width="190" height="70" rx="10" fill="#ffffff" stroke="#3fb3a2" stroke-width="1.5"/>
+<text x="135" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Customer taps</text>
+<text x="135" y="126" text-anchor="middle" font-size="13" fill="#1f2937">the wallet</text>
+<path d="M232 111 L251 111" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f4)"/>
+<rect x="255" y="76" width="190" height="70" rx="10" fill="#ffffff" stroke="#3fb3a2" stroke-width="1.5"/>
+<text x="350" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Face or</text>
+<text x="350" y="126" text-anchor="middle" font-size="13" fill="#1f2937">fingerprint</text>
+<path d="M447 111 L466 111" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f4)"/>
+<rect x="470" y="76" width="190" height="70" rx="10" fill="#ffffff" stroke="#3fb3a2" stroke-width="1.5"/>
+<text x="565" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Worldpay,</text>
+<text x="565" y="126" text-anchor="middle" font-size="13" fill="#1f2937">then the bank</text>
+<path d="M662 111 L681 111" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f4)"/>
+<rect x="685" y="76" width="190" height="70" rx="10" fill="#ffffff" stroke="#3fb3a2" stroke-width="1.5"/>
+<text x="780" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Answer now:</text>
+<text x="780" y="126" text-anchor="middle" font-size="13" fill="#1f2937">approved or not</text>
+<text x="40" y="174" font-size="13" font-weight="700" fill="#0f766e">Apple Pay, United States dollars: 39,785 of 42,958 approved (92.6%). Europe: 5,191 of 5,663 (91.7%).</text>
+<rect x="20" y="210" width="880" height="160" rx="14" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+<text x="40" y="238" font-size="16" font-weight="700" fill="#a16207">REBILL: nobody is there</text>
+<rect x="40" y="252" width="190" height="70" rx="10" fill="#ffffff" stroke="#d6a84a" stroke-width="1.5"/>
+<text x="135" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Token saved</text>
+<text x="135" y="302" text-anchor="middle" font-size="13" fill="#1f2937">on the subscription</text>
+<path d="M232 287 L251 287" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f4)"/>
+<rect x="255" y="252" width="190" height="70" rx="10" fill="#ffffff" stroke="#d6a84a" stroke-width="1.5"/>
+<text x="350" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">We charge it on</text>
+<text x="350" y="302" text-anchor="middle" font-size="13" fill="#1f2937">the rebill date</text>
+<path d="M447 287 L466 287" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f4)"/>
+<rect x="470" y="252" width="190" height="70" rx="10" fill="#ffffff" stroke="#d6a84a" stroke-width="1.5"/>
+<text x="565" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Worldpay,</text>
+<text x="565" y="302" text-anchor="middle" font-size="13" fill="#1f2937">then the bank</text>
+<path d="M662 287 L681 287" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f4)"/>
+<rect x="685" y="252" width="190" height="70" rx="10" fill="#ffffff" stroke="#d6a84a" stroke-width="1.5"/>
+<text x="780" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">If declined:</text>
+<text x="780" y="302" text-anchor="middle" font-size="13" fill="#1f2937">the retry rules</text>
+<text x="40" y="350" font-size="13" font-weight="700" fill="#a16207">Apple Pay rebills, United States dollars: 26,217 of 39,335 approved (66.7%).</text>
+<text x="20" y="396" font-size="13" fill="#5b6b7d">Worldpay export, payment tries, 1 Jan to 31 Oct 2026. Apple Pay subscriptions: United States and Canada.</text>
+<text x="20" y="416" font-size="13" fill="#5b6b7d">In Europe, Apple Pay is one-time only (last checked 26 Sep 2026).</text>
+</svg>
+<p class="cap">Figure 5. Two moments. At checkout the customer approves on the phone. On a rebill we charge the saved token, with nobody there.</p>
+</div>
+<ul>
+ <li>At checkout, the customer is there. The customer taps the wallet and approves on the phone. The bank answers at once.</li>
+ <li>For a subscription, the wallet token is saved. On the rebill date, we charge it. Nobody is there.</li>
+ <li>Apple Pay subscriptions run in the United States and Canada. In Europe, Apple Pay is one-time only. This was last checked on 26 September 2026.</li>
+ <li>On 4 November 2026, the card vault held 678,792 saved cards. 34,548 were Apple Pay tokens. 929 were Google Pay tokens.</li>
+ <li>The card vault serves both subscriptions and customers' saved cards (card on file).</li>
+ <li>Saved cards used within the last 6 months are kept on file (Howard Koziara, Payments, 30 November 2026).</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>Payments counted</th><th>Approved</th><th>Dates</th></tr>
+ <tr><td>Apple Pay at checkout, United States dollars</td><td>39,785 of 42,958 (92.6%)</td><td>1 Jan to 31 Oct 2026</td></tr>
+ <tr><td>Apple Pay at checkout, Europe (euro, pound sterling, Swiss franc)</td><td>5,191 of 5,663 (91.7%)</td><td>1 Jan to 31 Oct 2026</td></tr>
+ <tr><td>Apple Pay rebills on a stored token, United States dollars</td><td>26,217 of 39,335 (66.7%)</td><td>1 Jan to 31 Oct 2026</td></tr>
+ <tr><td>Apple Pay, Canadian dollars, checkout and rebills mixed</td><td>14,565 of 18,362 (79.3%)</td><td>1 Jan to 31 Oct 2026</td></tr>
+</table></div>
+<p class="note">Worldpay transaction export. Payment tries, not shoppers. Checkout is the entry method "Manual". A rebill is the entry method "On file". The Canadian rows cannot be split in the export.</p>
+<div class="now"><b>Which number answers which question</b>
+<ul>
+ <li>A customer paying now: use the checkout numbers.</li>
+ <li>A declined subscription: use the rebill numbers, and the retry rules in Part 4.</li>
+</ul></div>
+<h2>Part 4. What a wallet decline means</h2>
+<p>A wallet decline is the card's bank saying no to the card behind the wallet.</p>
+<div class="card">
+<svg viewBox="0 0 920 426" role="img" aria-label="Declined wallet rebills by reason group, 1 to 29 Nov 2026. United States Apple Pay 1,602: RETRY 774, UPDATE 441, STOP 303, UNKNOWN 71, FIX 13, and 54 of 690 retry attempts approved. Canada Apple Pay 320: RETRY 171, UPDATE 69, STOP 74, UNKNOWN 6, and 11 of 154 approved. United States Google Pay 70: RETRY 26, UPDATE 20, STOP 16, UNKNOWN 7, FIX 1, and 0 of 19 approved.">
+ <rect x="0" y="0" width="920" height="426" rx="14" fill="#ffffff"/>
+ <defs><marker id="f5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+<text x="20" y="32" font-size="18" font-weight="700" fill="#1f2937">Declined wallet rebills by reason group, 1 to 29 Nov 2026</text>
+<rect x="20" y="46" width="14" height="12" fill="#0f766e"/>
+<text x="40" y="57" font-size="12" font-weight="700" fill="#1f2937">RETRY</text>
+<rect x="120" y="46" width="14" height="12" fill="#a16207"/>
+<text x="140" y="57" font-size="12" font-weight="700" fill="#1f2937">UPDATE</text>
+<rect x="220" y="46" width="14" height="12" fill="#b91c1c"/>
+<text x="240" y="57" font-size="12" font-weight="700" fill="#1f2937">STOP</text>
+<rect x="320" y="46" width="14" height="12" fill="#94a3b8"/>
+<text x="340" y="57" font-size="12" font-weight="700" fill="#1f2937">UNKNOWN</text>
+<rect x="420" y="46" width="14" height="12" fill="#1e40af"/>
+<text x="440" y="57" font-size="12" font-weight="700" fill="#1f2937">FIX</text>
+<text x="640" y="57" font-size="12" font-weight="700" fill="#5b6b7d">Retry attempts approved</text>
+<text x="20" y="84" font-size="14" font-weight="700" fill="#1f2937">United States, Apple Pay: 1,602 declined</text>
+<rect x="20.0" y="92" width="289.9" height="28" fill="#0f766e"/>
+<text x="165" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">774</text>
+<rect x="309.9" y="92" width="165.2" height="28" fill="#a16207"/>
+<text x="392" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">441</text>
+<rect x="475.1" y="92" width="113.5" height="28" fill="#b91c1c"/>
+<text x="532" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">303</text>
+<rect x="588.5" y="92" width="26.6" height="28" fill="#94a3b8"/>
+<rect x="615.1" y="92" width="4.9" height="28" fill="#1e40af"/>
+<text x="640" y="111" font-size="15" font-weight="700" fill="#0f766e">54 of 690 (7.8%)</text>
+<text x="20" y="162" font-size="14" font-weight="700" fill="#1f2937">Canada, Apple Pay: 320 declined</text>
+<rect x="20.0" y="170" width="320.6" height="28" fill="#0f766e"/>
+<text x="180" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">171</text>
+<rect x="340.6" y="170" width="129.4" height="28" fill="#a16207"/>
+<text x="405" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">69</text>
+<rect x="470.0" y="170" width="138.8" height="28" fill="#b91c1c"/>
+<text x="539" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">74</text>
+<rect x="608.8" y="170" width="11.2" height="28" fill="#94a3b8"/>
+<text x="640" y="189" font-size="15" font-weight="700" fill="#0f766e">11 of 154 (7.1%)</text>
+<text x="20" y="240" font-size="14" font-weight="700" fill="#1f2937">United States, Google Pay: 70 declined</text>
+<rect x="20.0" y="248" width="222.9" height="28" fill="#0f766e"/>
+<text x="131" y="267" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">26</text>
+<rect x="242.9" y="248" width="171.4" height="28" fill="#a16207"/>
+<text x="329" y="267" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">20</text>
+<rect x="414.3" y="248" width="137.1" height="28" fill="#b91c1c"/>
+<text x="483" y="267" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">16</text>
+<rect x="551.4" y="248" width="60.0" height="28" fill="#94a3b8"/>
+<text x="581" y="267" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">7</text>
+<rect x="611.4" y="248" width="8.6" height="28" fill="#1e40af"/>
+<text x="640" y="267" font-size="15" font-weight="700" fill="#0f766e">0 of 19</text>
+<rect x="20" y="318" width="880" height="70" rx="12" fill="#eaf0fd" stroke="#c7d6f8" stroke-width="2"/>
+<text x="40" y="344" font-size="13" font-weight="700" fill="#1e40af">Only RETRY is charged again: day 4, then day 8 if declined again (declines from 21 Nov). Nothing after day 14.</text>
+<text x="40" y="368" font-size="13" fill="#1f2937">United States Worldpay words: LIMIT EXCEEDED is bank code 51, REFUSED is bank code 5. Both RETRY since 1 Nov 2026 at the latest.</text>
+<text x="20" y="410" font-size="12" fill="#5b6b7d">Bars: declined orders. Right: retry attempts, with those that could not run. Dunning morning read of 29 Nov 2026 (PAYMT-403).</text>
+</svg>
+<p class="cap">Figure 6. Declined wallet rebills by reason group, United States and Canada, 1 to 29 November 2026. On the right: retry attempts approved. These are attempts, not orders, and they include retries that could not run.</p>
+</div>
+<ul>
+ <li>Our subscription retry sorts each declined rebill by its reason into one group: RETRY, UPDATE, STOP, FIX or UNKNOWN.</li>
+ <li>Wallet rebills go through the same rules as card rebills. Only RETRY is charged again.</li>
+ <li>On the United States Worldpay account, the bank's reason arrives in Worldpay's own words.</li>
+ <li>"LIMIT EXCEEDED" is bank code 51, not enough funds. "REFUSED" is bank code 5, do not honor.</li>
+ <li>The Canadian Worldpay account sends the bank's own words, for example "Insufficient funds".</li>
+ <li>"LIMIT EXCEEDED" and "REFUSED" are RETRY since 1 November 2026 at the latest (the first day of the 29 November read).</li>
+ <li>From 14 to 28 October 2026, 0 of 717 United States Apple Pay rebill declines were sent to the retry.</li>
+ <li>4 November 2026 is the day the wait before retry 1 changed to 72 hours.</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>Group</th><th>United States, Apple Pay</th><th>Canada, Apple Pay</th><th>United States, Google Pay</th></tr>
+ <tr><td><span class="tag" style="background:#0f766e">RETRY</span></td><td>774 of 1,602 (48.3%)</td><td>171 of 320 (53.4%)</td><td>26 of 70 (37.1%)</td></tr>
+ <tr><td><span class="tag" style="background:#a16207">UPDATE</span></td><td>441 of 1,602 (27.5%)</td><td>69 of 320 (21.6%)</td><td>20 of 70 (28.6%)</td></tr>
+ <tr><td><span class="tag" style="background:#b91c1c">STOP</span></td><td>303 of 1,602 (18.9%)</td><td>74 of 320 (23.1%)</td><td>16 of 70 (22.9%)</td></tr>
+ <tr><td><span class="tag" style="background:#64748b">UNKNOWN</span></td><td>71 of 1,602 (4.4%)</td><td>6 of 320 (1.9%)</td><td>7 of 70 (10.0%)</td></tr>
+ <tr><td><span class="tag" style="background:#1e40af">FIX</span></td><td>13 of 1,602 (0.8%)</td><td>0 of 320</td><td>1 of 70 (1.4%)</td></tr>
+</table></div>
+<p class="note">Declined subscription orders, 1 to 29 November 2026, from the dunning morning read of 29 November 2026 (PAYMT-403). The payment method comes from the payment saved on the subscription.</p>
+<h3>The reasons we see most</h3>
+<div class="tw"><table>
+ <tr><th>Where</th><th>The reason as it arrives</th><th>Group</th><th>Count</th></tr>
+ <tr><td>United States, Apple Pay</td><td>"LIMIT EXCEEDED"</td><td><span class="tag" style="background:#0f766e">RETRY</span></td><td>577</td></tr>
+ <tr><td>United States, Apple Pay</td><td>"CLOSED ACCOUNT"</td><td><span class="tag" style="background:#a16207">UPDATE</span></td><td>415</td></tr>
+ <tr><td>United States, Apple Pay</td><td>"REFUSED"</td><td><span class="tag" style="background:#0f766e">RETRY</span></td><td>195</td></tr>
+ <tr><td>United States, Apple Pay</td><td>"RESTRICTED CARD"</td><td><span class="tag" style="background:#b91c1c">STOP</span></td><td>108</td></tr>
+ <tr><td>United States, Apple Pay</td><td>"STOLEN CARD, PICK UP"</td><td><span class="tag" style="background:#b91c1c">STOP</span></td><td>77</td></tr>
+ <tr><td>Canada, Apple Pay</td><td>"Insufficient funds"</td><td><span class="tag" style="background:#0f766e">RETRY</span></td><td>104</td></tr>
+ <tr><td>Canada, Apple Pay</td><td>"Closed account"</td><td><span class="tag" style="background:#a16207">UPDATE</span></td><td>61</td></tr>
+ <tr><td>United States, Google Pay</td><td>"LIMIT EXCEEDED"</td><td><span class="tag" style="background:#0f766e">RETRY</span></td><td>19</td></tr>
+ <tr><td>United States, Google Pay</td><td>"CARD EXPIRED"</td><td><span class="tag" style="background:#a16207">UPDATE</span></td><td>13</td></tr>
+</table></div>
+<h3>What the retry wins back</h3>
+<p>These counts are retry attempts, not orders. They hold the 12-hour retries of 1 to 3 November, and the day 4 and day 8 retries. Retries that could not run are in the count.</p>
+<ul>
+ <li>United States, Apple Pay: 54 of 690 retry attempts were approved (7.8%).</li>
+ <li>Canada, Apple Pay: 11 of 154 retry attempts were approved (7.1%).</li>
+ <li>United States, Google Pay: 0 of 19 retry attempts were approved.</li>
+ <li>Cards, for comparison, counted the same way: United States 405 of 3,895 (10.4%). Canada 112 of 667 (16.8%).</li>
+</ul>
+<p class="note">Rebills only, nobody present. Same source and dates as the table above.</p>
+<h3>A replaced or closed card</h3>
+<ul>
+ <li>When a bank reissues a card, the card network keeps the wallet token current. This is general knowledge, not measured by us.</li>
+ <li>No updater message comes to us for a wallet. Worldpay sent 0 updater replies on 4,322 Apple Pay rebill requests, 7 to 25 October 2026.</li>
+ <li>When the account behind a wallet card is closed, the rebill comes back "Closed account", bank code 46. In those same dates, 425 came back this way.</li>
+</ul>
+<div class="now"><b>Retry days for United States and Canada rebills, rules as of 30 November 2026</b>
+<ul>
+ <li>Retry 1 runs on day 4, 72 hours after the decline.</li>
+ <li>Retry 2 runs on day 8, 96 hours after retry 1. It runs only if retry 1 is declined again.</li>
+ <li>Day 8 is for declines from 21 November 2026.</li>
+ <li>Nothing is charged more than 14 days after the decline.</li>
+ <li>One retry only: "Do not honor".</li>
+ <li>One retry only, United States only: the exact wording "Pick up card - SF".</li>
+ <li>One retry only, Canada only: "Generic decline" or "Decline", no earlier than 7 days after the decline.</li>
+ <li>The full rules: the Customer Service guide "Subscription declines" and the guide "The new dunning program, to date", both of 30 November 2026 (PAYMT-403).</li>
+</ul></div>
+<h2>Part 5. What to tell the customer</h2>
+<div class="card">
+<svg viewBox="0 0 920 396" role="img" aria-label="First ask which moment it is. At checkout: the bank declined it, try another card in the wallet, a typed card, or check with the bank. On a rebill: read the reason group. RETRY: we try again on day 4, and day 8 if needed. UPDATE: add the current card then Send Now. STOP: contact the bank or a different card. UNKNOWN: check with the bank or update the card. FIX: the Payments team.">
+ <rect x="0" y="0" width="920" height="396" rx="14" fill="#ffffff"/>
+ <defs><marker id="f6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+<rect x="260" y="16" width="400" height="54" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+<text x="460" y="49" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">1. Which moment is it?</text>
+<path d="M460 70 V84 M175 84 H690" stroke="#5b6b7d" stroke-width="2" fill="none"/>
+<path d="M175 84 L175 100" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f6)"/>
+<path d="M690 84 L690 100" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f6)"/>
+<rect x="20" y="106" width="310" height="182" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="175" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">AT CHECKOUT</text>
+<text x="175" y="162" text-anchor="middle" font-size="14" fill="#1f2937">2. Say: your bank declined it.</text>
+<text x="175" y="184" text-anchor="middle" font-size="14" fill="#1f2937">Another card in the wallet,</text>
+<text x="175" y="206" text-anchor="middle" font-size="14" fill="#1f2937">a typed card, or</text>
+<text x="175" y="228" text-anchor="middle" font-size="14" fill="#1f2937">check with the bank.</text>
+<rect x="360" y="106" width="540" height="182" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+<text x="630" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#a16207">REBILL, United States and Canada: 2. Read the group</text>
+<rect x="380" y="150" width="84" height="20" rx="4" fill="#0f766e"/>
+<text x="422" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">RETRY</text>
+<text x="476" y="165" font-size="14" fill="#1f2937">we try again on day 4, and day 8 if needed</text>
+<rect x="380" y="176" width="84" height="20" rx="4" fill="#a16207"/>
+<text x="422" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">UPDATE</text>
+<text x="476" y="191" font-size="14" fill="#1f2937">add the current card, then Send Now</text>
+<rect x="380" y="202" width="84" height="20" rx="4" fill="#b91c1c"/>
+<text x="422" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">STOP</text>
+<text x="476" y="217" font-size="14" fill="#1f2937">contact the bank, or a different card</text>
+<rect x="380" y="228" width="84" height="20" rx="4" fill="#94a3b8"/>
+<text x="422" y="243" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">UNKNOWN</text>
+<text x="476" y="243" font-size="14" fill="#1f2937">check with the bank, or update the card</text>
+<rect x="380" y="254" width="84" height="20" rx="4" fill="#1e40af"/>
+<text x="422" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">FIX</text>
+<text x="476" y="269" font-size="14" fill="#1f2937">our side: the Payments team</text>
+<rect x="20" y="306" width="880" height="74" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+<text x="40" y="332" font-size="14" font-weight="700" fill="#b91c1c">Send to the Payments team:</text>
+<text x="40" y="354" font-size="14" fill="#1f2937">a wallet charge our payment record does not show, two charges in one month,</text>
+<text x="40" y="372" font-size="14" fill="#1f2937">or the Apple Pay or Google Pay button missing or failing for many customers.</text>
+</svg>
+<p class="cap">Figure 7. First ask which moment it is. Then read the reason group, and say the line for it.</p>
+</div>
+<div class="tw"><table>
+ <tr><th>The situation</th><th>Say this</th><th>Do not say</th></tr>
+ <tr><td>The wallet was declined at checkout</td><td>"Your bank declined the payment. If your wallet holds another card, you can pick it. You can also enter a card, or check with your bank."</td><td>"Apple Pay is not working."</td></tr>
+ <tr><td>A wallet rebill was declined: RETRY (for example "LIMIT EXCEEDED", "REFUSED", "Insufficient funds")</td><td>"Your bank declined the payment, and we will try again automatically. If you would like it sooner, or want to use a different card, you can update your card and use Send Now."</td><td>"It will go through on the next try."</td></tr>
+ <tr><td>A wallet rebill was declined: UPDATE (for example "CLOSED ACCOUNT", "CARD EXPIRED")</td><td>"The card on your subscription needs to be replaced. Please add your current card, then use Send Now if you want this month's order."</td><td>"We will keep trying it."</td></tr>
+ <tr><td>A wallet rebill was declined: STOP (for example "RESTRICTED CARD", "STOLEN CARD, PICK UP")</td><td>"Your bank has told us not to charge this card again. Please contact your bank, or add a different card and use Send Now."</td><td>Any suggestion to try the same card again.</td></tr>
+ <tr><td>A wallet rebill was declined: UNKNOWN (no rule matched)</td><td>"The payment was declined. Please check with your bank or update your card, then use Send Now."</td><td>"We will try again."</td></tr>
+ <tr><td>A wallet rebill was declined: FIX</td><td>"This one is on our side, not your bank's. We are sorry for the trouble." Send it to the Payments team.</td><td>"Your bank declined it."</td></tr>
+ <tr><td>"My bank replaced my card."</td><td>"When a bank reissues a card, the card network updates the card in your wallet. If a payment still comes back as a closed account, please add your current card."</td><td>"You must set up Apple Pay again."</td></tr>
+ <tr><td>An Android customer in Europe asks for Google Pay</td><td>"Google Pay is not offered in Europe today. You can pay with a card."</td><td>"It is coming soon."</td></tr>
+ <tr><td>The customer says a wallet payment was taken, and our payment record shows only a decline</td><td>Send the order number to the Payments team. They check Worldpay's own record.</td><td>"There is no payment."</td></tr>
+ <tr><td>Many customers say the Apple Pay button is missing or fails</td><td>Tell the Payments team at once.</td><td>"Try again later."</td></tr>
+</table></div>
+<div class="now"><b>Why the Apple Pay button can stop working for everyone</b>
+<ul>
+ <li>Apple checks that we own the shop's web address. That check expires.</li>
+ <li>When it lapses, Apple Pay stops working, with no other signal.</li>
+ <li>Apple sent three expiry notices between June and September 2026 (TKT-7015, TKT-7160, TKT-7456).</li>
+ <li>Each notice said that the automatic re-check had failed.</li>
+</ul></div>
+<h3>When to send it to the Payments team</h3>
+<ul>
+ <li>A rebill decline in the FIX group.</li>
+ <li>A customer reports two charges for the same subscription month.</li>
+ <li>A wallet payment the customer says was taken, where our payment record shows only a decline.</li>
+ <li>The Apple Pay or Google Pay button is missing or fails for many customers.</li>
+ <li>Include the order number, the customer number, the market and the decline reason as shown on the order.</li>
+</ul>
+<h2>What these numbers cannot tell you</h2>
+<div class="warn"><b>NOT ESTABLISHED. Proposed owner for each line: Payments, to accept or reassign.</b>
+<ul>
+ <li>Whether a wallet is approved more often than a typed card. No like-for-like comparison exists.</li>
+ <li>Which screen in Customer Service's tools shows that an order was paid by a wallet.</li>
+ <li>How many abandoned bank windows a wallet would win back in Europe. PAYMT-456 lists this as an open action.</li>
+ <li>Which wallet a Shopify shopper used. Shopify orders reach us recorded as Cash.</li>
+ <li>Phone wallets in Asia. We found no wallet traffic on the Asian gateways.</li>
+ <li>Google Pay before October 2026 in the Worldpay export.</li>
+ <li>Whether Europe still has no Apple Pay subscriptions. This was last checked on 26 September 2026.</li>
+</ul></div>
+<div class="now"><b>Proposed, not built (as of 26 November 2026)</b>
+<ul>
+ <li>Show the wallet first on a phone.</li>
+ <li>Bring Google Pay to Europe.</li>
+ <li>Both were proposed on 28 October 2026 in PAYMT-456. Do not promise either to a customer.</li>
+</ul></div>
+<h2>Quick answers</h2>
+<p class="q">Does the shop see my card number when I use Apple Pay?</p>
+<p>No. The wallet sends a token, not the card number. This is how the wallets work in general.</p>
+<p class="q">Apple Pay worked at checkout. Why did my subscription fail?</p>
+<p>These are two moments with two numbers.</p>
+<ul>
+ <li>At checkout, the customer approves on the phone. In United States dollars, 39,785 of 42,958 Apple Pay checkout tries were approved (92.6%).</li>
+ <li>On a rebill, we charge the saved wallet card with nobody there. 26,217 of 39,335 Apple Pay rebill tries were approved (66.7%).</li>
+ <li>Both numbers: 1 January to 31 October 2026. Read the decline reason, then use the table in Part 5.</li>
+</ul>
+<p class="q">Will you retry my Apple Pay subscription?</p>
+<p>In the United States and Canada, yes, if the reason is in the RETRY group. Retry 1 is on day 4. Retry 2 is on day 8, only if retry 1 is declined again. See the Customer Service guide "Subscription declines" (PAYMT-403).</p>
+<p class="q">Can I use Google Pay in Canada or Europe?</p>
+<p>Not today. On 26 November 2026, Google Pay ran in United States dollars only. A card works instead.</p>
+<p class="q">Our payment record shows a wallet decline. Was the customer charged?</p>
+<p>Our payment record cannot answer this. It keeps wallet declines and loses wallet approvals. Ask the Payments team to check Worldpay's record.</p>
+<p class="q">Do these numbers apply in Asia?</p>
+<p>No. Worldpay carried no wallet try for us in Asia. Wallets on the Asian gateways are NOT ESTABLISHED.</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>Phone wallet</b></td><td>Apple Pay or Google Pay: the card kept on the customer's phone.</td></tr>
+ <tr><td><b>Token</b></td><td>A stand-in number that replaces the card number.</td></tr>
+ <tr><td><b>Processor</b></td><td>The company that sends our payment to the card's bank. For wallets, this is Worldpay.</td></tr>
+ <tr><td><b>The card's bank</b></td><td>The bank that gave the customer the card. It decides yes or no.</td></tr>
+ <tr><td><b>Checkout</b></td><td>The customer pays now, on the shop.</td></tr>
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, sent by us with no customer present.</td></tr>
+ <tr><td><b>Try</b></td><td>One payment attempt. One order can have several tries.</td></tr>
+ <tr><td><b>Reason group</b></td><td>RETRY, UPDATE, STOP, FIX or UNKNOWN: what our subscription retry does with a decline.</td></tr>
+ <tr><td><b>Send Now</b></td><td>The customer, or Customer Service, places the subscription order at once.</td></tr>
+ <tr><td><b>Our payment record</b></td><td>The record our own payment service keeps. It does not keep wallet approvals.</td></tr>
+ <tr><td><b>3-D Secure (3DS)</b></td><td>The bank's identity check on an online card payment.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>Fact sheet 1, "Apple Pay and Google Pay", 26 Nov 2026 (PAYMT-626), rows W01 to W30, and the film script of the same day.</li>
+ <li>The count of 26 Nov 2026 on the stored Worldpay transaction export, 1 Jan to 19 Nov 2026. Columns: "Digital wallet", "Entry method", "Response type". File: build\wallet_counts_26Nov2026.json in this ticket folder.</li>
+ <li>The weekly measures run of 23 Nov 2026 (16 to 21 Nov 2026), from the payment service log.</li>
+ <li>The dunning morning read of 29 Nov 2026 (PAYMT-403, daily folder): workbook sheets "By payment method" and "Declines".</li>
+ <li>The Customer Service guide "Subscription declines" and the guide "The new dunning program, to date", both 30 Nov 2026 (PAYMT-403). Both use the production rules read on 30 Nov 2026.</li>
+ <li>Updater replies and closed wallet cards: PAYMT-440, 7 to 25 Oct 2026. Worldpay's United States wording: PAYMT-440, 28 Oct 2026.</li>
+ <li>Wallet payments and our payment record: PAYMT-432 version 3.1, 1 Jan to 17 Oct 2026. The card vault count: PAYMT-441 workbook of 4 Nov 2026. Europe bank windows: PAYMT-565 fact sheet and PAYMT-456. Apple's address check: TKT-7015, TKT-7160, TKT-7456.</li>
+ <li>The United States checkout: read only capture of 26 Nov 2026 (nothing typed, no order placed).</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

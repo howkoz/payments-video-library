@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing Rules Guide</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#ffffff;--ink:#1f2937;--muted:#5f6b7d;--line:#d6dde6;--navy:#1F3864;--accent:#2f9e6a;--warn:#b7791f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:30px;margin:0 0 6px;color:var(--navy)}h2{font-size:22px;margin:38px 0 10px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:17px;margin:22px 0 6px}.lede{color:var(--muted);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+figure{margin:16px 0}figure img,figure svg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+ol.steps{padding-left:24px}ol.steps li{margin:5px 0}
+.warn{border-left:4px solid var(--warn);background:#fff8e6;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.key{font-size:13px;color:var(--muted)}code{background:#eef2f7;border-radius:4px;padding:1px 5px}
+</style></head>
+<body><main>
+<h1>Routing rules in the orchestrator lab: a guide</h1>
+<p class="lede">How the lab decides where each payment goes, and how you create, test, replay and publish a routing rule. 1 December 2026. Test data only. No real money moves.</p>
+
+<div class="card"><b>In one minute.</b> Every payment goes through eight steps. A rule picks the candidate accounts. Goals put the best one first. You build rules on the Routing rules page. You test one payment, replay a real month, then publish. You are the only approver for now, so a published version applies at once.</div>
+
+<h2>1. How the lab decides where a payment goes</h2>
+<p>The lab checks each payment in the same eight steps. Each step can change the list of accounts. The first account on the final list gets the payment. The second account is the backup.</p>
+<figure><svg viewBox="0 0 940 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<rect width="940" height="300" fill="#ffffff"/>
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#64748b"/></marker></defs>
+<rect x="20" y="110" width="80" height="70" rx="10" fill="#e8f1fb" stroke="#a9c3e6"/><text x="60" y="140" font-size="13" font-weight="700" fill="#1F3864" text-anchor="middle">Payment</text><text x="60" y="158" font-size="11" fill="#5f6b7d" text-anchor="middle">card, amount,</text><text x="60" y="171" font-size="11" fill="#5f6b7d" text-anchor="middle">state, source</text>
+<g font-size="12" text-anchor="middle">
+<rect x="120" y="40" width="92" height="66" rx="9" fill="#f7f8fa" stroke="#d6dde6"/><text x="166" y="64" font-weight="700" fill="#1f2937">1 Guards</text><text x="166" y="81" font-size="10.5" fill="#5f6b7d">an account takes</text><text x="166" y="94" font-size="10.5" fill="#5f6b7d">it at all?</text>
+<rect x="222" y="40" width="92" height="66" rx="9" fill="#eaf5ee" stroke="#9fcfb0"/><text x="268" y="64" font-weight="700" fill="#14532d">2 Rules</text><text x="268" y="81" font-size="10.5" fill="#5f6b7d">first rule that</text><text x="268" y="94" font-size="10.5" fill="#5f6b7d">holds decides</text>
+<rect x="324" y="40" width="92" height="66" rx="9" fill="#eaf5ee" stroke="#9fcfb0"/><text x="370" y="64" font-weight="700" fill="#14532d">3 Fallback</text><text x="370" y="81" font-size="10.5" fill="#5f6b7d">used when no</text><text x="370" y="94" font-size="10.5" fill="#5f6b7d">rule holds</text>
+<rect x="426" y="40" width="92" height="66" rx="9" fill="#fdf3dc" stroke="#e6c77a"/><text x="472" y="64" font-weight="700" fill="#7a4b00">4 Health</text><text x="472" y="81" font-size="10.5" fill="#5f6b7d">weak accounts</text><text x="472" y="94" font-size="10.5" fill="#5f6b7d">go last</text>
+<rect x="528" y="40" width="92" height="66" rx="9" fill="#fdf3dc" stroke="#e6c77a"/><text x="574" y="64" font-weight="700" fill="#7a4b00">5 Contract</text><text x="574" y="81" font-size="10.5" fill="#5f6b7d">short of its</text><text x="574" y="94" font-size="10.5" fill="#5f6b7d">minimum: first</text>
+<rect x="630" y="40" width="92" height="66" rx="9" fill="#fdf3dc" stroke="#e6c77a"/><text x="676" y="64" font-weight="700" fill="#7a4b00">6 Goal</text><text x="676" y="81" font-size="10.5" fill="#5f6b7d">cost, approval</text><text x="676" y="94" font-size="10.5" fill="#5f6b7d">or best value</text>
+<rect x="732" y="40" width="92" height="66" rx="9" fill="#f7f8fa" stroke="#d6dde6"/><text x="778" y="64" font-weight="700" fill="#1f2937">7 Retry</text><text x="778" y="81" font-size="10.5" fill="#5f6b7d">one backup on</text><text x="778" y="94" font-size="10.5" fill="#5f6b7d">processor error</text>
+<rect x="834" y="40" width="92" height="66" rx="9" fill="#f7f8fa" stroke="#d6dde6"/><text x="880" y="64" font-weight="700" fill="#1f2937">8 Bank check</text><text x="880" y="81" font-size="10.5" fill="#5f6b7d">3-D Secure</text><text x="880" y="94" font-size="10.5" fill="#5f6b7d">decision</text>
+</g>
+<path d="M100 145 L160 145 L160 108" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="430" y="196" width="300" height="66" rx="10" fill="#1F3864"/><text x="580" y="224" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Result: first account gets it</text><text x="580" y="244" font-size="12" fill="#dbe4f3" text-anchor="middle">the second account is the backup</text>
+<path d="M880 108 L880 229 L734 229" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="120" y="230" font-size="12" fill="#14532d">Green: you set these on the Rules tab.</text>
+<text x="120" y="248" font-size="12" fill="#7a4b00">Amber: you set these on Goals and retries.</text>
+<text x="120" y="266" font-size="12" fill="#5f6b7d">Grey: fixed, or set on Goals and retries.</text>
+</svg><figcaption>Figure 1. The eight steps, in order. The same strip is at the top of the Routing rules page.</figcaption></figure>
+
+<h2>2. How one rule works</h2>
+<p>A rule has a name, a condition and an output. The condition says which payments the rule takes. The output says where those payments go.</p>
+<figure><svg viewBox="0 0 940 280" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<rect width="940" height="280" fill="#ffffff"/>
+<defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#64748b"/></marker></defs>
+<text x="20" y="30" font-size="15" font-weight="700" fill="#1F3864">When (the condition)</text>
+<rect x="20" y="44" width="380" height="80" rx="10" fill="#eaf5ee" stroke="#9fcfb0"/><text x="34" y="66" font-size="12" font-weight="700" fill="#14532d">Group 1: every line must hold (AND)</text><text x="34" y="88" font-size="12" fill="#1f2937">Way to pay is one of card</text><text x="34" y="106" font-size="12" fill="#1f2937">AND Card type is one of debit</text>
+<text x="190" y="146" font-size="13" font-weight="700" fill="#b7791f" text-anchor="middle">OR</text>
+<rect x="20" y="158" width="380" height="62" rx="10" fill="#eaf5ee" stroke="#9fcfb0"/><text x="34" y="180" font-size="12" font-weight="700" fill="#14532d">Group 2</text><text x="34" y="202" font-size="12" fill="#1f2937">Amount is less than 25.00</text>
+<text x="20" y="250" font-size="12" fill="#5f6b7d">No group at all: the rule takes every payment.</text>
+<path d="M404 140 L470 140" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+<text x="480" y="30" font-size="15" font-weight="700" fill="#1F3864">Send to (the output), one of three</text>
+<rect x="480" y="44" width="440" height="56" rx="10" fill="#e8f1fb" stroke="#a9c3e6"/><text x="494" y="66" font-size="13" font-weight="700" fill="#1F3864">Priority list</text><text x="494" y="86" font-size="12" fill="#1f2937">1. Worldpay, 2. Nuvei: the first that can take it, the next as backup</text>
+<rect x="480" y="110" width="440" height="56" rx="10" fill="#e8f1fb" stroke="#a9c3e6"/><text x="494" y="132" font-size="13" font-weight="700" fill="#1F3864">Percentage split</text><text x="494" y="152" font-size="12" fill="#1f2937">Worldpay 70%, NMI 30%: the same payment always lands the same way</text>
+<rect x="480" y="176" width="440" height="56" rx="10" fill="#e8f1fb" stroke="#a9c3e6"/><text x="494" y="198" font-size="13" font-weight="700" fill="#1F3864">Split between lists</text><text x="494" y="218" font-size="12" fill="#1f2937">80%: Worldpay then Nuvei; 20%: Nuvei then Worldpay</text>
+</svg><figcaption>Figure 2. Inside a group every condition must hold. Between groups, one group is enough.</figcaption></figure>
+<table><tr><th>Condition fields</th><th>Operators</th></tr>
+<tr><td>Way to pay, card brand, card type, card prefix (BIN), amount, currency, ship state, source (online, phone, rebill), started by (customer or merchant), card issuer country, billing country, network token used, customer reference</td><td>is, is not, is one of, is not one of, is more than, is at least, is less than, is at most, is between, starts with</td></tr></table>
+
+<h2>3. Open the Routing rules page</h2>
+<ol class="steps">
+<li>Start the lab: run <code>py -I lab\lab_server.py</code> in the lab folder.</li>
+<li>Open <code>http://127.0.0.1:8811</code> in the browser.</li>
+<li>In the left menu, under Payment setup, click <b>Routing rules</b>.</li>
+<li>Choose the market and the payment type (Online, Phone or Rebills) at the top.</li>
+</ol>
+<figure><img src="img/01-page.png" alt="The Routing rules page with the market and payment type selectors and the eight-step strip"><figcaption>Figure 3. The top of the page: market, payment type, status, the eight steps and the five tabs.</figcaption></figure>
+<p>Until you publish, the page shows today's routing, copied from the developers' portal, as rules. Test payments use that copy.</p>
+
+<h2>4. Create a rule</h2>
+<p>Example: send Canadian debit cards to Worldpay first, with Nuvei as the backup.</p>
+<ol class="steps">
+<li>On the <b>Rules</b> tab, click <b>Add a rule</b>.</li>
+<li>Type a name, for example "Debit cards to Worldpay first".</li>
+<li>Keep the first condition: Way to pay is one of card.</li>
+<li>Click <b>And another condition</b>. Choose Card type. Tick debit only.</li>
+<li>Under Send to, choose <b>Priority list</b>.</li>
+<li>Click <b>Add an account</b>. Choose WorldPay CA Ecom Test.</li>
+<li>Click <b>Add an account</b> again. Choose Nuvei CA Ecom Test.</li>
+<li>Click <b>Keep this rule in the draft</b>.</li>
+</ol>
+<figure><img src="img/04-editor.png" alt="The rule editor with two conditions and a priority list of two accounts"><figcaption>Figure 4. The rule editor. Nothing is live until you publish.</figcaption></figure>
+<div class="warn">The first rule that holds decides. A new rule goes to the bottom of the list. Move it up, or a rule above it takes the payment first.</div>
+<ol class="steps" start="9">
+<li>Click <b>Up</b> on the new rule until it is first.</li>
+</ol>
+<figure><img src="img/05-rules-after.png" alt="The rules list with the new debit rule first"><figcaption>Figure 5. The rules in order. Turn a rule off to keep it without using it.</figcaption></figure>
+<p>The <b>Fallback list</b> under the rules takes any payment that no rule holds for. If it is empty, the lab refuses that payment.</p>
+
+<h2>5. Set the goal and the retries</h2>
+<p>A rule gives a list of candidate accounts. The goal decides which candidate goes first.</p>
+<table><tr><th>Goal</th><th>What it does</th></tr>
+<tr><td>Keep the rule's order</td><td>The rule decides alone.</td></tr>
+<tr><td>Lowest cost that keeps approval</td><td>The cheapest contract rate for this card, among accounts whose approval is within the floor of the best (2 points by default).</td></tr>
+<tr><td>Highest approval</td><td>The best approval on this payment's slice goes first. Explore keeps a share of payments in the rule's order.</td></tr>
+<tr><td>Best value</td><td>Approval multiplied by what is left after the fee.</td></tr></table>
+<ol class="steps">
+<li>Click the <b>Goals and retries</b> tab.</li>
+<li>Choose a goal. For the example, choose <b>Lowest cost that keeps approval</b>.</li>
+<li>If you want, turn on Health. An account below the floor then goes last, never out.</li>
+<li>If a processor has a monthly commitment, tick Contract and type the amount.</li>
+<li>Check Retries: one backup on a processor-side failure.</li>
+</ol>
+<figure><img src="img/06-goals.png" alt="Goals, health, contract commitments, retries and bank check settings"><figcaption>Figure 6. Goals and retries.</figcaption></figure>
+<div class="warn">The lab never retries a bank decline on another processor. A payment with an unknown outcome waits for the lookup. The developers' orchestrator works the same way.</div>
+
+<h2>6. Test one payment</h2>
+<ol class="steps">
+<li>Click the <b>Test a payment</b> tab.</li>
+<li>Fill in the payment: way to pay, brand, card type, card prefix, amount, currency, ship state and source.</li>
+<li>Click <b>Where does it go?</b></li>
+<li>Read the steps on the right. The table shows each candidate's approval on this slice.</li>
+</ol>
+<figure><img src="img/07-test.png" alt="A test payment and the decision, step by step"><figcaption>Figure 7. A Canadian Visa debit card from Ontario. The debit rule holds, and Worldpay goes first. Nothing is charged.</figcaption></figure>
+
+<h2>7. Replay a real month</h2>
+<ol class="steps">
+<li>Click the <b>Replay a month</b> tab.</li>
+<li>Click <b>Replay August</b>. Wait about 5 seconds.</li>
+<li>Compare the live version with the draft: fees, approvals, approval rate and payments moved.</li>
+</ol>
+<figure><img src="img/08-replay.png" alt="Replay of August 2026 for the live version and the draft"><figcaption>Figure 8. Canada online, August 2026, 7,231 real payments. The draft lowers expected fees from CAD 50,949 to CAD 49,010 and raises expected approvals from 6,570 to 6,726 (90.9% to 93.0%).</figcaption></figure>
+<p>Approval comes from six months of retry-collapsed history (March to August 2026) on each payment's ship state, source and card prefix. Fees come from each processor's contract rate for the card, from its statements.</p>
+
+<h2>8. Check and publish</h2>
+<ol class="steps">
+<li>Click the <b>Check and publish</b> tab.</li>
+<li>Click <b>Check the draft</b>. Fix every problem shown in red.</li>
+<li>Type what changed and why.</li>
+<li>Click <b>Publish now</b>.</li>
+</ol>
+<figure><img src="img/09-check.png" alt="Check the draft, the note and the publish button"><figcaption>Figure 9. The check finds problems before anything goes live.</figcaption></figure>
+<div class="warn">You are the only approver for now. Publish makes the draft live at once for new payments. There is no second approval step.</div>
+<figure><img src="img/10-published.png" alt="The versions table after publishing"><figcaption>Figure 10. After publishing: the new version is live, the old one is kept. Restore brings an old version back as a new version.</figcaption></figure>
+
+<h2>9. Charge a test payment through the published rules</h2>
+<ol class="steps">
+<li>Click <b>Run a test payment</b> at the bottom right.</li>
+<li>Choose the market, way to pay, brand, amount and what the processors answer.</li>
+<li>Click <b>Run payment</b>. The steps show "Routing rules version" and the decision.</li>
+<li>Click <b>5 minutes later</b> to run the lookup, stuck and expiry checks.</li>
+</ol>
+
+<h2>10. What the lab does not do yet</h2>
+<table><tr><th>Not yet</th><th>What it means</th></tr>
+<tr><td>Real processors</td><td>Every answer comes from a script. No money moves.</td></tr>
+<tr><td>Rebills follow the stored card</td><td>The developers' orchestrator sends a rebill to the processor that holds the card. The lab uses the rebill rules.</td></tr>
+<tr><td>Contract minimums on file</td><td>No commitment figures exist yet. Type them on Goals and retries to try them.</td></tr>
+<tr><td>Surcharges and version comparison in live traffic</td><td>Planned next.</td></tr>
+<tr><td>Global Payments</td><td>No statement on file, so no rate. Its payments are left out of a replay.</td></tr></table>
+<p class="key">Words used: BIN, bank identification number (the card prefix). 3-D Secure, the bank's check that the shopper is the card holder. Slice, the payments with the same ship state, source and card prefix. Rebill, a subscription payment the merchant starts.</p>
+</main><style id="theme-toggle-style">/* theme-toggle-v3 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  var h = /theme=(dark|light)/.exec(location.hash || '');
+  if (h) { set(h[1] === 'dark'); try { localStorage.setItem(key, h[1]); } catch (e) {} }
+  else { try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); } }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

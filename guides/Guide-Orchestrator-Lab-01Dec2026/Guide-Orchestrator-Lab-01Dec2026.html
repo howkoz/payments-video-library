@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchestrator Lab Guide</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#ffffff;--ink:#1f2937;--muted:#5f6b7d;--line:#d6dde6;--navy:#1F3864;--warn:#b7791f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:30px;margin:0 0 6px;color:var(--navy)}h2{font-size:22px;margin:38px 0 10px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:17px;margin:22px 0 6px}.lede{color:var(--muted);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+figure{margin:16px 0}figure img,figure svg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figure img.half{max-width:420px}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+ol.steps{padding-left:24px}ol.steps li{margin:5px 0}
+.warn{border-left:4px solid var(--warn);background:#fff8e6;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f7}
+.toc{columns:2;font-size:15px}.key{font-size:13px;color:var(--muted)}code{background:#eef2f7;border-radius:4px;padding:1px 5px}
+</style></head>
+<body><main>
+<h1>The orchestrator lab: a guide to the whole site</h1>
+<p class="lede">What the lab is, how it works underneath, and how to use every page. 1 December 2026. Test data only. No real money moves.</p>
+
+<div class="card"><b>In one minute.</b> The lab is our own copy of the orchestrator, on this computer only. It uses the developers' own tables and copies their rules from their code. It reads six months of real payment history and the processor statements. Scripted processors answer every payment, so nothing is charged. You use it to run test payments, replay a real month through a new routing rule, and build and publish routing rules. You are the only approver for now.</div>
+
+<div class="card toc"><b>Contents</b><br>
+1. What is on the site<br>2. How it works underneath<br>3. Start the site, and when it will not load<br>4. Overview<br>5. Run a test payment<br>6. The three hidden failures<br>7. Payments and Orders<br>8. Routing lab<br>9. Routing rules<br>10. Traffic routing and the other portal pages<br>11. Refresh the data<br>12. What the lab is not</div>
+
+<h2>1. What is on the site</h2>
+<p>The site is the proposed portal design, filled with lab data. The lab adds two pages and one button.</p>
+<figure><svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<rect width="940" height="330" fill="#ffffff"/>
+<rect x="20" y="20" width="200" height="290" rx="12" fill="#22324a"/>
+<text x="40" y="52" font-size="15" font-weight="700" fill="#ffffff">Left menu</text>
+<g font-size="12.5" fill="#c5d0de"><text x="40" y="82">Overview</text><text x="40" y="104">Payments</text><text x="40" y="126">Orders</text><text x="40" y="148">Traffic routing</text></g>
+<g font-size="12.5" font-weight="700" fill="#8fd0bd"><text x="40" y="170">Routing rules (lab)</text><text x="40" y="192">Routing lab (lab)</text></g>
+<g font-size="12.5" fill="#c5d0de"><text x="40" y="214">Processor accounts, Payment form</text><text x="40" y="236">Webhooks, Changes and approvals</text><text x="40" y="258">Team and roles, Company</text><text x="40" y="280">Help and glossary</text></g>
+<rect x="250" y="20" width="320" height="86" rx="10" fill="#e8f1fb" stroke="#a9c3e6"/><text x="266" y="46" font-size="14" font-weight="700" fill="#1F3864">Overview, Payments, Orders</text><text x="266" y="68" font-size="12" fill="#1f2937">Fill from the lab's payments: every test</text><text x="266" y="86" font-size="12" fill="#1f2937">payment you run shows here.</text>
+<rect x="250" y="122" width="320" height="86" rx="10" fill="#eaf5ee" stroke="#9fcfb0"/><text x="266" y="148" font-size="14" font-weight="700" fill="#14532d">Routing rules (lab)</text><text x="266" y="170" font-size="12" fill="#1f2937">Build, test, replay and publish routing.</text><text x="266" y="188" font-size="12" fill="#1f2937">The published version decides test payments.</text>
+<rect x="250" y="224" width="320" height="86" rx="10" fill="#eaf5ee" stroke="#9fcfb0"/><text x="266" y="250" font-size="14" font-weight="700" fill="#14532d">Routing lab (lab)</text><text x="266" y="272" font-size="12" fill="#1f2937">The rate rule replayed on August 2026,</text><text x="266" y="290" font-size="12" fill="#1f2937">priced at each card's contract rate.</text>
+<rect x="600" y="20" width="320" height="140" rx="10" fill="#fdf3dc" stroke="#e6c77a"/><text x="616" y="46" font-size="14" font-weight="700" fill="#7a4b00">Run a test payment (button)</text><text x="616" y="68" font-size="12" fill="#1f2937">Bottom right on every page. Pick a market,</text><text x="616" y="86" font-size="12" fill="#1f2937">card and what the processors answer.</text><text x="616" y="110" font-size="12" fill="#1f2937">5 minutes later: moves the lab clock and</text><text x="616" y="128" font-size="12" fill="#1f2937">runs the lookup, stuck and expiry checks.</text><text x="616" y="148" font-size="12" fill="#1f2937">Clear lab payments: starts again.</text>
+<rect x="600" y="176" width="320" height="134" rx="10" fill="#f7f8fa" stroke="#d6dde6"/><text x="616" y="202" font-size="14" font-weight="700" fill="#334155">Every other page</text><text x="616" y="224" font-size="12" fill="#1f2937">The portal design, with the 23 November</text><text x="616" y="242" font-size="12" fill="#1f2937">Test copy of accounts, team and settings.</text><text x="616" y="266" font-size="12" fill="#1f2937">Traffic routing says which scopes the</text><text x="616" y="284" font-size="12" fill="#1f2937">Routing rules page now decides.</text>
+</svg><figcaption>Figure 1. The site map. Green pages and the amber button are the lab's own.</figcaption></figure>
+
+<h2>2. How it works underneath</h2>
+<p>Three sources feed one local database file. A small engine runs each payment through the same steps as the developers' code. The pages read the result.</p>
+<figure><svg viewBox="0 0 940 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<rect width="940" height="300" fill="#ffffff"/>
+<defs><marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#64748b"/></marker></defs>
+<g font-size="12">
+<rect x="20" y="20" width="250" height="70" rx="10" fill="#f7f8fa" stroke="#d6dde6"/><text x="34" y="44" font-size="13.5" font-weight="700" fill="#334155">Developers' code (read only)</text><text x="34" y="64" fill="#1f2937">table layout and every rule copied,</text><text x="34" y="80" fill="#1f2937">with file and line in SPEC.md</text>
+<rect x="20" y="114" width="250" height="70" rx="10" fill="#f7f8fa" stroke="#d6dde6"/><text x="34" y="138" font-size="13.5" font-weight="700" fill="#334155">23 November Test copy</text><text x="34" y="158" fill="#1f2937">11 processor accounts, 4 routing</text><text x="34" y="174" fill="#1f2937">versions, team and settings</text>
+<rect x="20" y="208" width="250" height="70" rx="10" fill="#f7f8fa" stroke="#d6dde6"/><text x="34" y="232" font-size="13.5" font-weight="700" fill="#334155">The payments database</text><text x="34" y="252" fill="#1f2937">payment log, six months of history,</text><text x="34" y="268" fill="#1f2937">statement rates (read only)</text>
+</g>
+<path d="M272 55 L330 130" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#m)"/><path d="M272 149 L330 149" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#m)"/><path d="M272 243 L330 168" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="334" y="104" width="210" height="90" rx="10" fill="#fdf3dc" stroke="#e6c77a"/><text x="350" y="130" font-size="14" font-weight="700" fill="#7a4b00">Lab database file</text><text x="350" y="152" font-size="12" fill="#1f2937">payments, tries, routing,</text><text x="350" y="170" font-size="12" fill="#1f2937">webhooks, history, rates</text>
+<path d="M546 149 L600 149" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="604" y="74" width="150" height="150" rx="10" fill="#eaf5ee" stroke="#9fcfb0"/><text x="618" y="100" font-size="14" font-weight="700" fill="#14532d">Lab engine</text><g font-size="12" fill="#1f2937"><text x="618" y="122">route</text><text x="618" y="140">charge (scripted)</text><text x="618" y="158">fail over once</text><text x="618" y="176">lookup, stuck, expiry</text><text x="618" y="194">webhooks</text><text x="618" y="212">replay a month</text></g>
+<path d="M756 149 L800 149" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="804" y="104" width="116" height="90" rx="10" fill="#1F3864"/><text x="862" y="140" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">The pages</text><text x="862" y="162" font-size="12" fill="#dbe4f3" text-anchor="middle">127.0.0.1:8811</text>
+</svg><figcaption>Figure 2. Read-only sources on the left, one local file in the middle, the engine and the pages on the right. Nothing is sent anywhere.</figcaption></figure>
+<table><tr><th>Part</th><th>What it holds</th></tr>
+<tr><td>Payments and tries</td><td>The developers' tables: payment intents, payment attempts, webhook deliveries, audit log. Same names and states.</td></tr>
+<tr><td>Accounts and routing</td><td>The 11 Test processor accounts and the published Test routing from 23 November.</td></tr>
+<tr><td>History</td><td>447,550 retry-collapsed payment chains, March to August 2026, by processor, ship state, source and card prefix.</td></tr>
+<tr><td>Rates</td><td>Effective rates and contract rate cards by card brand and type, from the processor statements.</td></tr>
+<tr><td>Scripted processors</td><td>Worldpay, NMI, Nuvei and Braintree stand-ins. They answer from a script and never use a network.</td></tr></table>
+
+<h2>3. Start the site, and when it will not load</h2>
+<ol class="steps">
+<li>In the lab folder, run <code>py -I lab\lab_server.py</code>.</li>
+<li>Open <code>http://127.0.0.1:8811</code> in the browser on this computer.</li>
+</ol>
+<div class="warn">If the browser says "This site can't be reached", the lab server stopped. Start it again with step 1, or ask Claude to start it. The address works only on this computer.</div>
+<table><tr><th>Symptom</th><th>Do this</th></tr>
+<tr><td>"This site can't be reached"</td><td>Start the server (step 1).</td></tr>
+<tr><td>A change to the lab code does not show</td><td>Stop the server and start it again.</td></tr>
+<tr><td>On a phone-sized window there is no left menu</td><td>Click <b>Menu</b> at the top left.</td></tr></table>
+
+<h2>4. Overview</h2>
+<p>The Overview page shows the lab's payments in four looks: Traffic lights, Statement, Briefing and Workbook. The filters change every figure.</p>
+<figure><img src="img/11-overview.png" alt="Overview, traffic lights, with lab payments"><figcaption>Figure 3. Overview with lab payments. The waiting note shows when a payment has no answer yet.</figcaption></figure>
+<table><tr><th>Outcome</th><th>What it means in the lab</th></tr>
+<tr><td>Paid</td><td>A processor approved the payment.</td></tr>
+<tr><td>Bank declined</td><td>The card's bank refused the last try.</td></tr>
+<tr><td>Processor error</td><td>The processor did not complete the last try, or the payment failed after a lookup.</td></tr>
+<tr><td>Waiting for the processor's answer</td><td>The answer was lost. The lookup asks again. Press <b>5 minutes later</b>.</td></tr>
+<tr><td>Checkout unfinished</td><td>The payment expired with no try.</td></tr></table>
+
+<h2>5. Run a test payment</h2>
+<ol class="steps">
+<li>Click <b>Run a test payment</b> at the bottom right.</li>
+<li>Choose the market and the payment type: Online, Phone or Rebill.</li>
+<li>Choose the way to pay and the card brand.</li>
+<li>If a rule tests them, fill in the card type, card prefix and ship state.</li>
+<li>Type the amount.</li>
+<li>Choose what the processors answer.</li>
+<li>Click <b>Run payment</b>. The steps show under the buttons.</li>
+<li>Click <b>5 minutes later</b> to run the lookup, stuck and expiry checks.</li>
+</ol>
+<figure><img class="half" src="img/12-panel.png" alt="The Run a test payment panel"><figcaption>Figure 4. The panel. It remembers your last choices, and the page stays where you were.</figcaption></figure>
+<table><tr><th>What the processors answer</th><th>What happens</th></tr>
+<tr><td>Approved</td><td>Paid on the first try.</td></tr>
+<tr><td>Bank declines: not enough money</td><td>A soft decline. No failover. The payment can be tried again until it expires after 60 minutes.</td></tr>
+<tr><td>Bank declines: lost or stolen card</td><td>A hard decline. Never retried, no failover.</td></tr>
+<tr><td>Processor error, backup processor approves</td><td>The first account fails on its side. The backup account approves on the second try.</td></tr>
+<tr><td>Processor error on both accounts</td><td>Both tries fail. One payment never makes a third try.</td></tr>
+<tr><td>No answer; the lookup later finds it paid</td><td>Waiting, then paid. Press 5 minutes later once.</td></tr>
+<tr><td>No answer; the processor has no record</td><td>Waiting, then failed. Press 5 minutes later twice (7 times for Braintree).</td></tr>
+<tr><td>Hidden failures 1, 2 and 3</td><td>See section 6.</td></tr></table>
+<figure><img class="half" src="img/14-panel-5min.png" alt="The panel after 5 minutes later"><figcaption>Figure 5. After 5 minutes later: the lookup ran and recorded the result.</figcaption></figure>
+<div class="warn">Clear lab payments removes every lab payment, try and webhook. The routing and accounts stay.</div>
+
+<h2>6. The three hidden failures</h2>
+<p>A review of the developers' code on 1 December found these three faults. Each script shows one of them happening.</p>
+<table><tr><th>Script</th><th>What the code does</th><th>What you see</th></tr>
+<tr><td>Hidden failure 1: Worldpay lookup error</td><td>A Worldpay inquiry error is recorded as the charge's result.</td><td>Use a United States card. Press 5 minutes later once. The payment fails, but in the script Worldpay approved the charge.</td></tr>
+<tr><td>Hidden failure 2: in-flight status taken as an error</td><td>Worldpay's "still running" answer is read as a processor error, so the backup is tried.</td><td>Paid on the backup. The steps warn that the shopper can be charged twice.</td></tr>
+<tr><td>Hidden failure 3: answer cut while being read</td><td>A broken reply escapes the lost-answer handling, so the try stays pending.</td><td>Press 5 minutes later once. The payment fails without the processor being asked.</td></tr></table>
+
+<h2>7. Payments and Orders</h2>
+<p>Payments lists every lab payment with its outcome, way to pay, number of tries and the last account tried. Click a row to open it. Orders groups payments by order number.</p>
+<figure><img src="img/15-payments.png" alt="The Payments page with lab payments"><figcaption>Figure 6. Payments. The outcome chips filter the list.</figcaption></figure>
+
+<h2>8. Routing lab</h2>
+<p>Routing lab replays every real payment chain of August 2026 through one rule: the cheapest processor that keeps approval. Approval comes from six months of history on the same ship state, source and card prefix. Fees come from each processor's contract rate for the card.</p>
+<figure><img src="img/16-routing-lab.png" alt="Routing lab"><figcaption>Figure 7. Routing lab. United States online: fees USD 17,952 lower for the month. Canada online: CAD 5,485 lower. Approval does not drop.</figcaption></figure>
+<ol class="steps">
+<li>Open <b>Routing lab</b> in the left menu.</li>
+<li>Use <b>Price by</b> to switch between the contract rate for the card and one rate per processor.</li>
+<li>Use <b>Approval may drop by</b> to allow 0, 0.5, 1 or 2 points lower approval. Each change replays August in 5 to 10 seconds.</li>
+<li>Read where the saving comes from, card by card.</li>
+</ol>
+<figure><img src="img/17-saving-by-card.png" alt="Where the saving comes from, by card"><figcaption>Figure 8. Where the saving comes from. Debit cards cost 1.24 to 1.54% on Worldpay and 3.77% on NMI.</figcaption></figure>
+<p>The page also shows a failover check. Only 49 of 281,412 NMI tries came after a Worldpay try on the same order. So the approval comparison is fair.</p>
+
+<h2>9. Routing rules</h2>
+<p>Routing rules is where you build where payments go. The full guide to this page is <i>Guide-Routing-Rules-Lab-01Dec2026</i>. In short:</p>
+<ol class="steps">
+<li>Choose the market and the payment type.</li>
+<li>On <b>Rules</b>, click <b>Add a rule</b>. Give it a name, conditions and where to send.</li>
+<li>Move the rule up: the first rule that holds decides.</li>
+<li>On <b>Goals and retries</b>, choose a goal: keep order, lowest cost, highest approval or best value.</li>
+<li>On <b>Test a payment</b>, check where one payment goes, step by step.</li>
+<li>On <b>Replay a month</b>, compare the draft with the live version on August 2026.</li>
+<li>On <b>Check and publish</b>, check the draft, write why, and publish.</li>
+</ol>
+<figure><img src="img/04-editor.png" alt="The rule editor"><figcaption>Figure 9. The rule editor. Conditions inside a group are joined by AND, and groups by OR. A rule sends to a priority list, a percentage split or a split between lists.</figcaption></figure>
+<div class="warn">You are the only approver for now. Publish applies at once. Drafts are kept until you publish or discard them, even after a reload.</div>
+<figure><img src="img/08-replay.png" alt="Replay of a month"><figcaption>Figure 10. Replay of Canada online, August 2026: expected fees CAD 50,949 to CAD 49,010, approvals 6,570 to 6,726.</figcaption></figure>
+
+<h2>10. Traffic routing and the other portal pages</h2>
+<p>Traffic routing shows the routing copied from the developers' portal on 23 November. When a Routing rules version is live, a note at the top says which scopes it decides. Processor accounts, Payment form, Webhooks, Changes and approvals, Team and roles and Company show the portal design with the 23 November Test copy. They do not change lab payments.</p>
+
+<h2>11. Refresh the data</h2>
+<table><tr><th>Script (in lab)</th><th>What it does</th><th>When to run it</th></tr>
+<tr><td><code>link_payments.py</code></td><td>Copies history, rates, contract rate cards and the failover check from the payments database, read only.</td><td>After a new month of data is loaded</td></tr>
+<tr><td><code>replay.py</code></td><td>Reruns the Routing lab replay.</td><td>After link_payments.py</td></tr>
+<tr><td><code>seed.py</code></td><td>Rebuilds the lab database from nothing. The old file is archived.</td><td>Only to start again: run link_payments.py after it</td></tr>
+<tr><td><code>run_scenarios.py</code></td><td>Rebuilds the lab and runs one payment of each script.</td><td>Only to start again</td></tr></table>
+<div class="warn">seed.py and run_scenarios.py remove the history, the rate cards and every published Routing rules version from the lab. Run link_payments.py and replay.py after them.</div>
+
+<h2>12. What the lab is not</h2>
+<table><tr><th>Not</th><th>What it means</th></tr>
+<tr><td>A live system</td><td>No processor is called and no money moves. Every answer comes from a script.</td></tr>
+<tr><td>A forecast</td><td>Replay figures are expected values from history for one month.</td></tr>
+<tr><td>The developers' build</td><td>It copies their rules. Rebills, 3-D Secure challenges and the billing address check are simpler in the lab.</td></tr>
+<tr><td>Complete pricing</td><td>Global Payments has no statement, so no rate. Contract minimum volumes are not on file.</td></tr></table>
+<p class="key">Words used: BIN, bank identification number (the card prefix). Chain, the tries on the same card for the same amount within 48 hours, counted once. Slice, the payments with the same ship state, source and card prefix. Rebill, a subscription payment the merchant starts. 3-D Secure, the bank's check that the shopper is the card holder. Source: online (ecom), phone (moto) or rebill (rec).</p>
+</main><style id="theme-toggle-style">/* theme-toggle-v3 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  var h = /theme=(dark|light)/.exec(location.hash || '');
+  if (h) { set(h[1] === 'dark'); try { localStorage.setItem(key, h[1]); } catch (e) {} }
+  else { try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); } }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

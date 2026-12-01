@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace One Order From Cart To Bank</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+</style></head><body><div class="wrap">
+
+<h1>Trace one order from cart to bank</h1>
+<p class="sub">How to follow one card order through every system, and find where it stopped. For Customer Service. The example is one real card order on the United States shop, 16 November 2026.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-Trace-One-Order-From-Cart-To-Bank-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="One card order goes out through seven places and the answer comes back: 1 shop, 2 front door, 3 order system, 4 payment service, 5 Worldpay, 6 card network, 7 bank. A card vault, 4a, opens for saved cards only. Order A took 7,040 milliseconds. Worldpay, the network and the bank together took 1,420 milliseconds.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">One card order: seven places out, and the answer back</text>
+ <path d="M30 58 H884" stroke="#1e40af" stroke-width="2.5" fill="none" marker-end="url(#h1)"/>
+ <text x="460" y="50" text-anchor="middle" font-size="12" fill="#1e40af">the request goes out</text>
+ <g font-family="Segoe UI,Arial,sans-serif">
+ <rect x="18" y="70" width="116" height="110" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <circle cx="38" cy="90" r="13" fill="#1e40af"/><text x="38" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+ <text x="76" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Shop</text>
+ <text x="76" y="146" text-anchor="middle" font-size="12" fill="#1f2937">you press</text><text x="76" y="162" text-anchor="middle" font-size="12" fill="#1f2937">Place order</text>
+ <rect x="146" y="70" width="116" height="110" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <circle cx="166" cy="90" r="13" fill="#1e40af"/><text x="166" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+ <text x="204" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Front door</text>
+ <text x="204" y="146" text-anchor="middle" font-size="12" fill="#1f2937">lets the</text><text x="204" y="162" text-anchor="middle" font-size="12" fill="#1f2937">request in</text>
+ <rect x="274" y="70" width="116" height="110" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <circle cx="294" cy="90" r="13" fill="#1e40af"/><text x="294" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+ <text x="332" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Order system</text>
+ <text x="332" y="136" text-anchor="middle" font-size="12" fill="#5b6b7d">(Hydra)</text>
+ <text x="332" y="154" text-anchor="middle" font-size="12" fill="#1f2937">checks stock,</text><text x="332" y="170" text-anchor="middle" font-size="12" fill="#1f2937">price, tax</text>
+ <rect x="402" y="70" width="116" height="110" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <circle cx="422" cy="90" r="13" fill="#1e40af"/><text x="422" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+ <text x="460" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Payment</text>
+ <text x="460" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">service</text>
+ <text x="460" y="154" text-anchor="middle" font-size="12" fill="#5b6b7d">(Teller) picks</text><text x="460" y="170" text-anchor="middle" font-size="12" fill="#1f2937">the processor</text>
+ <rect x="530" y="70" width="116" height="110" rx="10" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <circle cx="550" cy="90" r="13" fill="#5b6b7d"/><text x="550" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5</text>
+ <text x="588" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Worldpay</text>
+ <text x="588" y="146" text-anchor="middle" font-size="12" fill="#1f2937">the processor</text>
+ <rect x="658" y="70" width="116" height="110" rx="10" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2" stroke-dasharray="6 4"/>
+ <circle cx="678" cy="90" r="13" fill="#5b6b7d"/><text x="678" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">6</text>
+ <text x="716" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Card network</text>
+ <text x="716" y="146" text-anchor="middle" font-size="12" fill="#1f2937">carries it</text><text x="716" y="162" text-anchor="middle" font-size="12" fill="#1f2937">to the bank</text>
+ <rect x="786" y="70" width="116" height="110" rx="10" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2" stroke-dasharray="6 4"/>
+ <circle cx="806" cy="90" r="13" fill="#0f766e"/><text x="806" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">7</text>
+ <text x="844" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Bank</text>
+ <text x="844" y="146" text-anchor="middle" font-size="12" fill="#1f2937">says yes</text><text x="844" y="162" text-anchor="middle" font-size="12" fill="#1f2937">or no</text>
+ </g>
+ <path d="M884 198 H36" stroke="#0f766e" stroke-width="2.5" fill="none" marker-end="url(#h2)"/>
+ <text x="250" y="216" text-anchor="middle" font-size="12" fill="#0f766e">the answer comes back</text>
+ <path d="M460 180 V236" stroke="#d6a84a" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+ <rect x="402" y="236" width="116" height="56" rx="10" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="460" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#a16207">4a Card vault</text>
+ <text x="460" y="278" text-anchor="middle" font-size="12" fill="#1f2937">saved cards only</text>
+ <rect x="560" y="236" width="16" height="12" rx="2" fill="#eaf0fd" stroke="#6b8de3"/><text x="584" y="247" font-size="12" fill="#1f2937">Our systems: they write the log</text>
+ <rect x="560" y="258" width="16" height="12" rx="2" fill="#f4f6f9" stroke="#9fb0c3" stroke-dasharray="3 2"/><text x="584" y="269" font-size="12" fill="#1f2937">Outside: we see only Worldpay's reply</text>
+ <rect x="20" y="304" width="880" height="44" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="40" y="331" font-size="14" fill="#1f2937">Order A, 16 Nov 2026: <tspan font-weight="700">7,040 milliseconds (ms)</tspan> from start to finish. Worldpay, the network and the bank together: <tspan font-weight="700" fill="#0f766e">1,420 ms</tspan>.</text>
+ <defs>
+  <marker id="h1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#1e40af" stroke-width="1.6"/></marker>
+  <marker id="h2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#0f766e" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+
+<div class="now"><b>Watch it run.</b> The interactive figure "Payment machine: the life of one card order" shows the same two orders, with the same stop numbers. Its file is Figure-Payment-Machine-One-Order-29Nov2026.html, in the anatomy-payment-machine folder of ticket PAYMT-557. Press Order A or Order B.</div>
+<p class="note">ms means milliseconds. 1,000 ms is one second. This guide follows a card order on the United States shop, paid through Worldpay. Other markets, other ways to pay and rebills take other paths. This guide does not trace them.</p>
+
+<h2>Part 1. The seven places one order passes</h2>
+<div class="card">
+<svg viewBox="0 0 920 340" role="img" aria-label="Order A wrote 221 log lines from 6 of our services, all with one request id: order system 200, payment service 9, order calculator 5, tax 4, gateway 2, database layer 1.">
+ <rect x="0" y="0" width="920" height="340" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Order A: 221 log lines from 6 of our services, one request identifier (request id)</text>
+ <g font-size="14" fill="#1f2937">
+ <text x="20" y="72">Order system (Hydra)</text><rect x="300" y="58" width="560" height="20" rx="3" fill="#1e40af"/><text x="852" y="73" text-anchor="end" font-weight="700" fill="#ffffff">200</text>
+ <text x="20" y="110">Payment service (Teller)</text><rect x="300" y="96" width="25" height="20" rx="3" fill="#1e40af"/><text x="333" y="111" font-weight="700">9</text>
+ <text x="20" y="148">Order calculator</text><rect x="300" y="134" width="14" height="20" rx="3" fill="#6b8de3"/><text x="322" y="149" font-weight="700">5</text>
+ <text x="20" y="186">Tax</text><rect x="300" y="172" width="11" height="20" rx="3" fill="#6b8de3"/><text x="319" y="187" font-weight="700">4</text>
+ <text x="20" y="224">Gateway (front door)</text><rect x="300" y="210" width="6" height="20" rx="2" fill="#6b8de3"/><text x="314" y="225" font-weight="700">2</text>
+ <text x="20" y="262">Database layer</text><rect x="300" y="248" width="3" height="20" rx="1" fill="#6b8de3"/><text x="311" y="263" font-weight="700">1</text>
+ </g>
+ <path d="M290 48 V276" stroke="#a16207" stroke-width="2" stroke-dasharray="5 4"/>
+ <rect x="560" y="110" width="330" height="62" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="576" y="134" font-size="14" font-weight="700" fill="#a16207">The thread: one request id</text>
+ <text x="576" y="156" font-size="13" fill="#1f2937">Every line carries it. One search finds them all.</text>
+ <text x="20" y="306" font-size="14" font-weight="700" fill="#1f2937">Seven places on the trip. Six of our services write log lines. Worldpay, the network and the bank write none.</text>
+ <text x="20" y="328" font-size="12" fill="#5b6b7d">Order A, United States shop, 16 Nov 2026, 14:17 Coordinated Universal Time (UTC). Order B wrote 251 lines from the same 6 services.</text>
+</svg>
+</div>
+<p>You press Place order on the shop. The page sends one request. It holds the basket, the address and the card. The request then visits seven places and comes back with an answer.</p>
+<ul>
+ <li>Our front door lets the request in. Each of our services stamps the same request id on its log lines.</li>
+ <li>For order A, six of our services wrote 221 log lines. The order system wrote 200 of them.</li>
+ <li>Worldpay, the card network and the bank write nothing in our log. We see only what comes back in Worldpay's reply.</li>
+ <li>The card vault is not on every order's path. It opens only when the customer pays with a saved card.</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>#</th><th>Place</th><th>What it does</th></tr>
+ <tr><td>1</td><td><b>Shop</b></td><td>The customer presses Place order. The page sends one request with the basket, the address and the card. Order A used the shop version 2.14.2.</td></tr>
+ <tr><td>2</td><td><b>Front door</b></td><td>Cloudflare, then our gateway, check who is calling and pass the request in.</td></tr>
+ <tr><td>3</td><td><b>Order system (Hydra)</b></td><td>Turns the basket into an order. It runs a quiet check that the shopper is a person (reCAPTCHA, Google's check). It checks the address and the stock, and works out the price and the tax. It gives the order its number, then asks for the money.</td></tr>
+ <tr><td>4</td><td><b>Payment service (Teller)</b></td><td>Picks the processor account for this market and this kind of order. For order A: Worldpay's mail order and telephone order (MOTO) account, merchant code UNICITYUSUSDMOTO. It writes the payment in Worldpay's language.</td></tr>
+ <tr><td>4a</td><td><b>Card vault</b></td><td>Saved cards only. The payment service looks the card up in the customer's wallet, and the vault hands over the real card number.</td></tr>
+ <tr><td>5</td><td><b>Worldpay</b></td><td>The processor. It receives the payment request and sends back the answer.</td></tr>
+ <tr><td>6</td><td><b>Card network</b></td><td>Carries the request to the bank and the answer back. For order A the network was Visa.</td></tr>
+ <tr><td>7</td><td><b>Bank</b></td><td>The bank that issued the card says yes or no. For order A: JPMorgan Chase Bank said yes. For order B: Bank of America said yes.</td></tr>
+ <tr><td>Back</td><td><b>Payment service, then order system</b></td><td>The payment service writes the payment in its payment ledger. The order system records the payment and marks the order Paid. It queues the follow-up work and answers the shop.</td></tr>
+</table></div>
+<p class="note"><b>Stop 5, since 18 November 2026.</b> A United States card order that Worldpay's mail order account declines can be sent again to the backup gateway, Network Merchants Inc. (NMI). The decline reason on the order can then come from that second try. The same re-send ran from 3 September to 31 October 2026, and was off from 31 October to 18 November 2026. The newest record was read about 22 November 2026, and it shows no pause after 18 November 2026. The state after that is NOT ESTABLISHED.</p>
+<p class="note">The follow-up work for order A: record the tax in InfoTrax, the back-office order system, and announce that the order is complete.</p>
+
+<h2>Part 2. Where the time goes: the bank answer</h2>
+<div class="card">
+<svg viewBox="0 0 920 412" role="img" aria-label="Order A, typed card: whole trip 7,040 milliseconds; the order system asks for the money at 2,745; the payment service's processor call 1,610; inside it, Worldpay, card network and bank together 1,420. Order B, saved card: whole trip 15,430; the order system asks for the money at 6,955, just after the saved card lookup; the processor call 3,137; inside it, Worldpay's reply 1,490 and the card vault 235.">
+ <rect x="0" y="0" width="920" height="412" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Where the time goes: two real orders, 16 Nov 2026 (bars to scale)</text>
+ <text x="40" y="66" font-size="15" font-weight="700" fill="#1e40af">Order A, typed card</text>
+ <rect x="40" y="76" width="383" height="22" rx="4" fill="#9fb0c3"/><text x="433" y="92" font-size="14" font-weight="700" fill="#1f2937">Whole trip: 7,040 ms</text>
+ <path d="M189 72 V104" stroke="#1f2937" stroke-width="2"/>
+ <text x="189" y="120" font-size="12" fill="#1f2937">the order system asks for the money at 2,745 ms</text>
+ <rect x="40" y="130" width="88" height="20" rx="4" fill="#d6a84a"/><text x="138" y="145" font-size="13" fill="#1f2937">The payment service's processor call: 1,610 ms</text>
+ <rect x="40" y="156" width="77" height="20" rx="4" fill="#0f766e"/><text x="127" y="171" font-size="13" font-weight="700" fill="#0f766e">Inside it: Worldpay, card network and bank together, 1,420 ms</text>
+ <text x="40" y="214" font-size="15" font-weight="700" fill="#1e40af">Order B, saved card</text>
+ <rect x="40" y="224" width="840" height="22" rx="4" fill="#9fb0c3"/><text x="50" y="240" font-size="14" font-weight="700" fill="#1f2937">Whole trip: 15,430 ms</text>
+ <path d="M419 220 V252" stroke="#1f2937" stroke-width="2"/>
+ <text x="419" y="268" font-size="12" fill="#1f2937">the order system asks for the money at 6,955 ms,</text>
+ <text x="419" y="283" font-size="12" fill="#1f2937">just after the saved card lookup</text>
+ <rect x="40" y="294" width="171" height="20" rx="4" fill="#d6a84a"/><text x="221" y="309" font-size="13" fill="#1f2937">The payment service's processor call: 3,137 ms</text>
+ <rect x="40" y="320" width="81" height="20" rx="4" fill="#0f766e"/><text x="131" y="335" font-size="13" font-weight="700" fill="#0f766e">Inside it: Worldpay's reply, 1,490 ms</text>
+ <rect x="40" y="346" width="13" height="20" rx="3" fill="#a16207"/><text x="63" y="361" font-size="13" fill="#1f2937">Inside it: card vault, 235 ms</text>
+ <text x="20" y="388" font-size="14" font-weight="700" fill="#1f2937">Order A: Worldpay, the network and the bank answered in 1,420 of the 7,040 ms.</text>
+ <text x="20" y="406" font-size="12" fill="#5b6b7d">One order each, not an average. A typical time is NOT ESTABLISHED.</text>
+</svg>
+</div>
+<p>The trip has a clock. Each of our services writes the time on its log lines. The payment service also times its wait for Worldpay's reply.</p>
+<ul>
+ <li>Order A took 7,040 ms, from the front door to the answer back at the shop.</li>
+ <li>The order system asked for the money at 2,745 ms. Before that, it checked the shopper, the address, the stock, the price and the tax.</li>
+ <li>The payment service's processor call, to Worldpay, took 1,610 ms.</li>
+ <li>Inside that call, Worldpay answered in 1,420 ms. That time is Worldpay, the card network and the bank together. Our records do not split it between the three.</li>
+ <li>So the bank answer took under a second and a half of the seven seconds.</li>
+</ul>
+<p>A saved card adds one stop. Order B took 15,430 ms. The order system asked for the money at 6,955 ms, just after the saved card lookup. The payment service's processor call took 3,137 ms. Inside that call, the card vault took 235 ms and Worldpay's reply took 1,490 ms. From 2,404 to 6,020 ms, the order system wrote mostly database lines. The one named step was saving the order to the customer's recent orders, at 5,251 ms. It wrote no lines at all from 2,532 to 4,891 ms.</p>
+<div class="warn"><b>Two orders, not an average.</b> Order A took 7,040 ms. Order B took 15,430 ms. A typical time for the whole trip is NOT ESTABLISHED. It needs its own measurement.</div>
+
+<h2>Part 3. How to find the order in each system</h2>
+<div class="card">
+<svg viewBox="0 0 920 400" role="img" aria-label="What you have: the order number with its market, the customer number, the date and time with the time zone, how the customer paid and the exact words they saw. The order number and market find the payment record. The payment record holds the request id. The request id finds every log line of our six services. The order number finds Worldpay's record. No payment record means the order stopped before the payment service.">
+ <rect x="0" y="0" width="920" height="400" rx="14" fill="#ffffff"/>
+ <rect x="20" y="20" width="260" height="290" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="150" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">What you have</text>
+ <g font-size="13" fill="#1f2937">
+ <text x="38" y="84">1. The order number</text><text x="56" y="102" fill="#5b6b7d">and its market</text>
+ <text x="38" y="132">2. The customer number</text>
+ <text x="38" y="162">3. The date and time,</text><text x="56" y="180" fill="#5b6b7d">with the time zone</text>
+ <text x="38" y="210">4. How the customer paid</text><text x="56" y="228" fill="#5b6b7d">typed card or saved card</text>
+ <text x="38" y="258">5. The exact words</text><text x="56" y="276" fill="#5b6b7d">the customer saw</text>
+ </g>
+ <path d="M280 92 H330" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#k1)"/>
+ <rect x="336" y="40" width="260" height="110" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="466" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">The payment record</text>
+ <text x="466" y="92" text-anchor="middle" font-size="13" fill="#1f2937">found by order number</text>
+ <text x="466" y="110" text-anchor="middle" font-size="13" fill="#1f2937">and market</text>
+ <text x="466" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">holds the request id</text>
+ <path d="M596 94 H646" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#k1)"/>
+ <rect x="652" y="40" width="248" height="110" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="776" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">The request id finds</text>
+ <text x="776" y="92" text-anchor="middle" font-size="13" fill="#1f2937">every log line of</text>
+ <text x="776" y="110" text-anchor="middle" font-size="13" fill="#1f2937">our six services:</text>
+ <text x="776" y="128" text-anchor="middle" font-size="13" fill="#1f2937">stops 2, 3, 4 and 4a</text>
+ <path d="M466 150 V184 H776 V200" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#k1)"/>
+ <text x="620" y="178" text-anchor="middle" font-size="12" fill="#5b6b7d">the order number also finds</text>
+ <rect x="652" y="206" width="248" height="104" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="776" y="234" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Worldpay's record</text>
+ <text x="776" y="258" text-anchor="middle" font-size="13" fill="#1f2937">stops 5, 6 and 7, as far</text>
+ <text x="776" y="276" text-anchor="middle" font-size="13" fill="#1f2937">as Worldpay's reply shows</text>
+ <text x="776" y="296" text-anchor="middle" font-size="12" fill="#5b6b7d">sometimes 01 to 04 added at the end</text>
+ <rect x="336" y="206" width="260" height="104" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="466" y="234" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">No payment record?</text>
+ <text x="466" y="258" text-anchor="middle" font-size="13" fill="#1f2937">It stopped before stop 4.</text>
+ <text x="466" y="276" text-anchor="middle" font-size="13" fill="#1f2937">Payments searches the shop log</text>
+ <text x="466" y="294" text-anchor="middle" font-size="13" fill="#1f2937">by customer number and market.</text>
+ <rect x="20" y="330" width="880" height="54" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="40" y="354" font-size="14" font-weight="700" fill="#a16207">Always give the full order number with its market.</text>
+ <text x="40" y="374" font-size="13" fill="#1f2937">The same order number exists in other markets. The bare digits also match inside longer numbers.</text>
+ <defs><marker id="k1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<p>Each stop leaves its own record. The Payments team searches these records. One key opens most of them: the request id. The payment record links the order number to its request id.</p>
+<div class="tw"><table>
+ <tr><th>#</th><th>Stop</th><th>The record it leaves</th><th>The key that finds it</th></tr>
+ <tr><td>1</td><td><b>Shop</b></td><td>The shop's own log. Its lines carry the customer number and the market.</td><td>Customer number, market, date and time</td></tr>
+ <tr><td>2</td><td><b>Front door</b></td><td>Two gateway lines: the request in, and the request complete with its total time. For order A: 7,040 ms.</td><td>Request id</td></tr>
+ <tr><td>3</td><td><b>Order system (Hydra)</b></td><td>The order record, with the order number and the payment status. For order A, also 200 log lines, plus 10 from the order calculator, the tax service and the database layer.</td><td>Order number with market, request id</td></tr>
+ <tr><td>4</td><td><b>Payment service (Teller)</b></td><td>The payment record and the payment ledger. Its log keeps each request to Worldpay and each reply in full.</td><td>Order number with market, request id</td></tr>
+ <tr><td>4a</td><td><b>Card vault</b></td><td>One line in the payment service's log, "Vault - Get". Saved cards only.</td><td>Request id</td></tr>
+ <tr><td>5</td><td><b>Worldpay</b></td><td>Worldpay's own record of the payment, under the merchant code. Its times are in UTC.</td><td>Order number. Worldpay sometimes adds two digits, 01 to 04, to the end of it.</td></tr>
+ <tr><td>6</td><td><b>Card network</b></td><td>No record of ours. Worldpay's reply carries the network's own id for the payment, 15 digits long.</td><td>Worldpay's reply</td></tr>
+ <tr><td>7</td><td><b>Bank</b></td><td>No record of ours. Worldpay's reply shows yes or no, the bank's name and an authorisation code. A no carries a reason.</td><td>Worldpay's reply</td></tr>
+</table></div>
+<ul>
+ <li>Give the full order number with its market. Order numbers repeat across markets.</li>
+ <li>Give the time with its time zone. Our log and Worldpay's record use UTC.</li>
+ <li>Order A's number was 1595080. Order B's number was 1595079. Both were United States orders.</li>
+ <li>Ignore the payment service line "Frictionless authentication for order ... succeeded!" on this path. It also fires on mail order charges. Neither Worldpay request carried a 3-D Secure (3DS) block, the bank's identity check.</li>
+</ul>
+<div class="warn"><b>NOT ESTABLISHED.</b> Which of these systems Customer Service can open. Proposed owner: Payments, to accept or reassign.</div>
+
+<h2>Part 4. What each stop means for the customer</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="Did the order reach the payment service? No: it stopped at stops 1 to 3, no payment was asked for and the bank saw nothing. Yes: what did the bank answer? No: declined, read the reason. Yes: paid. No answer recorded: send it to the Payments team.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <rect x="250" y="18" width="420" height="58" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="460" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">Did the order reach the payment service?</text>
+ <text x="460" y="64" text-anchor="middle" font-size="12" fill="#5b6b7d">Payments can tell from the payment record (stop 4)</text>
+ <path d="M300 76 V100 H160 V116" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#q1)"/>
+ <text x="226" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207">No</text>
+ <path d="M620 76 V116" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#q1)"/>
+ <text x="640" y="100" font-size="13" font-weight="700" fill="#0f766e">Yes</text>
+ <rect x="20" y="122" width="280" height="150" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="160" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#a16207">STOPPED BEFORE PAYMENT</text>
+ <text x="160" y="176" text-anchor="middle" font-size="13" fill="#1f2937">Stops 1 to 3: shop, front door</text>
+ <text x="160" y="194" text-anchor="middle" font-size="13" fill="#1f2937">or order system.</text>
+ <text x="160" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">No payment was asked for.</text>
+ <text x="160" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">The bank saw nothing.</text>
+ <rect x="440" y="122" width="360" height="58" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="620" y="157" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">What did the bank answer?</text>
+ <path d="M500 180 V204 H420 V218" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#q1)"/>
+ <path d="M620 180 V218" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#q1)"/>
+ <path d="M740 180 V204 H820 V218" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#q1)"/>
+ <rect x="330" y="224" width="180" height="120" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="420" y="252" text-anchor="middle" font-size="15" font-weight="800" fill="#b91c1c">NO: DECLINED</text>
+ <text x="420" y="276" text-anchor="middle" font-size="13" fill="#1f2937">Read the reason.</text>
+ <text x="420" y="296" text-anchor="middle" font-size="13" fill="#1f2937">Use the guide</text>
+ <text x="420" y="314" text-anchor="middle" font-size="13" fill="#1f2937">"Why a card is declined".</text>
+ <rect x="530" y="224" width="180" height="120" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="620" y="252" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">YES: PAID</text>
+ <text x="620" y="276" text-anchor="middle" font-size="13" fill="#1f2937">The order system</text>
+ <text x="620" y="296" text-anchor="middle" font-size="13" fill="#1f2937">marks the order Paid.</text>
+ <rect x="730" y="224" width="170" height="120" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="815" y="252" text-anchor="middle" font-size="15" font-weight="800" fill="#1e40af">NO ANSWER</text>
+ <text x="815" y="276" text-anchor="middle" font-size="13" fill="#1f2937">No answer recorded,</text>
+ <text x="815" y="296" text-anchor="middle" font-size="13" fill="#1f2937">or you cannot tell:</text>
+ <text x="815" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">the Payments team.</text>
+ <text x="20" y="300" font-size="12" fill="#5b6b7d">On this card path, only the payment</text>
+ <text x="20" y="316" font-size="12" fill="#5b6b7d">service sends the payment to Worldpay.</text>
+ <defs><marker id="q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<p>Where the order stopped tells you what happened to the customer's card. On this card path, the payment service is the only stop that sends the payment to Worldpay. An order that stopped before it asked the bank for nothing.</p>
+<div class="tw"><table>
+ <tr><th>Stop</th><th>If the order stopped here</th><th>What it means for the customer</th></tr>
+ <tr><td><span class="tag" style="background:#a16207">BEFORE PAYMENT</span><br><b>1 Shop</b></td><td>The request never left the page. On the checkout, the Place order button stays grey until the form is complete.</td><td>Nothing was sent, so no payment was asked for.</td></tr>
+ <tr><td><span class="tag" style="background:#a16207">BEFORE PAYMENT</span><br><b>2 Front door</b></td><td>The front door checks who is calling. This guide has no record of an order that stopped here.</td><td>No payment was asked for.</td></tr>
+ <tr><td><span class="tag" style="background:#a16207">BEFORE PAYMENT</span><br><b>3 Order system</b></td><td>The order system can stop an order before the money. Two cases from Hungary, September 2026: "No items" from the order system, and "All shipping methods unavailable", the shop's own wording. Where the person check is set to block, a failed check also stops the order.</td><td>No payment was asked for. The bank saw nothing from this order. The customer sees an error at the checkout.</td></tr>
+ <tr><td><span class="tag" style="background:#1e40af">PAYMENT</span><br><b>4 Payment service</b><br><b>4a Card vault</b></td><td>The payment service picks the account and sends the payment. For a saved card, it first fetches the card from the vault.</td><td>What the customer sees if the order stops at this stop is NOT ESTABLISHED. Send it to the Payments team.</td></tr>
+ <tr><td><span class="tag" style="background:#b91c1c">THE BANK'S ANSWER</span><br><b>5 Worldpay</b><br><b>6 Card network</b><br><b>7 Bank</b></td><td>The bank answers yes or no. A no is a decline, with a reason.</td><td>A decline: read the reason on the order, and use the guide "Why a card is declined" (PAYMT-628). On 36,172 declines, 1 January to 22 September 2026, our record kept only the sentence "we were unable to process your payment".</td></tr>
+ <tr><td><span class="tag" style="background:#0f766e">BACK</span><br><b>Payment service, then order system</b></td><td>The payment service writes the payment in its ledger. The order system marks the order Paid and queues the follow-up work.</td><td>The bank said yes. The order is Paid.</td></tr>
+</table></div>
+<div class="now"><b>The person check (reCAPTCHA).</b> The read of 11 November 2026: in the United States, sign-up, enroll, guest checkout and Quick Pay block. Logged-in orders and login only score. Other markets only score. Order A, a logged-in order on 16 November 2026, confirms it. Its check gave a score of 1 against a pass mark of 0.5, and was set to "log".</div>
+
+<h3>What to say</h3>
+<div class="tw"><table>
+ <tr><th>Where it stopped</th><th>Say this</th><th>Do not say</th></tr>
+ <tr><td><b>Before payment</b></td><td>"Your order did not reach the payment step, so your card was not charged for it. Please try the order again. If you see the same error, tell us the exact words."</td><td>"Your bank declined it."</td></tr>
+ <tr><td><b>The bank said no</b></td><td>Use the line for the reason in the guide "Why a card is declined".</td><td>"We know why your bank declined it", unless the reason says why.</td></tr>
+ <tr><td><b>The bank said yes</b></td><td>"Your bank approved the payment, and your order is paid."</td><td>A date for when the money leaves the account. That date is NOT ESTABLISHED.</td></tr>
+ <tr><td><b>You cannot tell</b></td><td>"I am sending this to our Payments team to check where the order stopped."</td><td>A guess at where it stopped.</td></tr>
+</table></div>
+
+<h2>Part 5. When to hand it to Payments</h2>
+<div class="card">
+<svg viewBox="0 0 920 330" role="img" aria-label="Send these to the Payments team: the full order number, the market, the customer number, the date and time with the time zone, how the customer paid, the exact words the customer saw, and the decline reason as shown on the order. Send it soon: the log search keeps 15 days.">
+ <rect x="0" y="0" width="920" height="330" rx="14" fill="#ffffff"/>
+ <rect x="20" y="20" width="560" height="290" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="44" y="52" font-size="16" font-weight="700" fill="#1e40af">Send these to the Payments team</text>
+ <g font-size="14" fill="#1f2937">
+ <rect x="44" y="70" width="16" height="16" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="72" y="84">1. The full order number</text>
+ <rect x="44" y="102" width="16" height="16" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="72" y="116">2. The market</text>
+ <rect x="44" y="134" width="16" height="16" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="72" y="148">3. The customer number</text>
+ <rect x="44" y="166" width="16" height="16" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="72" y="180">4. The date and time, with the time zone</text>
+ <rect x="44" y="198" width="16" height="16" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="72" y="212">5. How the customer paid: typed card, saved card, or another way</text>
+ <rect x="44" y="230" width="16" height="16" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="72" y="244">6. The exact words the customer saw</text>
+ <rect x="44" y="262" width="16" height="16" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="72" y="276">7. The decline reason as shown on the order, if any</text>
+ </g>
+ <rect x="600" y="20" width="300" height="290" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="750" y="52" text-anchor="middle" font-size="16" font-weight="700" fill="#a16207">Send it soon</text>
+ <circle cx="750" cy="122" r="46" fill="#ffffff" stroke="#a16207" stroke-width="4"/>
+ <path d="M750 122 V90 M750 122 L774 134" stroke="#a16207" stroke-width="4" stroke-linecap="round"/>
+ <text x="750" y="198" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2937">15 days</text>
+ <text x="750" y="222" text-anchor="middle" font-size="13" fill="#1f2937">The log search keeps</text>
+ <text x="750" y="240" text-anchor="middle" font-size="13" fill="#1f2937">about 15 days of lines.</text>
+ <text x="750" y="266" text-anchor="middle" font-size="12" fill="#5b6b7d">After that, only a selected set of</text>
+ <text x="750" y="284" text-anchor="middle" font-size="12" fill="#5b6b7d">the payment service's lines is kept.</text>
+</svg>
+</div>
+<p>Send the order to the Payments team in these cases.</p>
+<ul>
+ <li>The decline reason is missing, or reads "Duplicate transaction". (From the guide "Why a card is declined", PAYMT-628.)</li>
+ <li>The customer reports two charges for the same subscription month. (From the guide "Subscription declines", PAYMT-403.)</li>
+ <li>The decline reason is not in the guides, and the customer is stuck. (From the guide "Subscription declines", PAYMT-403.)</li>
+ <li>The customer reports two charges for one one-time order. (Proposed in this guide.)</li>
+ <li>You cannot tell where the order stopped. (Proposed in this guide.)</li>
+ <li>The customer says the bank shows a charge, but the order is not Paid. (Proposed in this guide.)</li>
+ <li>The order stopped before payment, and the customer sees the same error again. (Proposed in this guide.)</li>
+</ul>
+<p class="note">The four proposed cases are for the Payments team to accept or change. Proposed owner: Payments.</p>
+<ul>
+ <li>Send it soon. On 24 September 2026, the log search reached back 15 days.</li>
+ <li>Since 24 September 2026, the Payments team copies a selected set of the payment service's log lines into the payments database each morning. The set holds the requests to the processors, their replies and the ledger lines. The wallet and vault lookups are not copied. The shop and order system lines are not copied.</li>
+</ul>
+
+<h3>What this guide cannot tell you</h3>
+<div class="warn"><b>NOT ESTABLISHED.</b>
+<ul style="margin:6px 0 0">
+ <li>Which of these systems Customer Service can open. Proposed owner: Payments, to accept or reassign.</li>
+ <li>What happens inside the card network and inside the bank. We see only what comes back in Worldpay's reply.</li>
+ <li>A typical time for the whole trip. Two orders were timed: 7,040 ms and 15,430 ms.</li>
+ <li>Capture as a separate step. The order asks for "AuthorizeAndCapture" and the ledger says "sale". The reply says AUTHORISED, and no second call appears in the log.</li>
+ <li>When the money moves for one order (settlement). It was not traced for these orders. Worldpay pays out in batches, each with a settlement date.</li>
+ <li>Other paths: other markets, Apple Pay, Google Pay, PayPal, rebills and orders our staff enter. This guide does not trace them.</li>
+ <li>What the customer sees when an order stops at the payment service.</li>
+</ul></div>
+
+<h2>Quick answers</h2>
+<p class="q">The customer pressed Place order and saw an error. Was the card charged?</p>
+<p>Find where the order stopped. If it stopped before the payment service, no payment was asked for. If you cannot tell, send it to the Payments team with the seven items in Part 5.</p>
+<p class="q">Why did the order take so long?</p>
+<p>Order A took 7,040 ms and order B took 15,430 ms. The bank answer was 1,420 ms of order A. A typical time is NOT ESTABLISHED.</p>
+<p class="q">I paid with a saved card. Is that different?</p>
+<p>Yes, by one stop. The payment service fetches the real card from the card vault. On order B, that took 235 ms.</p>
+<p class="q">Can you see why the bank said no?</p>
+<p>We see only the reason the bank sends back. Use the guide "Why a card is declined". What the bank checked is NOT ESTABLISHED.</p>
+<p class="q">When will the money leave my account?</p>
+<p>We do not know for one order. Settlement was not traced. Do not give the customer a date.</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>Request</b></td><td>The one message the shop sends when the customer presses Place order.</td></tr>
+ <tr><td><b>Request id</b></td><td>The request identifier. Each of our services stamps it on every log line for that request.</td></tr>
+ <tr><td><b>Log line</b></td><td>One note a service writes about its work, with the time.</td></tr>
+ <tr><td><b>Order system (Hydra)</b></td><td>Our system that turns a basket into an order and asks for the money.</td></tr>
+ <tr><td><b>Payment service (Teller)</b></td><td>Our service that picks the processor account and sends the payment.</td></tr>
+ <tr><td><b>Card vault</b></td><td>Where saved cards are kept. The payment service fetches the card number from it.</td></tr>
+ <tr><td><b>Processor</b></td><td>The company that sends our payment on to the card network, for example Worldpay.</td></tr>
+ <tr><td><b>Card network</b></td><td>The company that carries the payment between the processor and the bank, for example Visa.</td></tr>
+ <tr><td><b>Bank</b></td><td>The bank that issued the customer's card. It says yes or no.</td></tr>
+ <tr><td><b>Authorisation code</b></td><td>The code the bank sends with a yes.</td></tr>
+ <tr><td><b>Payment ledger</b></td><td>The payment service's own book of payments.</td></tr>
+ <tr><td><b>Settlement</b></td><td>When the money actually moves to us. Worldpay pays out in batches.</td></tr>
+ <tr><td><b>Milliseconds (ms)</b></td><td>Thousandths of a second. 1,000 ms is one second.</td></tr>
+ <tr><td><b>Coordinated Universal Time (UTC)</b></td><td>The world clock our log and Worldpay use.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>The fact sheet "The life of one order", 16 Nov 2026 (PAYMT-557): orders 1595080 and 1595079, read from the live log. The shop checkout, captured the same day.</li>
+ <li>The figure "Payment machine: the life of one card order", 29 Nov 2026 (PAYMT-557), built from the same two orders.</li>
+ <li>The guide "Why a card is declined", 30 Nov 2026 (PAYMT-628). The guide "Subscription declines", 30 Nov 2026 (PAYMT-403).</li>
+ <li>The Payments team's records: shop and order system errors, September 2026. Order numbers across markets, October 2026. Worldpay's two added digits, November 2026. The log search's 15 days and the morning copy, 24 September 2026. The person check settings, read 11 November 2026. The list of payment service lines copied each morning, 6 October 2026. The backup gateway re-sends, read from the data in November 2026. The record that the frictionless line also fires on mail order charges, 17 September 2026. Worldpay's payout batches, 14 September 2026.</li>
+ <li>The figure rounds the vault to 230 ms and uses the log platform's 6,941 ms. This guide uses the trace's own times.</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026, corrected the same day after the Verifier's check.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Alerts When It Breaks</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.ne{color:var(--red);font-weight:700}
+</style></head><body><div class="wrap">
+
+<h1>What alerts when it breaks</h1>
+<p class="sub">Which alerts fire when a payment fault starts, who receives them, and how long a fault goes unseen. For leadership and developers. The monitor list and the channel members were read on 30 November 2026.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-What-Alerts-When-It-Breaks-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 380" role="img" aria-label="An alert has to do four things: fire, post, reach people who can act, and be read. In the Japan case of 5 September 2026 it fired and posted, but reached 4 people and was 1 of 195 messages. In the shop case of 18 September 2026 it fired and posted nothing.">
+ <rect x="0" y="0" width="920" height="380" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="18" font-weight="700" fill="#1f2937">An alert has to do four things</text>
+ <rect x="20" y="48" width="190" height="78" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="115" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">1. Fires</text>
+ <text x="115" y="106" text-anchor="middle" font-size="13" fill="#1f2937">a monitor sees the fault</text>
+ <rect x="250" y="48" width="190" height="78" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="345" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">2. Posts</text>
+ <text x="345" y="106" text-anchor="middle" font-size="13" fill="#1f2937">a message lands in a channel</text>
+ <rect x="480" y="48" width="190" height="78" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="575" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">3. Reaches</text>
+ <text x="575" y="106" text-anchor="middle" font-size="13" fill="#1f2937">people who can act are there</text>
+ <rect x="710" y="48" width="190" height="78" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="805" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">4. Is read</text>
+ <text x="805" y="106" text-anchor="middle" font-size="13" fill="#1f2937">someone picks it out and acts</text>
+ <path d="M210 87 H244" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f1a)"/>
+ <path d="M440 87 H474" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f1a)"/>
+ <path d="M670 87 H704" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#f1a)"/>
+ <text x="20" y="160" font-size="15" font-weight="700" fill="#1f2937">Japan, 5 September 2026</text>
+ <rect x="20" y="170" width="190" height="72" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="34" y="194" font-size="14" font-weight="800" fill="#0f766e">YES</text>
+ <text x="34" y="214" font-size="12" fill="#1f2937">fired on day 1, then</text><text x="34" y="231" font-size="12" fill="#1f2937">every hour for 7 days</text>
+ <rect x="250" y="170" width="190" height="72" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="264" y="194" font-size="14" font-weight="800" fill="#0f766e">YES</text>
+ <text x="264" y="214" font-size="12" fill="#1f2937">posted to</text><text x="264" y="231" font-size="12" fill="#1f2937">#payments_alerts</text>
+ <rect x="480" y="170" width="190" height="72" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="494" y="194" font-size="14" font-weight="800" fill="#a16207">ONLY 4 PEOPLE</text>
+ <text x="494" y="214" font-size="12" fill="#1f2937">4 people, none from</text><text x="494" y="231" font-size="12" fill="#1f2937">Payment Operations</text>
+ <rect x="710" y="170" width="190" height="72" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="724" y="194" font-size="14" font-weight="800" fill="#b91c1c">NO</text>
+ <text x="724" y="214" font-size="12" fill="#1f2937">1 of 195 that day. Day 7:</text><text x="724" y="231" font-size="12" fill="#1f2937">Payments found it by hand.</text>
+ <text x="20" y="274" font-size="15" font-weight="700" fill="#1f2937">Shop monitor, Hungary, 18 September 2026</text>
+ <rect x="20" y="284" width="190" height="72" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="34" y="308" font-size="14" font-weight="800" fill="#0f766e">YES</text>
+ <text x="34" y="328" font-size="12" fill="#1f2937">triggered 5 minutes after</text><text x="34" y="345" font-size="12" fill="#1f2937">the first failure</text>
+ <rect x="250" y="284" width="190" height="72" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="264" y="308" font-size="14" font-weight="800" fill="#b91c1c">NO</text>
+ <text x="264" y="328" font-size="12" fill="#1f2937">no post from it found,</text><text x="264" y="345" font-size="12" fill="#1f2937">since it was made, 24 Jun</text>
+ <rect x="480" y="284" width="190" height="72" rx="10" fill="#eef1f5" stroke="#c3ccd7"/>
+ <text x="494" y="324" font-size="13" fill="#5b6b7d">never got here</text>
+ <rect x="710" y="284" width="190" height="72" rx="10" fill="#eef1f5" stroke="#c3ccd7"/>
+ <text x="724" y="324" font-size="13" fill="#5b6b7d">never got here</text>
+ <defs><marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+
+<div class="now"><b>The one message.</b> Alarms exist, and they do fire. The weak points are who is told, and whether the message can be read. An alert that fired is not an alert that someone received.</div>
+
+<table>
+ <tr><th>Number</th><th>What it is</th></tr>
+ <tr><td><b>7 days</b></td><td>The middle time from a fault starting to anyone noticing, across 63 real faults (register of 14 September 2026).</td></tr>
+ <tr><td><b>195</b></td><td>Alert messages in the payment alerts channel on 5 September 2026. The channel had 4 people.</td></tr>
+ <tr><td><b>22</b></td><td>Alert messages in the same channel on 29 November 2026. The channel still has 4 people.</td></tr>
+ <tr><td><b>35 of 150</b></td><td>Monitors that name no channel, person, paging service or workflow in their own message, read 30 November 2026 (23.3%).</td></tr>
+</table>
+
+<h2>Part 1. What an alert is and who receives it</h2>
+<div class="card">
+<svg viewBox="0 0 920 600" role="img" aria-label="Where each group of monitors posts and who owns it, read 30 November 2026.">
+ <rect x="0" y="0" width="920" height="600" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="15" font-weight="800" fill="#5b6b7d">THE MONITORS</text>
+ <text x="330" y="32" font-size="15" font-weight="800" fill="#5b6b7d">WHERE THE MESSAGE GOES</text>
+ <text x="640" y="32" font-size="15" font-weight="800" fill="#5b6b7d">NAMED IN THE RECORD</text>
+ <g font-size="13" fill="#1f2937">
+ <rect x="20" y="46" width="270" height="64" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="34" y="72" font-weight="700">8 [Payments] monitors</text><text x="34" y="94">processor faults, errors, volume</text>
+ <rect x="330" y="46" width="270" height="64" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="344" y="72" font-weight="700">#payments_alerts: 4 people</text><text x="344" y="94">and Walter Portillo's direct messages</text>
+ <rect x="640" y="46" width="260" height="64" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="654" y="72" font-weight="700">Walter Portillo</text><text x="654" y="94">created all 8, 5 Aug 2026</text>
+
+ <rect x="20" y="124" width="270" height="64" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="34" y="150" font-weight="700">Checkout, Processors</text><text x="34" y="172">1 of 3 checkout monitors</text>
+ <rect x="330" y="124" width="270" height="64" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="344" y="150" font-weight="700">#checkout-monitors: 9 people</text><text x="344" y="172">Payment Operations is in it</text>
+ <rect x="640" y="124" width="260" height="64" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="654" y="150" font-weight="700" fill="#b91c1c">NOT ESTABLISHED</text><text x="654" y="172">creator not in the channel</text>
+
+ <rect x="20" y="202" width="270" height="64" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="34" y="228" font-weight="700">19 order and payment-path monitors</text><text x="34" y="250">orders, ledger, Nuvei, card updates</text>
+ <rect x="330" y="202" width="270" height="64" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="344" y="228" font-weight="700">#orders-payments-alerts</text><text x="344" y="250">private: members NOT ESTABLISHED</text>
+ <rect x="640" y="202" width="260" height="64" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="654" y="228" font-weight="700">Spencer Harris 9, Fidel Bello 6</text><text x="654" y="250">Devin Stockwell 3, Pablo Ferrari 1</text>
+
+ <rect x="20" y="280" width="270" height="64" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="34" y="306" font-weight="700">6 shop monitors</text><text x="34" y="328">storefront errors and failures</text>
+ <rect x="330" y="280" width="270" height="64" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="344" y="306" font-weight="700">#shop-alerts: 11 people</text><text x="344" y="328">Error Spike: no post from it found</text>
+ <rect x="640" y="280" width="260" height="64" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="654" y="306" font-weight="700">Error Spike: Griselda Balmaceda</text><text x="654" y="328">plus 2 more creators</text>
+
+ <rect x="20" y="358" width="270" height="64" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="34" y="384" font-weight="700">Payments' own: monitor and 2 watches</text><text x="34" y="406">verdict in the first line</text>
+ <rect x="330" y="358" width="270" height="64" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="344" y="384" font-weight="700">#payment-universe-monitor</text><text x="344" y="406">4 people</text>
+ <rect x="640" y="358" width="260" height="64" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="654" y="384" font-weight="700">Payments: Howard Koziara</text><text x="654" y="406">built them, Sep and Oct 2026</text>
+
+ <rect x="20" y="436" width="270" height="64" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="34" y="462" font-weight="700">49 monitors that page someone</text><text x="34" y="484">none of the 8 [Payments] ones</text>
+ <rect x="330" y="436" width="270" height="64" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="344" y="462" font-weight="700">SquadCast 39, Datadog On-Call 10</text><text x="344" y="484" font-size="11">SquadCast: api-team 30, shop 7, growth 1, it-ops 1</text>
+ <rect x="640" y="436" width="260" height="64" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="654" y="462" font-weight="700">On-Call 10: Sebastian Zenobio</text><text x="654" y="484">on call: NOT ESTABLISHED</text>
+
+ <rect x="20" y="514" width="270" height="64" rx="10" fill="#eef1f5" stroke="#c3ccd7"/>
+ <text x="34" y="540" font-weight="700">35 of 150 monitors (23.3%)</text><text x="34" y="562">name no recipient</text>
+ <rect x="330" y="514" width="270" height="64" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="344" y="540" font-weight="700" fill="#b91c1c">No recipient in the monitor</text><text x="344" y="562">other routing: NOT ESTABLISHED</text>
+ <rect x="640" y="514" width="260" height="64" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="654" y="540" font-weight="700" fill="#b91c1c">NOT ESTABLISHED</text><text x="654" y="562">for the list as a whole</text>
+ </g>
+ <g stroke="#5b6b7d" stroke-width="2" fill="none">
+ <path d="M290 78 H324" marker-end="url(#f2a)"/><path d="M600 78 H634" marker-end="url(#f2a)"/>
+ <path d="M290 156 H324" marker-end="url(#f2a)"/><path d="M600 156 H634" marker-end="url(#f2a)"/>
+ <path d="M290 234 H324" marker-end="url(#f2a)"/><path d="M600 234 H634" marker-end="url(#f2a)"/>
+ <path d="M290 312 H324" marker-end="url(#f2a)"/><path d="M600 312 H634" marker-end="url(#f2a)"/>
+ <path d="M290 390 H324" marker-end="url(#f2a)"/><path d="M600 390 H634" marker-end="url(#f2a)"/>
+ <path d="M290 468 H324" marker-end="url(#f2a)"/><path d="M600 468 H634" marker-end="url(#f2a)"/>
+ <path d="M290 546 H324" marker-end="url(#f2a)"/><path d="M600 546 H634" marker-end="url(#f2a)"/>
+ </g>
+ <defs><marker id="f2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+ <text x="460" y="594" text-anchor="middle" font-size="12" fill="#5b6b7d">Datadog monitor list and chat channel members, both read 30 November 2026.</text>
+</svg>
+</div>
+<ul>
+ <li>A monitor is a rule that watches a number. It sends a message when the number crosses a line.</li>
+ <li>Every payment monitor in this guide is in Datadog, the monitoring tool, except one Grafana alert. Grafana is in test as Datadog's replacement.</li>
+ <li>A monitor sends its message to a target: a chat channel, a person, or a paging service.</li>
+ <li>Only the people in the target channel can see the alert there.</li>
+ <li>On 30 November 2026, Datadog held 150 monitors. 35 of the 150 name no channel, person, paging service or workflow in their own message (23.3%).</li>
+ <li>Of the other 115, 39 page SquadCast, 10 page Datadog On-Call and 1 runs a Datadog workflow. The other 65 name a channel or a person.</li>
+ <li>Whether another routing rule sends those 35 to a person is NOT ESTABLISHED.</li>
+</ul>
+
+<h3>Every payment alert, where it goes, and who owns it</h3>
+<div class="tw"><table>
+ <tr><th>Alert</th><th>What it watches</th><th>Where it posts, and who is there (30 Nov 2026)</th><th>Owner, from the record</th></tr>
+ <tr><td><b>8 [Payments] monitors</b> (Datadog)</td><td>A processor that rejects us for our own setup. A processor that stopped logging failures. Service errors. Errors we can fix. Unusual declines by market and processor. Traffic and refund volume drops.</td><td>#payments_alerts, 4 people: Derek Hansen, Fidel Bello, Walter Portillo, Devin Stockwell. Also Walter Portillo's direct messages. One monitor (fatal code error) names "payments-alerts" with a hyphen. A channel search on 30 Nov 2026 found no channel with that name.</td><td>Walter Portillo. He created all 8 on 5 Aug 2026 and is the named target on all 8. Chat title: Senior Product Manager, Checkout (read 14 Sep 2026).</td></tr>
+ <tr><td><b>Checkout, Processors</b> (monitor 1328840)</td><td>Processor errors by market. It leaves out ordinary refusals by matching the message text.</td><td>#checkout-monitors, 9 people. Payment Operations is one of them.</td><td><span class="ne">NOT ESTABLISHED.</span> David Aintablian created the monitor (23 Mar 2025) and the channel (11 Mar 2025). He is not in the channel on 30 Nov 2026.</td></tr>
+ <tr><td><b>19 order and payment-path monitors</b></td><td>Order failures and volume. Orders stopped. Duplicate authorizations (a possible double charge). Payment ledger write failed. Nuvei gateway faults. Cards closed by the Worldpay Account Updater. The rebill batch declines still reaching the payment service.</td><td>#orders-payments-alerts. A private channel: a channel search from the Payments account does not find it. Members: <span class="ne">NOT ESTABLISHED</span>.</td><td>Creators: Spencer Harris (9 order monitors), Fidel Bello (6 Nuvei monitors), Devin Stockwell (3), Pablo Ferrari (1).</td></tr>
+ <tr><td><b>6 shop monitors</b></td><td>Storefront errors, order error rate, Apple Pay subscription failures, the Japan identity check flow, shop translations.</td><td>#shop-alerts, 11 people.</td><td>"Error Spike by Message and Country" (monitor 20740301): Griselda Balmaceda, created 24 Jun 2026 14:26 Coordinated Universal Time (UTC). It is in Alert state on 30 Nov 2026. No post from it is found in #shop-alerts.</td></tr>
+ <tr><td><b>Payments Space Monitor</b> (our own)</td><td>Five alarms: rejected for our own reasons, traffic vanished, failures jumped, went blind, stuck red over 24 hours. A morning digest with the verdict in the first line.</td><td>#payment-universe-monitor, 4 people: Howard Koziara, George Soto, John Fry, Walter Portillo.</td><td>Payments: Howard Koziara. He built it on 14 Sep 2026 and created the channel.</td></tr>
+ <tr><td><b>Card-testing attack watch</b></td><td>United States card orders on both processors, every hour. It speaks only on change, plus one "alive" line a day.</td><td>#payment-universe-monitor (same 4 people).</td><td>Payments: Howard Koziara (ticket PAYMT-150).</td></tr>
+ <tr><td><b>Cards left charged watch</b>, 07:25 daily</td><td>Card charges on cancelled orders, and failed split payments, with no refund after 14 days.</td><td>#payment-universe-monitor (same 4 people).</td><td>Payments: Howard Koziara (ticket PAYMT-240). By design, the message lists each charge and where to refund it.</td></tr>
+ <tr><td><b>Dunning morning check</b> (rebill retries)</td><td>Did the retries run overnight. Retries due with nothing logged. An order charged again after an approved retry.</td><td>It writes a findings file each morning, by design. Posting it to a channel is an option for Payments.</td><td>Payments (scheduled task "Dunning morning", ticket PAYMT-403).</td></tr>
+ <tr><td><b>Grafana card-attack alert</b></td><td>"Card fraud attack getting past Cloudflare". On 24 Nov 2026 it fired at 12:46 pm and cleared at 12:56 pm, Eastern time.</td><td>Where it posts: <span class="ne">NOT ESTABLISHED</span>. Talon Andersen (development operations, DevOps) asked Payments at 1:02 pm.</td><td>Alert creator: <span class="ne">NOT ESTABLISHED</span>. Grafana was built by Sebastian Zenobio and is run by Talon Andersen and Nelson Araujo.</td></tr>
+ <tr><td><b>3 Payment Card Industry (PCI) log monitors</b></td><td>The audit log or log pipeline stopped for the card payment services.</td><td>An email address for security alerts.</td><td>Terrence Rhude (creator of all 3).</td></tr>
+ <tr><td><b>30 SquadCast api-team monitors</b></td><td>Errors in the order application and its application programming interface (API). Two watch the payment path: monitor 20836115, payment-webhook replay, and monitor 1297627, rebill "Autoorders High Failures" (No Data on 30 Nov 2026).</td><td>The paging service SquadCast, target "squadcast-api-team". Who is on call: <span class="ne">NOT ESTABLISHED</span>.</td><td>Several creators. Monitor 20836115: Devin Stockwell (29 Jun 2026). Monitor 1297627: Tyler Wall. None of the 8 [Payments] monitors uses a paging service.</td></tr>
+ <tr><td><b>9 more SquadCast monitors</b></td><td>7 scripted shop visits (synthetic tests), 1 scripted enrolment visit, and 1 Cloudflare monitor for a possible denial-of-service attack.</td><td>SquadCast targets "squadcast-shop" (7), "squadcast-growth" (1) and "squadcast-it-ops" (1). Who is on call: <span class="ne">NOT ESTABLISHED</span>.</td><td>Josh McNichols (4), Tyler Wall (3), Griselda Balmaceda (2).</td></tr>
+ <tr><td><b>10 Datadog On-Call monitors</b></td><td>Health of the production server cluster: server processor (central processing unit, CPU) and memory use, restarting or failed server containers.</td><td>Datadog On-Call, target "oncall-devops". Who is on that rota: <span class="ne">NOT ESTABLISHED</span>.</td><td>Sebastian Zenobio (creator of all 10).</td></tr>
+</table></div>
+<p class="note"><b>Fairness note.</b> A name here shows who is on the record, not who is at fault. Walter Portillo built the [Payments] monitors, and their alert text explains its own design. The gap is that he is the only person named on all 8, with no paging route behind him. Griselda Balmaceda's name comes from the monitor record. Why her monitor does not post is NOT ESTABLISHED, and the name is not blame.</p>
+<p class="note">Two controls are not alerts. The decline throttle blocks a logged-in customer after 5 declines in an hour, and a daily task reviews its blocks. The Fraud and reCAPTCHA watch board has 38 tiles: it is a screen that someone must open, not a message that comes to you.</p>
+
+<h2>Part 2. A day of alert messages</h2>
+<div class="card">
+<svg viewBox="0 0 920 400" role="img" aria-label="5 September 2026: 195 messages in #payments_alerts, 4 people. 29 November 2026: 22 messages, 12 triggered or warning and 10 recovered, 4 people.">
+ <rect x="0" y="0" width="920" height="400" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="18" font-weight="700" fill="#1f2937">Messages in #payments_alerts in one day</text>
+ <text x="20" y="74" font-size="15" font-weight="700" fill="#1f2937">5 Sep 2026</text>
+ <rect x="130" y="54" width="700" height="30" rx="6" fill="#b91c1c"/>
+ <text x="840" y="75" font-size="17" font-weight="800" fill="#1f2937">195</text>
+ <text x="130" y="106" font-size="13" fill="#1f2937">4 people in the channel. The right alarm was already red for another problem, so its state never changed.</text>
+ <text x="20" y="150" font-size="15" font-weight="700" fill="#1f2937">29 Nov 2026</text>
+ <rect x="130" y="130" width="43" height="30" rx="4" fill="#d97706"/>
+ <rect x="173" y="130" width="36" height="30" rx="4" fill="#0f766e"/>
+ <text x="220" y="151" font-size="17" font-weight="800" fill="#1f2937">22</text>
+ <text x="256" y="151" font-size="13" fill="#1f2937">12 triggered or warning (orange), 10 recovered (green). Still 4 people.</text>
+ <text x="130" y="182" font-size="12" fill="#5b6b7d">One day each, 00:00 to 24:00 Coordinated Universal Time (UTC). One day is a count, not an average.</text>
+ <rect x="20" y="206" width="430" height="176" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="38" y="234" font-size="15" font-weight="800" fill="#0f766e">CHANGED SINCE SEPTEMBER</text>
+ <text x="38" y="262" font-size="13" fill="#1f2937">"Recovered" messages now arrive.</text>
+ <text x="38" y="284" font-size="13" fill="#1f2937">A group that stops failing now clears.</text>
+ <text x="38" y="306" font-size="13" fill="#1f2937">Three monitors' rules changed on 21 Sep 2026.</text>
+ <text x="38" y="328" font-size="13" fill="#1f2937">Who changed them: NOT ESTABLISHED.</text>
+ <rect x="470" y="206" width="430" height="176" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="488" y="234" font-size="15" font-weight="800" fill="#b91c1c">STILL TRUE ON 29 NOV 2026</text>
+ <text x="488" y="262" font-size="13" fill="#1f2937">Market and processor are blank in the message.</text>
+ <text x="488" y="284" font-size="13" fill="#1f2937">It fires on 1 rejected attempt: "more than zero".</text>
+ <text x="488" y="306" font-size="13" fill="#1f2937">The server error monitor warns at 6. Its line is 20.</text>
+ <text x="488" y="328" font-size="13" fill="#1f2937">4 people. None from Payment Operations.</text>
+ <text x="488" y="350" font-size="13" fill="#1f2937">Same two targets on all 8 monitors.</text>
+</svg>
+</div>
+<p>On 5 September 2026, 195 alert messages landed in #payments_alerts. Four people were in the channel. The right alarm was one of the 195.</p>
+<ul>
+ <li>The right alarm could not change state. It had been red for a different Japanese problem since at least 1 September.</li>
+ <li>One rejection became 1 "triggered" message plus 24 hourly repeats, and never a "recovered".</li>
+ <li>930 of the last 6,000 alert events, read on 14 September 2026, came from that one monitor.</li>
+ <li>Its line was "more than zero". Read on 14 September 2026, it was red for the United States on 2 rejections in 354 attempts.</li>
+ <li>It was red for Japan on 1 rejection in 179 attempts. France, at 4 rejections in 4 attempts, was the real fault that evening.</li>
+</ul>
+<h3>The same channel on 29 November 2026</h3>
+<div class="tw"><table>
+ <tr><th>Monitor</th><th>Messages</th><th>What they said</th></tr>
+ <tr><td>Fixable error rate above target</td><td>7</td><td>3 warning, 1 triggered, 3 recovered, all for the Network Merchants Inc. (NMI) gateway account on Nuvei.</td></tr>
+ <tr><td>Config or credential failure, a processor is rejecting us</td><td>6</td><td>3 triggered, 3 recovered, all United States on the NMI gateway. Each trigger was 1 or 2 rejected attempts.</td></tr>
+ <tr><td>Decline rate anomaly</td><td>4</td><td>2 triggered, 2 recovered: Great Britain on Worldpay, Turkey on Moka.</td></tr>
+ <tr><td>Payment alerting went blind</td><td>3</td><td>2 triggered, 1 recovered.</td></tr>
+ <tr><td>Teller server error rate (Teller is the payment service)</td><td>2</td><td>1 warning at 6 server errors in 15 minutes, 1 recovered. The alarm line is more than 20.</td></tr>
+ <tr><td><b>All</b></td><td><b>22</b></td><td>12 triggered or warning, 10 recovered.</td></tr>
+</table></div>
+<p class="note">The messages still read, for example, "Config / credential failure, in" with the market and processor left blank. A reader must open the link to see which market.</p>
+
+<h2>Part 3. How long real faults went unseen</h2>
+<div class="card">
+<svg viewBox="0 0 920 470" role="img" aria-label="Register of 14 September 2026: middle time to notice 7 days, average 43.3 days, 11 faults over 30 days, 0 caught by a system first. Three cases on a timeline.">
+ <rect x="0" y="0" width="920" height="470" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="18" font-weight="700" fill="#1f2937">63 real faults: how long before anyone noticed</text>
+ <rect x="20" y="48" width="205" height="86" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="122" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#b91c1c">7 days</text>
+ <text x="122" y="118" text-anchor="middle" font-size="13" fill="#1f2937">middle time to notice</text>
+ <rect x="245" y="48" width="205" height="86" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="347" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#a16207">43.3 days</text>
+ <text x="347" y="118" text-anchor="middle" font-size="13" fill="#1f2937">average, long tail</text>
+ <rect x="470" y="48" width="205" height="86" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="572" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#a16207">11 of 63</text>
+ <text x="572" y="118" text-anchor="middle" font-size="13" fill="#1f2937">ran more than 30 days</text>
+ <rect x="695" y="48" width="205" height="86" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="797" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#b91c1c">0</text>
+ <text x="797" y="118" text-anchor="middle" font-size="13" fill="#1f2937">caught by a system first</text>
+ <text x="20" y="172" font-size="15" font-weight="700" fill="#1f2937">Japan, September 2026</text>
+ <rect x="20" y="184" width="760" height="26" rx="6" fill="#fdeeee"/>
+ <g fill="#d97706"><circle cx="40" cy="197" r="5"/><circle cx="148" cy="197" r="5"/><circle cx="256" cy="197" r="5"/><circle cx="364" cy="197" r="5"/><circle cx="472" cy="197" r="5"/><circle cx="580" cy="197" r="5"/><circle cx="688" cy="197" r="5"/></g>
+ <rect x="782" y="180" width="118" height="34" rx="8" fill="#0f766e"/><text x="841" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">found by hand</text>
+ <text x="20" y="230" font-size="12" fill="#5b6b7d">5 Sep: the right alarm fired (orange dots: every hour, every day).</text>
+ <text x="900" y="230" text-anchor="end" font-size="12" fill="#5b6b7d">12 Sep, day 7</text>
+ <text x="20" y="272" font-size="15" font-weight="700" fill="#1f2937">The rebill retry, summer 2026</text>
+ <rect x="20" y="284" width="420" height="26" rx="6" fill="#374151"/>
+ <text x="230" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">dead 22 nights: about 3,100 attempts, none charged</text>
+ <rect x="440" y="284" width="342" height="26" rx="6" fill="#eef1f5"/>
+ <text x="611" y="302" text-anchor="middle" font-size="12" fill="#5b6b7d">running again, no alarm ever raised</text>
+ <rect x="782" y="280" width="118" height="34" rx="8" fill="#0f766e"/><text x="841" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">found in the logs</text>
+ <text x="20" y="330" font-size="12" fill="#5b6b7d">27 Jul</text><text x="440" y="330" text-anchor="middle" font-size="12" fill="#5b6b7d">17 Aug</text>
+ <text x="900" y="330" text-anchor="end" font-size="12" fill="#5b6b7d">11 Sep</text>
+ <text x="20" y="372" font-size="15" font-weight="700" fill="#1f2937">Charged but not recorded, United States, November 2026</text>
+ <rect x="20" y="384" width="690" height="26" rx="6" fill="#fdeeee"/>
+ <text x="365" y="402" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">about 71 hours: 899 orders refused after the card was approved</text>
+ <rect x="716" y="376" width="184" height="42" rx="8" fill="#fdeeee" stroke="#e8a0a0"/><text x="808" y="393" text-anchor="middle" font-size="11" fill="#1f2937">which alarm flagged it:</text><text x="808" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">NOT ESTABLISHED</text>
+ <text x="20" y="430" font-size="12" fill="#5b6b7d">13 Nov 18:18 UTC</text><text x="710" y="430" text-anchor="end" font-size="12" fill="#5b6b7d">16 Nov 17:29 UTC</text>
+ <text x="460" y="458" text-anchor="middle" font-size="12" fill="#5b6b7d">Each strip has its own time scale. Register: 89 tickets reviewed, 30 Aug to 13 Sep 2026.</text>
+</svg>
+</div>
+<p>The root cause register of 14 September 2026 holds 63 real faults, from 89 tickets reviewed for 30 August to 13 September 2026. It is the newest register on file.</p>
+<ul>
+ <li>The middle time from a fault starting to anyone noticing was 7 days. The average was 43.3 days, pulled up by a long tail.</li>
+ <li>11 of the 63 faults ran more than 30 days before anyone noticed.</li>
+ <li>15 of the 43 faults with measurable dates were caught inside a day. In those, a customer or a colleague complained.</li>
+ <li>No fault in the register was caught because a system noticed first and said so.</li>
+</ul>
+<h3>Three real cases</h3>
+<ul>
+ <li><b>Japan, September 2026.</b> The right alarm fired on 5 September. It named the right market, the right processor and the right kind of fault. Payments (Howard Koziara) found it on 12 September, by reading orders by hand.</li>
+ <li><b>The rebill retry, summer 2026.</b> The automatic retry of declined rebills was dead for 22 nights, 27 July to 17 August. About 3,100 attempts ran, and none charged. No alarm fired. The logs showed it on 11 September.</li>
+ <li><b>Charged but not recorded, November 2026.</b> From 13 November 18:18 to 16 November 17:29 UTC, about 71 hours, our order system refused 899 United States orders after the card was approved.</li>
+</ul>
+<div class="warn"><b>NOT ESTABLISHED: which alarm flagged the November fault, and how it was found.</b>
+<ul>
+ <li>The Payments monitor reads processor replies. The processor approved these cards, and the refusal came after that step.</li>
+ <li>Its digests of 14 and 15 November 2026 named a "went blind" alarm on the networkmerchants processor.</li>
+ <li>By its own count, that alarm was red from about 12 November 18:20 UTC, a day before the fault began. A link to the fault is NOT ESTABLISHED.</li>
+ <li>The order monitors post to a private channel that Payments cannot read.</li>
+</ul>
+Proposed owner: Spencer Harris (creator of the order monitors), to accept or reassign.</div>
+
+<h2>Part 4. Why a fired alert is not a delivered alert</h2>
+<div class="card">
+<svg viewBox="0 0 920 290" role="img" aria-label="Two cases and the step each one stopped at: Japan reached only 4 people and was 1 of 195 messages, and the shop monitor never posted.">
+ <rect x="0" y="0" width="920" height="290" rx="14" fill="#ffffff"/>
+ <g font-size="14" font-weight="800" fill="#1e40af">
+ <text x="300" y="34" text-anchor="middle">Fires</text><text x="455" y="34" text-anchor="middle">Posts</text><text x="610" y="34" text-anchor="middle">Reaches who acts</text><text x="790" y="34" text-anchor="middle">Is read and used</text>
+ </g>
+ <text x="20" y="80" font-size="14" font-weight="700" fill="#1f2937">1. Japan, 5 Sep</text>
+ <text x="20" y="100" font-size="12" fill="#5b6b7d">[Payments] monitor</text>
+ <rect x="235" y="56" width="130" height="50" rx="8" fill="#e6f6f3" stroke="#3fb3a2"/><text x="300" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">YES</text>
+ <rect x="390" y="56" width="130" height="50" rx="8" fill="#e6f6f3" stroke="#3fb3a2"/><text x="455" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">YES</text>
+ <rect x="545" y="56" width="130" height="50" rx="8" fill="#fdf6e3" stroke="#d6a84a"/><text x="610" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#a16207">ONLY 4</text><text x="610" y="97" text-anchor="middle" font-size="11" fill="#1f2937">no Payment Operations</text>
+ <rect x="700" y="56" width="200" height="50" rx="8" fill="#fdeeee" stroke="#e8a0a0"/><text x="800" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">NO</text><text x="800" y="97" text-anchor="middle" font-size="11" fill="#1f2937">1 of 195 that day</text>
+ <text x="20" y="160" font-size="14" font-weight="700" fill="#1f2937">2. Hungary, 18 Sep</text>
+ <text x="20" y="180" font-size="12" fill="#5b6b7d">shop Error Spike monitor</text>
+ <rect x="235" y="136" width="130" height="50" rx="8" fill="#e6f6f3" stroke="#3fb3a2"/><text x="300" y="158" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">YES</text><text x="300" y="177" text-anchor="middle" font-size="11" fill="#1f2937">4 triggers</text>
+ <rect x="390" y="136" width="130" height="50" rx="8" fill="#fdeeee" stroke="#e8a0a0"/><text x="455" y="158" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">NO</text><text x="455" y="177" text-anchor="middle" font-size="11" fill="#1f2937">no post from it found</text>
+ <rect x="545" y="136" width="130" height="50" rx="8" fill="#eef1f5" stroke="#c3ccd7"/><text x="610" y="166" text-anchor="middle" font-size="12" fill="#5b6b7d">never got here</text>
+ <rect x="700" y="136" width="200" height="50" rx="8" fill="#eef1f5" stroke="#c3ccd7"/><text x="800" y="166" text-anchor="middle" font-size="12" fill="#5b6b7d">never got here</text>
+ <rect x="20" y="212" width="880" height="62" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="40" y="238" font-size="14" font-weight="700" fill="#1e40af">The rule: read the alarm history, then find the post in the channel at that minute.</text>
+ <text x="40" y="260" font-size="13" fill="#1f2937">No post found: "triggered, not delivered". A post found: "delivered, not acted on". Different people, different fixes.</text>
+</svg>
+</div>
+<p>An alert has four steps. It fires. It posts. It reaches people who can act. Someone reads it and uses it. Each case stopped at a different step.</p>
+<ul>
+ <li><b>Japan, 5 September 2026.</b> The alarm fired and posted. It reached 4 people, and they could not pick it out among 195 messages.</li>
+ <li>On 14 September 2026, the 10 people of #checkout-monitors, Payment Operations among them, had a different monitor. It said nothing about Japan from 31 August to 14 September.</li>
+ <li>That older monitor leaves out refusals by their message text. This fault carried the text "Decline", so the monitor could not see it.</li>
+ <li><b>Hungary, 18 September 2026.</b> The shop Error Spike monitor triggered 5 minutes after the worst-hit customer's first failure. It triggered 3 more times.</li>
+ <li>No post from this monitor (number 20740301, created 24 June 2026 14:26 UTC) is found in #shop-alerts.</li>
+ <li>The posts of 24 June came from an earlier monitor of the same name, set at 5 events in 15 minutes.</li>
+ <li>On 30 November 2026 it is in Alert state, and still no post from it is found.</li>
+ <li>Why it does not post is <span class="ne">NOT ESTABLISHED</span>. Proposed owner: Griselda Balmaceda, to accept or reassign. Her name comes from the monitor record, and it is not blame.</li>
+</ul>
+<div class="now"><b>Before anyone writes "nothing alerted".</b>
+<ol>
+ <li>Read the alarm history for the fault's dates.</li>
+ <li>Open the target channel at the trigger minute, and find the post.</li>
+ <li>List the channel's members. They are the people who could have seen it.</li>
+</ol>
+No post found means "triggered, not delivered". That is a broken control, with an owner. A post found means "delivered, not acted on". That is a question for the readers.</div>
+
+<h2>Part 5. What changes next</h2>
+<div class="card">
+<svg viewBox="0 0 920 520" role="img" aria-label="What is on record as done, and what is open with a proposed owner.">
+ <rect x="0" y="0" width="920" height="520" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="15" font-weight="800" fill="#0f766e">ON RECORD AS DONE</text>
+ <text x="380" y="32" font-size="15" font-weight="800" fill="#b91c1c">OPEN, WITH A PROPOSED OWNER (TO ACCEPT OR REASSIGN)</text>
+ <g font-size="12" fill="#1f2937">
+ <rect x="20" y="46" width="340" height="100" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="34" y="70" font-size="13" font-weight="700">"Recovered" messages arrive</text>
+ <text x="34" y="92">Rules changed 21 Sep 2026. Seen on</text><text x="34" y="110">29 Nov 2026: 10 recovered of 22.</text>
+ <rect x="20" y="158" width="340" height="100" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="34" y="182" font-size="13" font-weight="700">Payments' own monitor, verdict first</text>
+ <text x="34" y="204">One message when an alarm starts, one when</text><text x="34" y="222">it stops. 1 to 29 Nov: 33 runs on 29 days.</text>
+ <rect x="20" y="270" width="340" height="100" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="34" y="294" font-size="13" font-weight="700">Rebill retry morning check</text>
+ <text x="34" y="316">Did the retries run? 339 ran on the night</text><text x="34" y="334">to 29 Nov. 37 due with nothing logged.</text>
+ <rect x="20" y="382" width="340" height="120" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="34" y="406" font-size="13" font-weight="700">Volume and double-charge monitors</text>
+ <text x="34" y="428">Duplicate authorizations (29 Jul 2026).</text><text x="34" y="446">Orders stopped (10 Sep 2026). Rebill batch</text><text x="34" y="464">declines still arriving (1 Oct 2026).</text><text x="34" y="482">They post to the private channel.</text>
+
+ <rect x="380" y="46" width="520" height="50" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="394" y="68" font-weight="700">Put market and processor in the message text</text><text x="394" y="86">Walter Portillo</text>
+ <rect x="380" y="104" width="520" height="50" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="394" y="126" font-weight="700">Give "more than zero" a minimum count. Lift the server error warning</text><text x="394" y="144">Walter Portillo</text>
+ <rect x="380" y="162" width="520" height="50" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="394" y="184" font-weight="700">Add Payment Operations to #payments_alerts. Fix the "payments-alerts" target</text><text x="394" y="202">Walter Portillo to add and fix, Howard Koziara to join</text>
+ <rect x="380" y="220" width="520" height="50" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="394" y="242" font-weight="700">Split urgent from digest. Send urgent payment alarms to a named person</text><text x="394" y="260">Walter Portillo to configure, Howard Koziara to agree the split</text>
+ <rect x="380" y="278" width="520" height="50" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="394" y="300" font-weight="700">Find why the shop Error Spike monitor posts nothing</text><text x="394" y="318">Griselda Balmaceda</text>
+ <rect x="380" y="336" width="520" height="50" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="394" y="358" font-weight="700">Read the order monitors' history for 13 to 16 Nov 2026</text><text x="394" y="376">Spencer Harris</text>
+ <rect x="380" y="394" width="520" height="50" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="394" y="416" font-weight="700">Option: post the retry check's findings to a channel</text><text x="394" y="434">Payments, if wanted (it writes a findings file by design)</text>
+ <rect x="380" y="452" width="520" height="50" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="394" y="474" font-weight="700">Owner for Checkout, Processors, or retire it. Review the 35 with no recipient</text><text x="394" y="492" fill="#b91c1c" font-weight="700">NOT ESTABLISHED</text>
+ </g>
+</svg>
+</div>
+<div class="tw"><table>
+ <tr><th>Open item</th><th>Why</th><th>Proposed owner (to accept or reassign)</th></tr>
+ <tr><td>Put the market and the processor in the message text.</td><td>On 29 Nov 2026 the messages still leave them blank.</td><td>Walter Portillo (creator and target of the 8 monitors)</td></tr>
+ <tr><td>Give the "more than zero" rule a minimum count.</td><td>On 29 Nov 2026 it triggered on 1 rejected attempt.</td><td>Walter Portillo</td></tr>
+ <tr><td>Lift the server error warning above normal noise.</td><td>It warned at 6 server errors in 15 minutes. The alarm line is more than 20.</td><td>Walter Portillo</td></tr>
+ <tr><td>Add Payment Operations to #payments_alerts. Fix the "payments-alerts" target on the fatal code monitor.</td><td>No one from Payment Operations is in the channel on 30 Nov 2026. No channel has the hyphenated name.</td><td>Walter Portillo to add and fix. Howard Koziara to join.</td></tr>
+ <tr><td>Split urgent alarms from the digest. Send urgent payment alarms to a named person.</td><td>None of the 8 [Payments] monitors uses a paging service.</td><td>Walter Portillo to configure. Howard Koziara to agree the split.</td></tr>
+ <tr><td>Find why the shop Error Spike monitor posts nothing.</td><td>In Alert state on 30 Nov 2026. No post from it is found in #shop-alerts.</td><td>Griselda Balmaceda</td></tr>
+ <tr><td>Read the order monitors' alarm history for 13 to 16 Nov 2026.</td><td>Which alarm flagged the 899 refused orders is NOT ESTABLISHED.</td><td>Spencer Harris</td></tr>
+ <tr><td>Option: post the retry check's findings to a channel.</td><td>It writes a findings file by design.</td><td>Payments, if wanted</td></tr>
+ <tr><td>Name an owner for Checkout, Processors, or retire it. Review the 35 monitors with no recipient.</td><td>No record names an owner for either.</td><td><span class="ne">NOT ESTABLISHED</span></td></tr>
+</table></div>
+<div class="now"><b>Two rules for every alarm.</b> Every monitor gets one named owner, and every alert says whose decision it is. An alert addressed only to a channel is addressed to nobody. Arm a new alarm only together with the fix for its fault. An alarm armed before the fix is red from the first hour, and people mute it.</div>
+
+<h2>What these records cannot tell you</h2>
+<div class="warn"><b>NOT ESTABLISHED</b>
+<ul>
+ <li>Who is in #orders-payments-alerts. It is a private channel.</li>
+ <li>Who reads #payments_alerts today, and what they do with a message.</li>
+ <li>Who changed three [Payments] monitors on 21 September 2026. The monitor record keeps the creator, not the editor.</li>
+ <li>Why the shop Error Spike monitor posts nothing.</li>
+ <li>Which alarm, if any, flagged the 13 to 16 November fault, and how it was found.</li>
+ <li>Who is on call behind SquadCast and Datadog On-Call.</li>
+ <li>Whether the 35 monitors with no named recipient reach anyone by another route.</li>
+ <li>Who made the Grafana card-attack alert, and where it posts.</li>
+ <li>Messages a day in #payments_alerts beyond the one day read (29 November 2026).</li>
+ <li>The hour of the first Japan alert. Two records disagree, so this guide says "the same day".</li>
+</ul></div>
+
+<h2>Quick answers</h2>
+<p class="q">When card payments break, who hears first?</p>
+<p>The 4 people in #payments_alerts, and Walter Portillo in his direct messages. The Payments morning digest reaches 4 people the next morning, at about 07:09 Eastern time.</p>
+<p class="q">Does anyone get woken up?</p>
+<p>Not by any of the 8 [Payments] monitors. None of them uses a paging service.</p>
+<p>Two payment-path monitors do page SquadCast: monitor 20836115 (payment-webhook replay) and monitor 1297627 (rebill "Autoorders High Failures", No Data on 30 Nov 2026). In all, 39 monitors page SquadCast and 10 page Datadog On-Call. Who is on either rota is NOT ESTABLISHED.</p>
+<p class="q">Is it still 195 messages a day?</p>
+<p>Not on the one day read. On 29 November 2026 the channel had 22 messages: 12 triggered or warning, 10 recovered.</p>
+<p class="q">The alarm history says it fired. Did someone see it?</p>
+<p>The history does not prove that. Find the post in the channel at that minute, then list the channel's members.</p>
+<p class="q">How long does a fault go unseen?</p>
+<p>In the newest register on file (14 September 2026), the middle time was 7 days across 63 faults. 11 of the 63 ran more than 30 days.</p>
+<p class="q">Do we watch for work that did not happen?</p>
+<p>Some of it, since this summer. The order monitors watch for orders stopping and for rebill batch declines that stop arriving. The Payments retry check counts the retries that ran each night, and writes a findings file by design.</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>Monitor, alarm</b></td><td>A rule that watches a number and sends a message when the number crosses a line.</td></tr>
+ <tr><td><b>Fires, triggers</b></td><td>The monitor's number crossed its line. This says nothing yet about who saw it.</td></tr>
+ <tr><td><b>Target</b></td><td>Where the monitor sends its message: a chat channel, a person, or a paging service.</td></tr>
+ <tr><td><b>Delivered</b></td><td>The message is in the target channel. Proved only by finding the post.</td></tr>
+ <tr><td><b>Paging service</b></td><td>A service that calls or texts a person on call. Two are in use: SquadCast and Datadog On-Call.</td></tr>
+ <tr><td><b>Verdict line</b></td><td>The first line of a message: "Needs a person today: X" or "Nothing needs a person today".</td></tr>
+ <tr><td><b>Stuck red</b></td><td>A monitor group that stays in alarm for more than 24 hours. It cannot signal a new fault.</td></tr>
+ <tr><td><b>Datadog, Grafana</b></td><td>The two monitoring tools. Datadog is in use. Grafana is in test as its replacement.</td></tr>
+ <tr><td><b>Teller</b></td><td>Our payment service. It sends each payment to the processor.</td></tr>
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, sent by us with no customer present.</td></tr>
+ <tr><td><b>Card testing</b></td><td>A fraud attack that tries many card numbers to find ones that work.</td></tr>
+ <tr><td><b>Coordinated Universal Time (UTC)</b></td><td>World time. Eastern time is 5 hours behind it in November.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>Fact sheet 9, "What alerts when it breaks", 26 Nov 2026 (PAYMT-634), and the film script of the same day.</li>
+ <li>The detection review "How we catch payment faults sooner", 14 Sep 2026 (register PAYMT-140), with corrections of that evening and of 23 Sep 2026.</li>
+ <li>The Datadog monitor list, read only, 30 Nov 2026 05:35 Eastern: 150 monitors, with creator and targets. Copy in this ticket's build folder.</li>
+ <li>Chat channel members of #payments_alerts, #checkout-monitors, #shop-alerts and #payment-universe-monitor, read 30 Nov 2026 (people only, no bots).</li>
+ <li>#payments_alerts, every message of 29 Nov 2026 (UTC). #shop-alerts, searched for the Error Spike monitor's posts, 30 Nov 2026.</li>
+ <li>The Payments monitor run log, 1 to 29 Nov 2026, and its digests of 14 to 17 Nov 2026 in #payment-universe-monitor.</li>
+ <li>The attack watch log to 30 Nov 2026. The cards left charged watch, daily read of 29 Nov 2026 (PAYMT-240).</li>
+ <li>The dunning morning findings of 29 Nov 2026 and the guide "The new dunning program, to date", 30 Nov 2026 (PAYMT-403).</li>
+ <li>The retry outage record (TKT-7515, measured 11 Sep 2026). The November order fault record (PAYMT-566, ORD-9057).</li>
+ <li>Ticket records PAYMT-442 (throttle), PAYMT-487 (watch board), PAYMT-508 (Grafana tests) and PAYMT-595 (Grafana alert).</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

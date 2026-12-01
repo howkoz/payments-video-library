@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How We Count Approval</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+</style></head><body><div class="wrap">
+
+<h1>How we count approval</h1>
+<p class="sub">Why the approval rate changes when we count each order once instead of every try. For leadership and Finance. The numbers are every processor with data, 1 January to 17 October 2026.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-How-We-Count-Approval-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 330" role="img" aria-label="Same payments, two counts. Count every try: 934,170 of 1,218,480 tries approved (76.7%). Count each order once, attack traffic out: 907,966 of 1,049,421 orders approved (86.5%).">
+ <rect x="0" y="0" width="920" height="330" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Same payments, two counts</text>
+ <rect x="20" y="52" width="430" height="210" rx="14" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <rect x="48" y="70" width="110" height="170" rx="10" fill="#ffffff" stroke="#9fb0c3" stroke-width="2"/>
+ <rect x="50" y="110.7" width="106" height="127.3" rx="8" fill="#9fb0c3"/>
+ <line x1="40" y1="110.7" x2="166" y2="110.7" stroke="#5b6b7d" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="180" y="98" font-size="18" font-weight="700" fill="#5b6b7d">Count every try</text>
+ <text x="180" y="142" font-size="28" font-weight="700" fill="#1f2937">934,170 of</text>
+ <text x="180" y="174" font-size="28" font-weight="700" fill="#1f2937">1,218,480</text>
+ <text x="180" y="202" font-size="16" fill="#1f2937">tries approved (76.7%)</text>
+ <text x="180" y="230" font-size="13" fill="#5b6b7d">Every retry counts again.</text>
+ <text x="180" y="248" font-size="13" fill="#5b6b7d">So does every card-testing try.</text>
+ <rect x="470" y="52" width="430" height="210" rx="14" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <rect x="498" y="70" width="110" height="170" rx="10" fill="#ffffff" stroke="#3fb3a2" stroke-width="2"/>
+ <rect x="500" y="94.4" width="106" height="143.6" rx="8" fill="#0f766e"/>
+ <line x1="490" y1="94.4" x2="616" y2="94.4" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="630" y="98" font-size="18" font-weight="700" fill="#0f766e">Count each order once</text>
+ <text x="630" y="142" font-size="28" font-weight="700" fill="#1f2937">907,966 of</text>
+ <text x="630" y="174" font-size="28" font-weight="700" fill="#1f2937">1,049,421</text>
+ <text x="630" y="202" font-size="16" fill="#1f2937">orders approved (86.5%)</text>
+ <text x="630" y="230" font-size="13" fill="#5b6b7d">Attack traffic out.</text>
+ <text x="630" y="248" font-size="13" fill="#5b6b7d">One-time and subscription apart.</text>
+ <text x="460" y="292" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">About seventy-seven in a hundred per try. Eighty-six and a half per order.</text>
+ <text x="460" y="316" text-anchor="middle" font-size="13" fill="#5b6b7d">Every processor with data, 1 Jan to 17 Oct 2026. Only the counting changed.</text>
+</svg>
+</div>
+
+<div class="now"><b>The one message.</b> An approval rate is only as honest as what it counts. We count each order once. An order is approved if any try on it was approved. We keep one-time orders apart from subscription orders. We take out traffic that was never a customer.</div>
+
+<div class="now"><b>See it move.</b> The interactive figure "How we count approval: tries fold into orders" is in the same folder: Figure-How-We-Count-Approval-30Nov2026.html. Press "Count every try" or "Count each order once", and pull the attack traffic lever. The study measured two settings only: every try with attack traffic in, and each order once with attack traffic out. The other two lever positions read "not measured".</div>
+
+<h2>Part 1. A try is not an order</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="One order, three tries: declined, declined, approved. Count every try: 1 of 3 approved. Count each order once: 1 of 1 approved. A real case: Nuvei Canada, insufficient funds, days 1 to 27 of August and September 2026: 708 to 1,050 counted by try, 706 to 787 counted by order.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">One order, three tries (a drawn example)</text>
+ <rect x="20" y="48" width="520" height="150" rx="14" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="40" y="74" font-size="14" font-weight="700" fill="#5b6b7d">ONE ORDER</text>
+ <rect x="40" y="88" width="150" height="90" rx="10" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="115" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Try 1</text>
+ <text x="115" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">DECLINED</text>
+ <rect x="205" y="88" width="150" height="90" rx="10" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="280" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Try 2</text>
+ <text x="280" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">DECLINED</text>
+ <rect x="370" y="88" width="150" height="90" rx="10" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="445" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Try 3</text>
+ <text x="445" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">APPROVED</text>
+ <path d="M540 100 H600" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+ <path d="M540 160 H600" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#c2)"/>
+ <rect x="606" y="62" width="294" height="64" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="622" y="88" font-size="14" font-weight="700" fill="#5b6b7d">Count every try</text>
+ <text x="622" y="114" font-size="20" font-weight="700" fill="#1f2937">1 of 3 approved</text>
+ <rect x="606" y="134" width="294" height="64" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="622" y="160" font-size="14" font-weight="700" fill="#0f766e">Count each order once</text>
+ <text x="622" y="186" font-size="20" font-weight="700" fill="#1f2937">1 of 1 approved</text>
+ <rect x="20" y="220" width="880" height="120" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="40" y="250" font-size="15" font-weight="700" fill="#a16207">A real case: Nuvei Canada, insufficient funds, days 1 to 27 of August and September 2026</text>
+ <text x="40" y="280" font-size="15" fill="#1f2937">Counted by try, the declines rose from 708 to 1,050.</text>
+ <text x="40" y="306" font-size="15" fill="#1f2937">Counted by order, they rose from 706 to 787. The repeat tries made most of the rise.</text>
+ <text x="40" y="330" font-size="12" fill="#5b6b7d">Source: the payments review of 28 Sep 2026. The house rule of that day was set on this case.</text>
+ <defs>
+  <marker id="c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker>
+  <marker id="c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#0f766e" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+<p>A try is one payment request to a processor. An order is what the customer buys. One order can have many tries.</p>
+<ul>
+ <li>The customer can press "pay" again. The shop then gives the retry a new order number.</li>
+ <li>We retry a declined subscription charge ourselves.</li>
+ <li>A declined payment can go to a backup processor.</li>
+</ul>
+<p>Our rule counts each order once:</p>
+<ul>
+ <li>The order is dated to its first try.</li>
+ <li>The order is approved if any try on it was approved.</li>
+ <li>The order is a decline only if no try on it was approved.</li>
+</ul>
+<p>The rule also joins tries that carry different order numbers:</p>
+<ul>
+ <li>A declined checkout order joins the same customer's approved order within 48 hours.</li>
+ <li>Subscription tries on different order numbers for the same subscription in the same week are one decision.</li>
+</ul>
+<div class="warn"><b>Counted three times.</b> In October 2026, one study of declined cards counted one order up to three times. It counted the first refusal, the backup processor's refusal and a summary line. The figure built on it was withdrawn on 29 October 2026.</div>
+
+<h2>Part 2. Counting every try</h2>
+<div class="card">
+<svg viewBox="0 0 920 300" role="img" aria-label="Count every try: 1,218,480 tries. 934,170 approved (76.7%), 284,310 not approved (1,218,480 less 934,170). Inside them: 149,007 repeat tries and duplicates, and 20,052 card-testing tries.">
+ <rect x="0" y="0" width="920" height="300" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Count every try: 1,218,480 tries, 1 Jan to 17 Oct 2026</text>
+ <rect x="30" y="56" width="659.3" height="44" fill="#0f766e"/>
+ <rect x="689.3" y="56" width="200.7" height="44" fill="#b91c1c"/>
+ <text x="44" y="84" font-size="16" font-weight="700" fill="#ffffff">934,170 approved (76.7%)</text>
+ <text x="697" y="84" font-size="15" font-weight="700" fill="#ffffff">284,310 not approved</text>
+ <text x="890" y="120" text-anchor="end" font-size="13" fill="#b91c1c">(1,218,480 less 934,170)</text>
+ <text x="30" y="144" font-size="15" font-weight="700" fill="#1f2937">Inside these tries, counted every time:</text>
+ <rect x="30" y="156" width="105.2" height="26" fill="#d6a84a"/>
+ <text x="148" y="175" font-size="15" fill="#1f2937">149,007 repeat tries and duplicates of an order that is already counted</text>
+ <rect x="30" y="196" width="14.2" height="26" fill="#6b7280"/>
+ <text x="58" y="215" font-size="15" fill="#1f2937">20,052 card-testing tries: attackers testing card numbers, never customers</text>
+ <text x="30" y="258" font-size="14" font-weight="700" fill="#1f2937">Each bar is drawn to the same scale as the 1,218,480 tries.</text>
+ <text x="30" y="282" font-size="12" fill="#5b6b7d">Every processor with data. Refunds, credits, voids and cancellations are not tries and are in neither count.</text>
+</svg>
+</div>
+<p>Counting every try is simple. Divide the approved tries by all tries.</p>
+<ul>
+ <li>Every try: 934,170 of 1,218,480 approved (76.7%), 1 January to 17 October 2026.</li>
+ <li>The 1,218,480 tries hold 149,007 repeat tries and duplicates. Each one adds a try to an order that is already counted.</li>
+ <li>They also hold 20,052 card-testing tries. Card testing is attackers trying card numbers to find ones that work. They are never customers.</li>
+</ul>
+<p>A processor's own report counts every try. So the rate on a processor's report is a rate per try.</p>
+<p>Counting every try mixes three things: first tries, repeat tries and attackers. A rise or fall can come from any of the three.</p>
+
+<h2>Part 3. Counting each order once, attack traffic out</h2>
+<div class="card">
+<svg viewBox="0 0 920 380" role="img" aria-label="1,218,480 tries, less 149,007 repeat tries and duplicates, less 20,052 card-testing tries, leaves 1,049,421 orders. 907,966 approved (86.5%), 141,455 declined.">
+ <rect x="0" y="0" width="920" height="380" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">From every try to each order once</text>
+ <rect x="40" y="70" width="120" height="220" fill="#9fb0c3"/>
+ <text x="100" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">1,218,480</text>
+ <text x="100" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Every try</text>
+ <line x1="160" y1="70" x2="210" y2="70" stroke="#5b6b7d" stroke-dasharray="4 3"/>
+ <rect x="210" y="70" width="120" height="26.9" fill="#d6a84a"/>
+ <text x="270" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">less 149,007</text>
+ <text x="270" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Repeat tries and</text>
+ <text x="270" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">duplicates folded</text>
+ <text x="270" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">into their order</text>
+ <line x1="330" y1="96.9" x2="380" y2="96.9" stroke="#5b6b7d" stroke-dasharray="4 3"/>
+ <rect x="380" y="96.9" width="120" height="3.6" fill="#6b7280"/>
+ <text x="440" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#374151">less 20,052</text>
+ <text x="440" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Card-testing</text>
+ <text x="440" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">tries taken out</text>
+ <line x1="500" y1="100.5" x2="550" y2="100.5" stroke="#5b6b7d" stroke-dasharray="4 3"/>
+ <rect x="550" y="100.5" width="120" height="25.6" fill="#b91c1c"/>
+ <rect x="550" y="126.1" width="120" height="163.9" fill="#0f766e"/>
+ <text x="610" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">1,049,421</text>
+ <text x="610" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Orders counted</text>
+ <text x="682" y="118" font-size="14" font-weight="700" fill="#b91c1c">141,455 declined</text>
+ <text x="682" y="200" font-size="16" font-weight="700" fill="#0f766e">907,966 approved</text>
+ <text x="682" y="222" font-size="16" font-weight="700" fill="#0f766e">(86.5%)</text>
+ <line x1="30" y1="290" x2="890" y2="290" stroke="#9fb0c3"/>
+ <text x="20" y="372" font-size="12" fill="#5b6b7d">Every processor with data, 1 Jan to 17 Oct 2026. Bars drawn to one scale. The count ties: 1,218,480 less 149,007 less 20,052 is 1,049,421.</text>
+</svg>
+</div>
+<p>Now apply the rule from Part 1, and take out the attackers.</p>
+<ul>
+ <li>149,007 repeat tries and duplicates fold into their order.</li>
+ <li>20,052 card-testing tries come out.</li>
+ <li>1,218,480 less 149,007 less 20,052 leaves 1,049,421 orders.</li>
+ <li>Each order once, attack traffic out: 907,966 of 1,049,421 approved (86.5%).</li>
+ <li>Declined orders: 141,455 (1,049,421 less 907,966). Tries not approved: 284,310 (1,218,480 less 934,170).</li>
+</ul>
+<p>The payments are the same. The window is the same. The gap of about 10 points comes from the counting alone.</p>
+<p>The approved count falls too, from 934,170 to 907,966. The rule counts each order once, even when more than one try on it was approved. The rule also takes out card-testing tries, approved or not.</p>
+<div class="now"><b>Attack tries are flagged, never deleted.</b> The card-testing tries stay in the data with a flag.</div>
+<p>Some payments are not in either count:</p>
+<ul>
+ <li>160,841 payments are left out of every rate and listed on their own sheet. They are 99,411 phone-wallet payments, 53,484 payments not in our own payment record, and 7,946 payments that are not cards.</li>
+ <li>The 99,411 phone-wallet payments (Apple Pay and Google Pay) are part of these 160,841. Part 5 says why they are out.</li>
+ <li>Refunds, credits, voids and cancellations are not payment tries.</li>
+</ul>
+
+<h2>Part 4. One-time orders and subscription orders apart</h2>
+<div class="card">
+<svg viewBox="0 0 920 400" role="img" aria-label="1,049,421 orders split into one-time 384,102 of 401,472 approved (95.7%) and subscription 523,864 of 647,949 (80.8%). Subscription splits again, United States and Canada, October 2026: sign-ups 14,246 of 14,699 (96.9%), repeat orders (mostly scheduled rebills) 41,599 of 51,726 (80.4%). Mixed together, 907,966 of 1,049,421 (86.5%) describes neither kind.">
+ <rect x="0" y="0" width="920" height="400" rx="14" fill="#ffffff"/>
+ <rect x="20" y="150" width="180" height="96" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="110" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">1,049,421</text>
+ <text x="110" y="208" text-anchor="middle" font-size="13" fill="#1f2937">orders, each</text>
+ <text x="110" y="226" text-anchor="middle" font-size="13" fill="#1f2937">counted once</text>
+ <path d="M200 180 C230 180 230 90 262 90" stroke="#0f766e" stroke-width="3" fill="none" marker-end="url(#d1)"/>
+ <path d="M200 216 C230 216 230 300 262 300" stroke="#1e40af" stroke-width="3" fill="none" marker-end="url(#d2)"/>
+ <rect x="268" y="40" width="300" height="100" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="284" y="68" font-size="16" font-weight="700" fill="#0f766e">One-time orders</text>
+ <text x="284" y="100" font-size="22" font-weight="700" fill="#1f2937">384,102 of 401,472</text>
+ <text x="284" y="126" font-size="15" fill="#1f2937">approved (95.7%)</text>
+ <rect x="268" y="250" width="300" height="100" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="284" y="278" font-size="16" font-weight="700" fill="#1e40af">Subscription orders</text>
+ <text x="284" y="310" font-size="22" font-weight="700" fill="#1f2937">523,864 of 647,949</text>
+ <text x="284" y="336" font-size="15" fill="#1f2937">approved (80.8%)</text>
+ <rect x="268" y="166" width="300" height="64" rx="10" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="284" y="192" font-size="13" font-weight="700" fill="#b91c1c">Mixed: 907,966 of 1,049,421 (86.5%)</text>
+ <text x="284" y="214" font-size="13" fill="#1f2937">This number describes neither kind.</text>
+ <path d="M568 284 C600 284 600 230 628 230" stroke="#1e40af" stroke-width="2" fill="none" marker-end="url(#d2)"/>
+ <path d="M568 316 C600 316 600 352 628 352" stroke="#1e40af" stroke-width="2" fill="none" marker-end="url(#d2)"/>
+ <text x="634" y="182" font-size="12" font-weight="700" fill="#5b6b7d">Only record that splits them:</text>
+ <text x="634" y="198" font-size="12" font-weight="700" fill="#5b6b7d">United States and Canada, Oct 2026</text>
+ <rect x="634" y="206" width="266" height="70" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="648" y="230" font-size="14" font-weight="700" fill="#1e40af">Sign-ups</text>
+ <text x="648" y="258" font-size="16" font-weight="700" fill="#1f2937">14,246 of 14,699 (96.9%)</text>
+ <rect x="634" y="316" width="266" height="70" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="648" y="340" font-size="14" font-weight="700" fill="#1e40af">Repeat orders <tspan font-size="11" font-weight="400">(mostly scheduled rebills)</tspan></text>
+ <text x="648" y="368" font-size="16" font-weight="700" fill="#1f2937">41,599 of 51,726 (80.4%)</text>
+ <text x="20" y="30" font-size="17" font-weight="700" fill="#1f2937">Two kinds of order, two different rates</text>
+ <text x="20" y="390" font-size="12" fill="#5b6b7d">One-time and subscription: every processor with data, 1 Jan to 17 Oct 2026.</text>
+ <defs>
+  <marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#0f766e" stroke-width="1.6"/></marker>
+  <marker id="d2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#1e40af" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+<p>We count two kinds of order only: one-time and subscription. There is no third bucket.</p>
+<ul>
+ <li>A one-time order is a single purchase. The customer is at the checkout.</li>
+ <li>A subscription order is an order of a subscription. A sign-up is the first one, placed by the customer. A rebill is a later charge, with no customer present.</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>Kind</th><th>Every try</th><th>Folded into their order</th><th>Card-testing out</th><th>Each order once</th></tr>
+ <tr><td><span class="tag" style="background:#0f766e">ONE-TIME</span></td><td>406,942 of 485,384 (83.8%)</td><td>65,032</td><td>18,880</td><td><b>384,102 of 401,472 (95.7%)</b></td></tr>
+ <tr><td><span class="tag" style="background:#1e40af">SUBSCRIPTION</span></td><td>527,228 of 733,096 (71.9%)</td><td>83,975</td><td>1,172</td><td><b>523,864 of 647,949 (80.8%)</b></td></tr>
+ <tr><td><b>Both</b></td><td>934,170 of 1,218,480 (76.7%)</td><td>149,007</td><td>20,052</td><td><b>907,966 of 1,049,421 (86.5%)</b></td></tr>
+</table></div>
+<p class="note">Every processor with data, 1 January to 17 October 2026. Each row ties: 485,384 less 65,032 less 18,880 is 401,472. 733,096 less 83,975 less 1,172 is 647,949.</p>
+<p>Mixed together, the two kinds read 907,966 of 1,049,421 (86.5%). That number describes neither kind. One-time orders read 384,102 of 401,472 (95.7%). Subscription orders read 523,864 of 647,949 (80.8%). A change in the mix moves the mixed rate, even when neither kind changes.</p>
+<h3>"Subscription" holds two different things</h3>
+<ul>
+ <li>Sign-ups, United States and Canada, October 2026: 14,246 of 14,699 approved (96.9%).</li>
+ <li>Repeat orders (mostly scheduled rebills), United States and Canada, October 2026: 41,599 of 51,726 approved (80.4%).</li>
+ <li>A repeat order is any later order on a subscription. The record says most are scheduled rebills.</li>
+ <li>In this record, an order is approved when the order system shows it paid after every try on every processor.</li>
+</ul>
+<p class="note">United States: sign-ups 10,347 of 10,700, repeat orders 33,760 of 42,112. Canada: sign-ups 3,899 of 3,999, repeat orders 7,839 of 9,614. The two countries are added here.</p>
+
+<h2>Part 5. Which number to quote, and when</h2>
+<div class="card">
+<svg viewBox="0 0 920 454" role="img" aria-label="Which number answers which question. Business paid for an order: 907,966 of 1,049,421 (86.5%). One-time order: 384,102 of 401,472 (95.7%). Subscription order: 523,864 of 647,949 (80.8%). Rebill, all markets: NOT ESTABLISHED. Repeat orders (mostly scheduled rebills), United States and Canada, Oct 2026: 41,599 of 51,726 (80.4%). Tries the banks approved: 934,170 of 1,218,480 (76.7%), say it counts tries.">
+ <rect x="0" y="0" width="920" height="454" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Pick the number that answers the question</text>
+ <g font-size="15">
+ <rect x="20" y="50" width="400" height="60" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="36" y="86" font-weight="700" fill="#1f2937">How often do we get paid for an order?</text>
+ <path d="M420 80 H460" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <rect x="466" y="50" width="434" height="60" rx="10" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="482" y="76" font-weight="700" fill="#0f766e">Each order once, attack traffic out</text>
+ <text x="482" y="98" fill="#1f2937">907,966 of 1,049,421 (86.5%)</text>
+ <rect x="20" y="124" width="400" height="60" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="36" y="160" font-weight="700" fill="#1f2937">How often does a one-time order go through?</text>
+ <path d="M420 154 H460" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <rect x="466" y="124" width="434" height="60" rx="10" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="482" y="150" font-weight="700" fill="#0f766e">One-time orders</text>
+ <text x="482" y="172" fill="#1f2937">384,102 of 401,472 (95.7%)</text>
+ <rect x="20" y="198" width="400" height="60" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="36" y="234" font-weight="700" fill="#1f2937">How often does a subscription order go through?</text>
+ <path d="M420 228 H460" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <rect x="466" y="198" width="434" height="60" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="482" y="224" font-weight="700" fill="#1e40af">Subscription orders</text>
+ <text x="482" y="246" fill="#1f2937">523,864 of 647,949 (80.8%)</text>
+ <rect x="20" y="272" width="400" height="84" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="36" y="320" font-weight="700" fill="#1f2937">How often does a rebill go through?</text>
+ <path d="M420 314 H460" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <rect x="466" y="272" width="434" height="84" rx="10" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="482" y="298" font-weight="700" fill="#b91c1c">All markets: NOT ESTABLISHED</text>
+ <text x="482" y="320" font-size="13" fill="#1f2937">Repeat orders (mostly scheduled rebills),</text>
+ <text x="482" y="342" font-size="13" fill="#1f2937">United States and Canada, Oct 2026: 41,599 of 51,726 (80.4%)</text>
+ <rect x="20" y="370" width="400" height="60" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="36" y="406" font-weight="700" fill="#1f2937">How many tries did the banks approve?</text>
+ <path d="M420 400 H460" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <rect x="466" y="370" width="434" height="60" rx="10" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="482" y="396" font-weight="700" fill="#5b6b7d">Every try: say that it counts tries</text>
+ <text x="482" y="418" fill="#1f2937">934,170 of 1,218,480 (76.7%)</text>
+ </g>
+ <text x="20" y="448" font-size="12" fill="#5b6b7d">Every processor with data, 1 Jan to 17 Oct 2026, except the rebill row.</text>
+ <defs><marker id="e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<p>Quote each order once, with attack traffic out. Say which kind of order the rate counts. Give the count and the dates with every rate.</p>
+<div class="tw"><table>
+ <tr><th>The question</th><th>The number</th><th>Window and markets</th></tr>
+ <tr><td>How often do we get paid for an order?</td><td><b>907,966 of 1,049,421 (86.5%)</b></td><td>Every processor with data, 1 Jan to 17 Oct 2026</td></tr>
+ <tr><td>How often does a one-time order go through?</td><td><b>384,102 of 401,472 (95.7%)</b></td><td>The same</td></tr>
+ <tr><td>How often does a subscription order go through?</td><td><b>523,864 of 647,949 (80.8%)</b></td><td>The same. This kind holds sign-ups and rebills.</td></tr>
+ <tr><td>How often does a rebill go through?</td><td><b>All markets: NOT ESTABLISHED.</b> Repeat orders (mostly scheduled rebills): 41,599 of 51,726 (80.4%)</td><td>United States and Canada, October 2026 only</td></tr>
+ <tr><td>How many tries did the banks approve?</td><td>934,170 of 1,218,480 (76.7%)</td><td>Every processor with data, 1 Jan to 17 Oct 2026. Say that it counts tries.</td></tr>
+ <tr><td>What does the key performance indicator (KPI) page show?</td><td>711,642 of 868,196 (82.0%)</td><td>United States, Canada and Europe, 1 Jan to 6 Nov 2026, each order once</td></tr>
+</table></div>
+<div class="warn"><b>Do not put the KPI page next to this study as "then and now".</b> The KPI page covers other markets, another window and another build. The page shows the United States at 523,827 of 640,835 and Canada at 101,334 of 120,680. North America, added from its United States and Canada rows, reads 625,161 of 761,515 (82.1%). Europe reads 86,481 of 106,681 (81.1%).</div>
+
+<h3>Questions to ask of any approval rate</h3>
+<div class="tw"><table>
+ <tr><th>Ask</th><th>Why</th><th>A case from our own records</th></tr>
+ <tr><td><b>Does it count tries or orders?</b></td><td>Tries count every retry again.</td><td>Nuvei Canada, insufficient funds, days 1 to 27 of August and September 2026: 708 to 1,050 by try, 706 to 787 by order.</td></tr>
+ <tr><td><b>Is card testing out?</b></td><td>Attackers are never customers.</td><td>20,052 card-testing tries came out of the 2026 count.</td></tr>
+ <tr><td><b>Does it mix the two kinds?</b></td><td>The mix moves the rate.</td><td>One-time 384,102 of 401,472 (95.7%) and subscription 523,864 of 647,949 (80.8%) mix to 907,966 of 1,049,421 (86.5%).</td></tr>
+ <tr><td><b>Is it a list of declines only?</b></td><td>A list of declines cannot give a rate.</td><td>One analysis read "8 approvals on 17,289 attempts" as near zero. The list held declines only. It was caught on 17 Aug 2026.</td></tr>
+ <tr><td><b>Can our record see both sides?</b></td><td>A record that sees only declines gives a false low rate.</td><td>Of the 99,411 phone-wallet payments, 1 Jan to 17 Oct 2026, 79,817 left no trace in our own payment record. 19,594 share an order with our record. The processor approved 1,039 of those, but our record shows only their declines. Wallets are among the 160,841 left out (Part 3).</td></tr>
+ <tr><td><b>Do the two groups share a processor?</b></td><td>A gap can come from the processor, not the kind of order.</td><td>One-time orders and rebills went to different processors. That comparison was withdrawn.</td></tr>
+ <tr><td><b>Is the order number joined with its currency?</b></td><td>The same order number exists in several markets.</td><td>A match without the currency overstated a paid rate. The figure was withdrawn the same day, 28 Oct 2026.</td></tr>
+ <tr><td><b>Is a decline called a lost sale?</b></td><td>Some declined customers pay on a later order.</td><td>Of 60 cards in one withdrawn "loss" figure, 45 were approved again (75.0%).</td></tr>
+</table></div>
+
+<h3>What these numbers cannot tell you</h3>
+<ul>
+ <li>Seven processors send the shopper to their own payment page. Our record holds no outcome for these payments: 55,513 payments are not measured.</li>
+ <li>Four processors are measured from our own payment record: KsNet (Korea), Oversea-Chinese Banking Corporation (OCBC), CyberSource and PayU. Our record misses some approvals, so their rates read low.</li>
+ <li>The study was measured on 17 October 2026. Most processors' data runs to 16 October 2026. PayU's runs to 21 September 2026.</li>
+</ul>
+<div class="warn"><b>NOT ESTABLISHED.</b> Proposed owner for each: Payment Operations, to accept or reassign.
+<ul style="margin:6px 0 0">
+ <li>A November 2026 split of one-time against subscription for all markets. The newest all-market split runs to 17 October 2026.</li>
+ <li>A rebill rate for all markets. Only the United States and Canada record splits sign-ups from repeat orders, and its repeat orders are mostly scheduled rebills.</li>
+ <li>A regional rate for Asia. The study has rows by currency for Asian markets, but no regional total.</li>
+ <li>An approval rate for phone wallets, and for the seven processors that use their own payment page.</li>
+ <li>The approved counts behind the payment performance scorecard (PAYMT-435, 1 Jan to 30 Sep 2026). The sheets read show its rates without them.</li>
+ <li>How the drop of 26,204 in the approved count (934,170 to 907,966) splits between orders with more than one approved try and approved card-testing tries.</li>
+</ul></div>
+
+<h2>Quick answers</h2>
+<p class="q">Two reports give two approval rates for the same payments. Which is right?</p>
+<p>Both are right. They count different things. 934,170 of 1,218,480 tries were approved (76.7%). 907,966 of 1,049,421 orders were approved (86.5%). Quote the order count.</p>
+<p class="q">Did approval rise by about 10 points?</p>
+<p>No. The payments and the window are the same. Only the counting changed.</p>
+<p class="q">Why is a processor's rate lower than ours?</p>
+<p>A processor's own report counts every try. Our rate counts each order once. Compare a processor's rate only with another rate per try.</p>
+<p class="q">Why take card testing out?</p>
+<p>Card-testing tries come from attackers, not customers. 20,052 came out of the 2026 count. They stay in the data with a flag.</p>
+<p class="q">Why not one rate for all orders?</p>
+<p>One-time orders read 95.7% (384,102 of 401,472). Subscription orders read 80.8% (523,864 of 647,949). The mixed 907,966 of 1,049,421 (86.5%) describes neither.</p>
+<p class="q">Is every declined order a lost sale?</p>
+<p>No. In one withdrawn "loss" figure, 45 of 60 cards were approved again (75.0%).</p>
+<p class="q">What is our rebill rate in every market?</p>
+<p>NOT ESTABLISHED. The only record that splits subscription orders by kind covers the United States and Canada. It counts repeat orders, mostly scheduled rebills. In October 2026, 41,599 of 51,726 repeat orders were approved there (80.4%).</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>Try</b></td><td>One payment request to a processor.</td></tr>
+ <tr><td><b>Order</b></td><td>What the customer buys. One order can have many tries.</td></tr>
+ <tr><td><b>Approval rate</b></td><td>Approved, divided by everything counted.</td></tr>
+ <tr><td><b>Processor</b></td><td>The company that sends our payment to the card's bank.</td></tr>
+ <tr><td><b>One-time order</b></td><td>A single purchase. The customer is at the checkout.</td></tr>
+ <tr><td><b>Subscription order</b></td><td>An order of a subscription: a sign-up or a rebill.</td></tr>
+ <tr><td><b>Sign-up</b></td><td>The first order of a subscription, placed by the customer.</td></tr>
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, with no customer present.</td></tr>
+ <tr><td><b>Repeat order</b></td><td>Any later order on a subscription. In the United States and Canada record, most are scheduled rebills.</td></tr>
+ <tr><td><b>Card testing</b></td><td>Attackers try card numbers to find ones that work. The figure calls this attack traffic.</td></tr>
+ <tr><td><b>Every try (raw)</b></td><td>Every payment try in the processors' reports.</td></tr>
+ <tr><td><b>Each order once (clean)</b></td><td>Each order once, after the counting rules, attack traffic out.</td></tr>
+ <tr><td><b>Phone wallet</b></td><td>Apple Pay or Google Pay.</td></tr>
+ <tr><td><b>Key performance indicator (KPI)</b></td><td>A number the business tracks against a goal.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>Fact sheet 8, "How we count approval", 26 Nov 2026 (PAYMT-633), claims C01 to C28, and the interactive figure of 30 Nov 2026 in the same folder.</li>
+ <li>The approval study, raw against clean (PAYMT-432), version 3.1, measured 17 Oct 2026: sheets Raw vs Clean, Rules, What changed, Suppressed and Data gaps. Every processor with data, 1 Jan to 17 Oct 2026.</li>
+ <li>Subscription order success (PAYMT-509), United States and Canada, August to October 2026, read 5 Nov 2026.</li>
+ <li>The key performance indicator one page (PAYMT-479), United States, Canada and Europe, 1 Jan to 6 Nov 2026, built 12 Nov 2026.</li>
+ <li>The payments review of 28 Sep 2026, _0-LATEST\Payments-Review-Concerns-and-Positives-28Sep2026-v2.xlsx (sheets Canada, and Checked and dropped): the Canada example.</li>
+ <li>The house counting rules of 28 Sep, 17 Oct and 29 Oct 2026, and the withdrawn figures of 17 Aug, 13 Sep and 28 Oct 2026.</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

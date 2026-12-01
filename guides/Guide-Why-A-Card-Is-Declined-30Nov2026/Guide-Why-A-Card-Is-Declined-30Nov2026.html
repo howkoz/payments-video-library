@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why A Card Is Declined</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+</style></head><body><div class="wrap">
+
+<h1>Why a card is declined</h1>
+<p class="sub">What each decline reason means, and what the customer should do next. For Customer Service. The numbers are card payments in the United States, Canada and Europe, 1 January to 16 October 2026.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-Why-A-Card-Is-Declined-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 320" role="img" aria-label="After a dead card, on the next try for a rebill: the same card paid 63 of 4,355 times, a different card paid 821 of 1,025 times.">
+ <rect x="0" y="0" width="920" height="320" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">After a dead card, on the next try for a rebill</text>
+ <rect x="20" y="52" width="430" height="190" rx="14" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <rect x="44" y="76" width="70" height="120" rx="6" fill="#d5dde6" stroke="#9fb0c3"/><circle cx="102" cy="138" r="5" fill="#5b6b7d"/>
+ <text x="134" y="100" font-size="19" font-weight="700" fill="#5b6b7d">Same card again</text>
+ <text x="134" y="144" font-size="30" font-weight="700" fill="#1f2937">63 of 4,355</text>
+ <text x="134" y="172" font-size="16" fill="#1f2937">paid (1.4%)</text>
+ <rect x="44" y="210" width="380" height="16" rx="8" fill="#e3e8ee"/><rect x="44" y="210" width="6" height="16" rx="3" fill="#b91c1c"/>
+ <rect x="470" y="52" width="430" height="190" rx="14" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <rect x="494" y="76" width="70" height="120" rx="6" fill="#0f766e"/><circle cx="552" cy="138" r="5" fill="#e6f6f3"/>
+ <text x="584" y="100" font-size="19" font-weight="700" fill="#0f766e">A different card</text>
+ <text x="584" y="144" font-size="30" font-weight="700" fill="#1f2937">821 of 1,025</text>
+ <text x="584" y="172" font-size="16" fill="#1f2937">paid (80.1%)</text>
+ <rect x="494" y="210" width="380" height="16" rx="8" fill="#cdeee7"/><rect x="494" y="210" width="304" height="16" rx="8" fill="#0f766e"/>
+ <text x="460" y="276" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">The same card pays one time in seventy. A different card pays four times in five.</text>
+ <text x="460" y="302" text-anchor="middle" font-size="13" fill="#5b6b7d">Rebills, United States, Canada and Europe, 1 Jan to 16 Oct 2026.</text>
+</svg>
+</div>
+
+<div class="now"><b>Two guides, one job.</b> This guide explains every decline reason, and the same card against a different card. The guide "The new dunning program, to date" (PAYMT-403) explains how we retry a declined rebill in the United States and Canada. Read that guide for the retry days. This guide does not repeat them.</div>
+
+<h2>Part 1. A decline is the bank's answer</h2>
+<div class="card">
+<svg viewBox="0 0 920 300" role="img" aria-label="The payment goes from the checkout through the processor to the card's bank. The bank answers no, with a short reason.">
+ <rect x="0" y="0" width="920" height="300" rx="14" fill="#ffffff"/>
+ <rect x="20" y="50" width="180" height="100" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="110" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">1. Checkout</text>
+ <text x="110" y="112" text-anchor="middle" font-size="13" fill="#1f2937">the customer</text><text x="110" y="130" text-anchor="middle" font-size="13" fill="#1f2937">pays by card</text>
+ <rect x="260" y="50" width="180" height="100" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="350" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">2. Processor</text>
+ <text x="350" y="112" text-anchor="middle" font-size="13" fill="#1f2937">sends the payment</text><text x="350" y="130" text-anchor="middle" font-size="13" fill="#1f2937">to the bank</text>
+ <rect x="500" y="50" width="180" height="100" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="590" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">3. The card's bank</text>
+ <text x="590" y="112" text-anchor="middle" font-size="13" fill="#1f2937">decides:</text><text x="590" y="130" text-anchor="middle" font-size="13" fill="#1f2937">yes or no</text>
+ <path d="M200 78 H254" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+ <path d="M440 78 H494" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+ <path d="M500 124 H446" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+ <path d="M260 124 H206" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+ <text x="227" y="70" text-anchor="middle" font-size="11" fill="#5b6b7d">payment</text>
+ <text x="473" y="70" text-anchor="middle" font-size="11" fill="#5b6b7d">payment</text>
+ <text x="227" y="142" text-anchor="middle" font-size="11" fill="#b91c1c">answer</text>
+ <text x="473" y="142" text-anchor="middle" font-size="11" fill="#b91c1c">answer</text>
+ <path d="M680 100 H724" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#a1r)"/>
+ <rect x="730" y="36" width="170" height="130" rx="10" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="815" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">DECLINED</text>
+ <line x1="748" y1="78" x2="882" y2="78" stroke="#e8a0a0"/>
+ <text x="748" y="102" font-size="12" fill="#5b6b7d">Reason:</text>
+ <text x="748" y="124" font-size="15" font-weight="700" fill="#1f2937">Insufficient funds</text>
+ <text x="748" y="152" font-size="12" fill="#5b6b7d">a short reason code</text>
+ <rect x="20" y="196" width="880" height="84" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="40" y="226" font-size="15" font-weight="700" fill="#a16207">Each processor words the same reason in its own way.</text>
+ <text x="40" y="252" font-size="14" fill="#1f2937">In 2026 we found 2,166 code and text combinations. We translate them into 24 codes of our own.</text>
+ <defs>
+  <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker>
+  <marker id="a1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#b91c1c" stroke-width="1.6"/></marker>
+  <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#b91c1c" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+<ul>
+ <li>The customer pays at the checkout. Our processor sends the payment to the card's bank.</li>
+ <li>The card's bank answers yes or no. A "no" is a decline.</li>
+ <li>The bank sends a short reason code with every decline.</li>
+ <li>The codes follow a standard of the International Organization for Standardization (ISO), number 8583.</li>
+ <li>Each processor words the same reason in its own way. In 2026 we found 2,166 code and text combinations.</li>
+ <li>We translate them into 24 codes of our own.</li>
+</ul>
+<p>The reason is the most useful fact on a declined order. It tells you what works next.</p>
+
+<h2>Part 2. The reason decides what works next</h2>
+<div class="card">
+<svg viewBox="0 0 920 400" role="img" aria-label="Six reasons in three kinds: not now (not enough funds, do not honor), the card is gone (dead card, expired), the bank's own check (identity check wanted, suspected fraud).">
+ <rect x="0" y="0" width="920" height="400" rx="14" fill="#ffffff"/>
+ <text x="157" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#a16207">NOT NOW</text>
+ <text x="460" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">THE CARD IS GONE</text>
+ <text x="763" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#1e40af">THE BANK'S OWN CHECK</text>
+ <g font-family="Segoe UI,Arial,sans-serif">
+ <rect x="20" y="54" width="274" height="150" rx="10" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/><path d="M20 64 L157 120 L294 64" fill="none" stroke="#d6a84a" stroke-width="1.5"/>
+ <text x="157" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Not enough funds</text>
+ <text x="157" y="174" text-anchor="middle" font-size="13" fill="#1f2937">The account or the limit cannot</text><text x="157" y="192" text-anchor="middle" font-size="13" fill="#1f2937">cover the charge today.</text>
+ <rect x="20" y="226" width="274" height="150" rx="10" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/><path d="M20 236 L157 292 L294 236" fill="none" stroke="#d6a84a" stroke-width="1.5"/>
+ <text x="157" y="322" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Do not honor</text>
+ <text x="157" y="346" text-anchor="middle" font-size="13" fill="#1f2937">The bank says no</text><text x="157" y="364" text-anchor="middle" font-size="13" fill="#1f2937">and gives no reason.</text>
+ <rect x="323" y="54" width="274" height="150" rx="10" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/><path d="M323 64 L460 120 L597 64" fill="none" stroke="#e8a0a0" stroke-width="1.5"/>
+ <text x="460" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Dead card</text>
+ <text x="460" y="174" text-anchor="middle" font-size="13" fill="#1f2937">Lost, stolen, closed or invalid. The card</text><text x="460" y="192" text-anchor="middle" font-size="13" fill="#1f2937">no longer exists for payment.</text>
+ <rect x="323" y="226" width="274" height="150" rx="10" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/><path d="M323 236 L460 292 L597 236" fill="none" stroke="#e8a0a0" stroke-width="1.5"/>
+ <text x="460" y="322" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Expired</text>
+ <text x="460" y="346" text-anchor="middle" font-size="13" fill="#1f2937">The date on the card</text><text x="460" y="364" text-anchor="middle" font-size="13" fill="#1f2937">has passed.</text>
+ <rect x="626" y="54" width="274" height="150" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/><path d="M626 64 L763 120 L900 64" fill="none" stroke="#6b8de3" stroke-width="1.5"/>
+ <text x="763" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Identity check wanted</text>
+ <text x="763" y="174" text-anchor="middle" font-size="13" fill="#1f2937">The bank wants the cardholder to prove</text><text x="763" y="192" text-anchor="middle" font-size="13" fill="#1f2937">who they are (3-D Secure).</text>
+ <rect x="626" y="226" width="274" height="150" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/><path d="M626 236 L763 292 L900 236" fill="none" stroke="#6b8de3" stroke-width="1.5"/>
+ <text x="763" y="322" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Suspected fraud</text>
+ <text x="763" y="346" text-anchor="middle" font-size="13" fill="#1f2937">The bank's own fraud rule</text><text x="763" y="364" text-anchor="middle" font-size="13" fill="#1f2937">stopped this one charge.</text>
+ </g>
+</svg>
+</div>
+<p>Six reasons come up again and again. They fall into three kinds. The kind tells you what works next.</p>
+<div class="tw"><table>
+ <tr><th>Reason</th><th>What the bank means</th><th>What works next</th></tr>
+ <tr><td><span class="tag" style="background:#a16207">NOT NOW</span><br><b>Not enough funds</b></td><td>The account or the limit cannot cover the charge today.</td><td>A different card. In the United States and Canada, we also retry the rebill.</td></tr>
+ <tr><td><span class="tag" style="background:#a16207">NOT NOW</span><br><b>Do not honor</b></td><td>The bank says no and gives no reason.</td><td>A different card. Only the bank can say why.</td></tr>
+ <tr><td><span class="tag" style="background:#b91c1c">GONE</span><br><b>Dead card</b></td><td>Lost, stolen, closed or invalid. The card no longer exists for payment.</td><td>A different card. For an invalid number, the customer can enter the card details again.</td></tr>
+ <tr><td><span class="tag" style="background:#b91c1c">GONE</span><br><b>Expired</b></td><td>The date on the card has passed.</td><td>The customer's current card.</td></tr>
+ <tr><td><span class="tag" style="background:#1e40af">BANK CHECK</span><br><b>Identity check wanted</b></td><td>The bank will not approve until the cardholder proves who they are. This check is 3-D Secure (3DS).</td><td>The cardholder completes the bank's check, if the checkout shows one. A second processor does not help.</td></tr>
+ <tr><td><span class="tag" style="background:#1e40af">BANK CHECK</span><br><b>Suspected fraud</b></td><td>The bank's own fraud rule stopped this one charge. On a rebill, the same card paid on the next try 723 of 4,445 times (16.3%).</td><td>The customer contacts the bank, or uses a different card.</td></tr>
+</table></div>
+
+<h2>Part 3. Same card again, or a different card</h2>
+<div class="card">
+<svg viewBox="0 0 920 420" role="img" aria-label="Rebills, next try paid in every 100. Same card against a different card: not enough funds 13.9 and 74.2; do not honor 5.5 and 83.6; dead card 1.4 and 80.1; expired 16.2 and 75.5; suspected fraud 16.3 and 85.0.">
+ <rect x="0" y="0" width="920" height="420" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Rebills: the next try paid, in every 100</text>
+ <rect x="560" y="20" width="16" height="12" fill="#9fb0c3"/><text x="582" y="31" font-size="13" fill="#1f2937">Same card again</text>
+ <rect x="710" y="20" width="16" height="12" fill="#0f766e"/><text x="732" y="31" font-size="13" fill="#1f2937">A different card</text>
+ <g font-size="13">
+ <text x="20" y="82" font-size="15" font-weight="700" fill="#1f2937">Not enough funds</text>
+ <rect x="230" y="64" width="75" height="20" fill="#9fb0c3"/><text x="313" y="79" fill="#1f2937">13.9 (5,817 of 41,917)</text>
+ <rect x="230" y="88" width="401" height="20" fill="#0f766e"/><text x="639" y="103" font-weight="700" fill="#0f766e">74.2 (1,269 of 1,711)</text>
+ <text x="20" y="152" font-size="15" font-weight="700" fill="#1f2937">Do not honor</text>
+ <rect x="230" y="134" width="30" height="20" fill="#9fb0c3"/><text x="268" y="149" fill="#1f2937">5.5 (953 of 17,334)</text>
+ <rect x="230" y="158" width="451" height="20" fill="#0f766e"/><text x="689" y="173" font-weight="700" fill="#0f766e">83.6 (733 of 877)</text>
+ <text x="20" y="222" font-size="15" font-weight="700" fill="#1f2937">Dead card</text>
+ <rect x="230" y="204" width="8" height="20" fill="#9fb0c3"/><text x="246" y="219" fill="#1f2937">1.4 (63 of 4,355)</text>
+ <rect x="230" y="228" width="433" height="20" fill="#0f766e"/><text x="671" y="243" font-weight="700" fill="#0f766e">80.1 (821 of 1,025)</text>
+ <text x="20" y="292" font-size="15" font-weight="700" fill="#1f2937">Expired</text>
+ <rect x="230" y="274" width="87" height="20" fill="#9fb0c3"/><text x="325" y="289" fill="#1f2937">16.2 (133 of 822)</text>
+ <rect x="230" y="298" width="408" height="20" fill="#0f766e"/><text x="646" y="313" font-weight="700" fill="#0f766e">75.5 (74 of 98)</text>
+ <text x="20" y="362" font-size="15" font-weight="700" fill="#1f2937">Suspected fraud</text>
+ <rect x="230" y="344" width="88" height="20" fill="#9fb0c3"/><text x="326" y="359" fill="#1f2937">16.3 (723 of 4,445)</text>
+ <rect x="230" y="368" width="459" height="20" fill="#0f766e"/><text x="697" y="383" font-weight="700" fill="#0f766e">85.0 (317 of 373)</text>
+ </g>
+ <text x="20" y="410" font-size="12" fill="#5b6b7d">United States, Canada and Europe, 1 Jan to 16 Oct 2026. The next try is the next charge for that rebill.</text>
+</svg>
+</div>
+<p>On a rebill, trying the same card again rarely works. The bank gives the same answer. A different card usually gets a yes.</p>
+<ul>
+ <li>After not enough funds, the same card pays about one time in seven. A different card pays three times in four.</li>
+ <li>After a dead card, the same card pays one time in seventy. A different card pays four times in five.</li>
+</ul>
+<div class="tw"><table>
+ <tr><th>Reason</th><th>Same card again, next try</th><th>A different card</th></tr>
+ <tr><td>Not enough funds</td><td>5,817 of 41,917 (13.9%)</td><td><b>1,269 of 1,711 (74.2%)</b></td></tr>
+ <tr><td>Do not honor</td><td>953 of 17,334 (5.5%)</td><td><b>733 of 877 (83.6%)</b></td></tr>
+ <tr><td>Dead card</td><td>63 of 4,355 (1.4%)</td><td><b>821 of 1,025 (80.1%)</b></td></tr>
+ <tr><td>Expired</td><td>133 of 822 (16.2%)</td><td><b>74 of 98 (75.5%)</b></td></tr>
+ <tr><td>Suspected fraud</td><td>723 of 4,445 (16.3%)</td><td><b>317 of 373 (85.0%)</b></td></tr>
+</table></div>
+<p class="note">Rebills, United States, Canada and Europe, 1 January to 16 October 2026. Measured 31 October 2026, checked 8 November 2026.</p>
+<div class="warn"><b>Never try a dead card again.</b> The card networks' rules say never-retry codes must not be retried. From 1 January to 16 October 2026, we still made 8,479 same-card rebill tries within 60 days of a never-retry decline. Only 254 of the 8,479 were approved (3.0%).</div>
+
+<h2>Part 4. What to tell the customer for each reason</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="Read the reason, find its kind, then say the line for that kind. Not now: a different card or check with the bank. The card is gone: the current card, never the same card. The bank's own check: contact the bank or complete its check.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <rect x="20" y="20" width="420" height="56" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="230" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">1. Read the bank's reason on the order</text>
+ <path d="M440 48 H474" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+ <rect x="480" y="20" width="420" height="56" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="690" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">2. Find its kind in Part 2</text>
+ <path d="M690 76 V90 M157 90 H763" stroke="#5b6b7d" stroke-width="2" fill="none"/>
+ <path d="M157 90 V104" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+ <path d="M460 90 V104" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+ <path d="M763 90 V104" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+ <rect x="20" y="110" width="274" height="140" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="157" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#a16207">NOT NOW</text>
+ <text x="157" y="172" text-anchor="middle" font-size="14" fill="#1f2937">3. Offer a different card,</text>
+ <text x="157" y="194" text-anchor="middle" font-size="14" fill="#1f2937">or the customer checks</text>
+ <text x="157" y="216" text-anchor="middle" font-size="14" fill="#1f2937">with the bank.</text>
+ <rect x="323" y="110" width="274" height="140" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="460" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">THE CARD IS GONE</text>
+ <text x="460" y="172" text-anchor="middle" font-size="14" fill="#1f2937">3. Ask for the current card</text>
+ <text x="460" y="194" text-anchor="middle" font-size="14" fill="#1f2937">or a different card.</text>
+ <text x="460" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">Never retry the same card.</text>
+ <rect x="626" y="110" width="274" height="140" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="763" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#1e40af">THE BANK'S OWN CHECK</text>
+ <text x="763" y="172" text-anchor="middle" font-size="14" fill="#1f2937">3. The customer contacts</text>
+ <text x="763" y="194" text-anchor="middle" font-size="14" fill="#1f2937">the bank, or completes</text>
+ <text x="763" y="216" text-anchor="middle" font-size="14" fill="#1f2937">the bank's check.</text>
+ <rect x="20" y="276" width="880" height="66" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="40" y="302" font-size="14" fill="#1f2937">Reason missing or misleading? Read "Wordings that mislead" and "When the reason is missing". Still stuck: ask the Payments team.</text>
+ <text x="40" y="326" font-size="14" fill="#1e40af">A United States or Canada rebill? The guide "The new dunning program, to date" says when we retry.</text>
+ <defs><marker id="b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<div class="tw"><table>
+ <tr><th>Reason</th><th>Say this</th><th>Do not say</th></tr>
+ <tr><td><b>Not enough funds</b></td><td>"Your bank declined the payment because the account could not cover it today. You can add a different card, or check with your bank."</td><td>"It will go through if you try the same card again."</td></tr>
+ <tr><td><b>Do not honor</b></td><td>"Your bank declined the payment and did not give us a reason. Only your bank can tell you why. You can contact your bank, or add a different card."</td><td>"We know why it was declined."</td></tr>
+ <tr><td><b>Dead card</b></td><td>Lost or stolen: "Your bank has told us not to charge this card again. Please add a different card." Closed: "Your bank says this card account is closed. Please add your current card or a different card." Invalid number: "We could not use the card number. Please enter your card details again, or add a different card."</td><td>Lost, stolen or closed: any suggestion to try the same card again.</td></tr>
+ <tr><td><b>Expired</b></td><td>"The card on your account needs to be replaced. Please add your current card."</td><td>"We will keep trying it."</td></tr>
+ <tr><td><b>Identity check wanted</b></td><td>Customer paying now: "If your bank shows a check, please complete it. If not, please use a different card or call your bank." On a rebill: send it to the Payments team.</td><td>"Trying it again somewhere else will fix it."</td></tr>
+ <tr><td><b>Suspected fraud</b></td><td>"Your bank's own fraud rule stopped this one payment. Please contact your bank, or add a different card."</td><td>"Your card was stolen."</td></tr>
+</table></div>
+
+<div class="now"><b>United States and Canada rebills.</b> Each declined rebill is sorted by its reason into one group: RETRY, UPDATE, STOP, FIX or UNKNOWN. Only RETRY is charged again. Not enough funds and Do not honor are RETRY. Do not honor gets one retry only. Expired, closed and invalid cards are UPDATE. Lost, stolen and fraud are STOP, and we never retry them. The one exception is the exact wording "Pick up card - SF" in the United States: it is RETRY, with one retry only. In Canada, "Pick up card - SF" is STOP. The retry days are in the guide "The new dunning program, to date" (PAYMT-403).</div>
+
+<h3>Wordings that mislead</h3>
+<div class="tw"><table>
+ <tr><th>The wording</th><th>It sounds like</th><th>What it really is</th></tr>
+ <tr><td>"Pick up card - SF"</td><td>Take the card away.</td><td>A bank fraud rule that clears. The same card paid again for 22.4% of 691 cards tested.</td></tr>
+ <tr><td>"Pick up card - F"</td><td>The same words.</td><td>A dead card. Only 0.6% of 162 cards paid again.</td></tr>
+ <tr><td>"Exceeds withdrawal count limit" (European rebills)</td><td>A spending limit.</td><td>Visa code 65: the bank wants the identity check. Mastercard words the same refusal "Authentication Requested".</td></tr>
+ <tr><td>"No account found"</td><td>A closed account.</td><td>Not a closed account: 68.8% of 305 recovered. A real closed account recovered 95 of 4,139 times (2.3%).</td></tr>
+ <tr><td>"Duplicate transaction"</td><td>A problem at the bank.</td><td>Our side sent the charge twice, and the gateway blocked the second. Send it to the Payments team.</td></tr>
+</table></div>
+<p class="note">"Pick up card - SF": first declines of June and July 2026, same card paid again within 45 days. "Pick up card - F", "No account found" and the closed account: declines of 1 January to 31 July 2026. Both measured 22 September 2026. "Exceeds withdrawal count limit": the euro recurring account, August 2026, Visa 106 refusals and Mastercard 185.</p>
+
+<h3>When the reason is missing</h3>
+<ul>
+ <li>On 36,172 declines, our own record kept only the sentence shown to the customer: "we were unable to process your payment". The count runs from 1 January 2026 to the measurement of 22 September 2026.</li>
+ <li>The live reply of the Network Merchants Inc. (NMI) gateway carries no bank code.</li>
+ <li>On the Canadian processor's reply, the bank fields arrived empty: 3,384 of 3,384.</li>
+</ul>
+<p>Say: "The payment was declined. You can add a different card, or check with your bank." If the customer is stuck, send the order number to the Payments team.</p>
+
+<h2>Part 5. The numbers behind the advice</h2>
+<div class="card">
+<svg viewBox="0 0 920 320" role="img" aria-label="Customer present: web 68.7 in 100 ended paid, 45.3 within an hour; staff-keyed 68.4. Rebill with nobody present: 75.0 in 100 not recovered within 30 days.">
+ <rect x="0" y="0" width="920" height="320" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Who fixes a decline? Episodes in every 100</text>
+ <g font-size="13">
+ <text x="20" y="82" font-size="15" font-weight="700" fill="#1f2937">Web order,</text><text x="20" y="100" font-size="15" font-weight="700" fill="#1f2937">customer present</text>
+ <rect x="230" y="64" width="371" height="22" fill="#0f766e"/><text x="609" y="80" font-weight="700" fill="#0f766e">68.7 ended paid (20,816 of 30,311)</text>
+ <rect x="230" y="90" width="245" height="22" fill="#5fb3a6"/><text x="483" y="106" fill="#1f2937">45.3 paid within an hour (13,722 of 30,311)</text>
+ <text x="20" y="160" font-size="15" font-weight="700" fill="#1f2937">Staff-keyed order</text>
+ <rect x="230" y="144" width="369" height="22" fill="#0f766e"/><text x="607" y="160" font-weight="700" fill="#0f766e">68.4 ended paid (15,176 of 22,193)</text>
+ <text x="20" y="222" font-size="15" font-weight="700" fill="#1f2937">Rebill,</text><text x="20" y="240" font-size="15" font-weight="700" fill="#1f2937">nobody present</text>
+ <rect x="230" y="206" width="405" height="22" fill="#b91c1c"/><text x="643" y="222" font-weight="700" fill="#b91c1c">75.0 NOT recovered</text>
+ <text x="643" y="240" fill="#b91c1c">within 30 days (87,833 of 117,094)</text>
+ </g>
+ <text x="20" y="290" font-size="14" font-weight="700" fill="#1f2937">A customer who is there fixes most declines. A rebill has nobody there.</text>
+ <text x="20" y="310" font-size="12" fill="#5b6b7d">United States, Canada and Europe, 1 Jan to 16 Oct 2026. An episode is one order, or one subscription month, that met a decline.</text>
+</svg>
+</div>
+<ul>
+ <li>Web orders: 20,816 of 30,311 episodes ended paid (68.7%).</li>
+ <li>Web orders within an hour: 13,722 of 30,311 episodes were paid (45.3%). Of those, 7,676 used the same card (55.9%). 5,986 used another card (43.6%).</li>
+ <li>Staff-keyed orders: 15,176 of 22,193 episodes ended paid (68.4%).</li>
+ <li>Rebills: 87,833 of 117,094 episodes were not recovered within 30 days (75.0%).</li>
+ <li>All together: 65,253 of 169,598 episodes were paid in the end, by any path (38.5%).</li>
+</ul>
+<p>This is why the advice is "a different card". With the customer there, the customer acts. On a rebill, the same card rarely pays again.</p>
+
+<h3>Every number, by reason</h3>
+<div class="tw"><table>
+ <tr><th>Reason</th><th>Same card, next try</th><th>Same card, other timing</th><th>A different card</th></tr>
+ <tr><td>Not enough funds</td><td>5,817 of 41,917 (13.9%)</td><td>After 12 hours: 2,283 of 28,624 (8.0%). At next month's charge: 2,306 of 11,631 (19.8%).</td><td>1,269 of 1,711 (74.2%)</td></tr>
+ <tr><td>Do not honor</td><td>953 of 17,334 (5.5%)</td><td>After 12 hours: 555 of 12,957 (4.3%).</td><td>733 of 877 (83.6%)</td></tr>
+ <tr><td>Dead card</td><td>63 of 4,355 (1.4%)</td><td>At next month's charge: 44 of 4,299 (1.0%).</td><td>821 of 1,025 (80.1%)</td></tr>
+ <tr><td>Expired</td><td>133 of 822 (16.2%)</td><td>At next month's charge: 46 of 679 (6.8%).</td><td>74 of 98 (75.5%)</td></tr>
+ <tr><td>Suspected fraud</td><td>723 of 4,445 (16.3%)</td><td>After 12 hours: 395 of 2,925 (13.5%).</td><td>317 of 373 (85.0%)</td></tr>
+</table></div>
+<p class="note">Rebills, United States, Canada and Europe, 1 January to 16 October 2026. Measured 31 October 2026, checked 8 November 2026.</p>
+<ul>
+ <li>Identity check wanted: sent to a second processor, 0 of 41 were approved. These were United States one-time orders in 2026.</li>
+ <li>Suspected fraud: sent to a second processor, 133 of 626 were approved (21.2%). These were United States one-time orders in 2026.</li>
+ <li>On European rebills in August 2026, the identity check refusal came from our own label. The charge was marked as started by the customer. The release of 4 September 2026 corrected the label. Visa code 65 went from 194 of 1,244 declines (15.6%), 24 August to 4 September, to 0 of 77 on the 7 September batch.</li>
+</ul>
+
+<h3>What these numbers cannot tell you</h3>
+<div class="warn"><b>NOT ESTABLISHED.</b>
+<ul style="margin:6px 0 0">
+ <li>Asia. The numbers cover the United States, Canada and Europe. We found no record for Asia.</li>
+ <li>Whether the Mastercard "Authentication Requested" refusals also fell to zero after 4 September 2026.</li>
+ <li>Which checkout paths show the bank's check (3-D Secure) to the customer. Proposed owner: Payments, to accept or reassign.</li>
+ <li>Whether the customer is told when a retry pays.</li>
+</ul></div>
+<div class="now"><b>The day 8 retry, since 28 November 2026.</b> Second retries in the United States and Canada started on 28 November 2026. The dunning morning read of 29 November 2026 (PAYMT-403) counted rebills first declined 21 to 26 November 2026. Second retries approved: United States 22 of 202 (10.9%), Canada 3 of 47 (6.4%).</div>
+
+<h2>Quick answers</h2>
+<p class="q">The customer says the card is fine. Why was it declined?</p>
+<p>The card's bank decided. The reason on the order says why. With "Do not honor", the bank gives no reason. Only the bank can explain it.</p>
+<p class="q">Should the customer try the same card again right now?</p>
+<p>It depends on who is there, and on the reason.</p>
+<ul>
+ <li>At the checkout, the customer is there. Of 13,722 web episodes paid within an hour, 7,676 were paid on the same card (55.9%). 5,986 were paid on another card (43.6%). These web numbers are not split by reason.</li>
+ <li>The reason still decides. After a lost or stolen card, ask for a different card. After an expired card, ask for the current card.</li>
+ <li>On a rebill, nobody is there. The same card rarely pays on the next try: 5,817 of 41,917 after not enough funds (13.9%), 63 of 4,355 after a dead card (1.4%).</li>
+</ul>
+<p class="q">The bank said the card is lost. Can we try it once more?</p>
+<p>No. The card networks' rules say these codes must not be retried. Ask for a different card.</p>
+<p class="q">The reply says "Pick up card". Is the card stolen?</p>
+<p>Read the letters after it. "Pick up card - SF" is a bank fraud rule: the same card paid again for 22.4% of 691 cards tested. In the United States, "Pick up card - SF" gets one retry, and every other version is STOP. In Canada, every version is STOP, "Pick up card - SF" too. STOP means it is never tried again.</p>
+<p class="q">When will we retry a United States or Canada rebill?</p>
+<p>Read the guide "The new dunning program, to date" (PAYMT-403).</p>
+<p class="q">Do these numbers apply in Asia?</p>
+<p>We do not know. They cover the United States, Canada and Europe. Asia is NOT ESTABLISHED.</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>Decline</b></td><td>The card's bank says no to a payment.</td></tr>
+ <tr><td><b>Reason</b></td><td>The short code and text the bank sends back with a decline.</td></tr>
+ <tr><td><b>The card's bank</b></td><td>The bank that gave the customer the card. It decides yes or no.</td></tr>
+ <tr><td><b>Processor</b></td><td>The company that sends our payment to the card's bank, for example Worldpay or Nuvei.</td></tr>
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, sent by us with no customer present.</td></tr>
+ <tr><td><b>Next try</b></td><td>The next charge for the same rebill.</td></tr>
+ <tr><td><b>Episode</b></td><td>One order, or one subscription month, that met at least one decline.</td></tr>
+ <tr><td><b>Staff-keyed order</b></td><td>An order that our staff enter for the customer.</td></tr>
+ <tr><td><b>Dead card</b></td><td>A card that is lost, stolen, closed or invalid.</td></tr>
+ <tr><td><b>3-D Secure (3DS)</b></td><td>The bank's identity check on an online card payment.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>Fact sheet 4, "Why a card is declined", 26 Nov 2026 (PAYMT-628), and the film script of the same day.</li>
+ <li>The Decline Intelligence design document (DD-007, ticket PAYMT-475): card payments, United States, Canada and Europe, 1 Jan to 16 Oct 2026.</li>
+ <li>The decline standard (PAYMT-101), measured 22 Sep 2026. The Europe rebill refusals record, August and September 2026.</li>
+ <li>The guide "The new dunning program, to date", 30 Nov 2026 (PAYMT-403). The retry groups: the Customer Service guide "Subscription declines" of 30 Nov 2026 (PAYMT-403), from the production rules read on 30 Nov 2026.</li>
+ <li>The day 8 result: the dunning morning read of 29 Nov 2026 (PAYMT-403, daily folder).</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026, corrected the same day after the Verifier's check.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

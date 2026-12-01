@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programme Stages And Gates</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.cap{font-size:13px;color:var(--muted);margin:8px 0 0}
+td.red{background:#fdeeee}td.amb{background:#fdf6e3}
+</style></head><body><div class="wrap">
+
+<h1>Programme stages and gates</h1>
+
+<p class="sub">Where the in-house payment orchestrator stands against its plan, and what must close next. For leadership. Status as recorded on 23 Nov 2026, checked again on 30 Nov 2026. Every percentage in a gate is a plan threshold, not a measurement.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-Programme-Stages-And-Gates-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 300" role="img" aria-label="Status on 23 Nov 2026: week 7 of the plan, no written gate 0 acceptance record found, 0 of 6 charter decisions closed, 0 processors in Live mode, 7 items open before real money.">
+ <rect x="0" y="0" width="920" height="300" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">The programme on 23 Nov 2026, against the plan of 4 Oct 2026</text>
+ <rect x="20" y="54" width="172" height="150" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="106" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#1e40af">Week 7</text>
+ <text x="106" y="126" text-anchor="middle" font-size="13" fill="#1f2937">of the plan's calendar</text>
+ <text x="106" y="150" text-anchor="middle" font-size="13" fill="#1f2937">Phase 1, Foundation</text>
+ <text x="106" y="170" text-anchor="middle" font-size="13" fill="#1f2937">(weeks 5 to 10)</text>
+ <rect x="197" y="54" width="172" height="150" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="283" y="98" text-anchor="middle" font-size="26" font-weight="700" fill="#b91c1c">None found</text>
+ <text x="283" y="126" text-anchor="middle" font-size="13" fill="#1f2937">written gate 0</text>
+ <text x="283" y="150" text-anchor="middle" font-size="13" fill="#1f2937">acceptance record</text>
+ <text x="283" y="170" text-anchor="middle" font-size="13" fill="#1f2937">(status picture)</text>
+ <rect x="374" y="54" width="172" height="150" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="460" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#b91c1c">0 of 6</text>
+ <text x="460" y="126" text-anchor="middle" font-size="13" fill="#1f2937">charter decisions</text>
+ <text x="460" y="150" text-anchor="middle" font-size="13" fill="#1f2937">recorded as closed</text>
+ <rect x="551" y="54" width="172" height="150" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="637" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#b91c1c">0</text>
+ <text x="637" y="126" text-anchor="middle" font-size="13" fill="#1f2937">processors connected</text>
+ <text x="637" y="150" text-anchor="middle" font-size="13" fill="#1f2937">in Live mode</text>
+ <text x="637" y="170" text-anchor="middle" font-size="13" fill="#1f2937">(no real money)</text>
+ <rect x="728" y="54" width="172" height="150" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="814" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#a16207">7 open</text>
+ <text x="814" y="126" text-anchor="middle" font-size="13" fill="#1f2937">items before</text>
+ <text x="814" y="150" text-anchor="middle" font-size="13" fill="#1f2937">real money</text>
+ <text x="814" y="170" text-anchor="middle" font-size="13" fill="#1f2937">(1 fixed since 9 Nov)</text>
+ <text x="20" y="238" font-size="15" font-weight="700" fill="#1f2937">The build is ahead of the plan in places and behind it in others.</text>
+ <text x="20" y="262" font-size="13" fill="#1f2937">Ahead: connectors to 5 processors are built, the United States gateway among them. Behind: no refunds or voids.</text>
+ <text x="20" y="284" font-size="12" fill="#5b6b7d">30 Nov 2026 is week 8 by the same calendar. No newer gate or decision record was found on 30 Nov 2026.</text>
+</svg>
+<p class="cap">Figure 1. The programme on 23 Nov 2026, against the plan of 4 Oct 2026.</p>
+</div>
+
+<div class="now"><b>The status in one paragraph.</b>
+<ul style="margin:6px 0 0">
+ <li>On 23 Nov 2026 the programme was in week 7 of the plan&#x27;s calendar, inside phase 1, Foundation.</li>
+ <li>Gate 0: no written acceptance record found (status picture, 23 Nov 2026). Owner of the record: NOT ESTABLISHED.</li>
+ <li>None of the six charter decisions is recorded as closed.</li>
+ <li>Live mode had 0 processors connected, so no real money goes through the orchestrator.</li>
+ <li>The build runs ahead of the plan in places and behind it in others.</li>
+ <li>Next to close: the gate 0 record, the charter decisions, and the items that gate 1 needs.</li>
+ <li>A check on 30 Nov 2026 found no newer gate or decision record.</li>
+</ul></div>
+
+<h2>Part 1. The phases, 0 to 6</h2>
+
+<p>The plan of 4 Oct 2026 has seven phases and six gates, gate 0 to gate 5 (G0 to G5).</p>
+
+<div class="card">
+<svg viewBox="0 0 920 330" role="img" aria-label="The seven phases on a week line. Phase 0 weeks 1 to 4, phase 1 weeks 5 to 10, phase 2 weeks 11 to 13, phase 3 weeks 14 to 18, phase 4 weeks 15 to 22, phase 5 weeks 23 to 32, phase 6 from week 33. A marker shows week 8 on 30 Nov 2026.">
+ <rect x="0" y="0" width="920" height="330" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Seven phases, six gates, on the plan's week line</text>
+ <rect x="60" y="70" width="92" height="40" rx="6" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="1.5"/>
+ <text x="99" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">0 Discovery</text>
+ <rect x="152" y="70" width="138" height="40" rx="6" fill="#eaf0fd" stroke="#1e40af" stroke-width="3"/>
+ <text x="221" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">1 Foundation</text>
+ <rect x="290" y="70" width="69" height="40" rx="6" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="1.5"/>
+ <text x="318" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">2</text>
+ <rect x="359" y="70" width="115" height="40" rx="6" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="1.5"/>
+ <text x="416" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">3 Canada</text>
+ <rect x="566" y="70" width="230" height="40" rx="6" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="1.5"/>
+ <text x="681" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">5 United States</text>
+ <rect x="796" y="70" width="92" height="40" rx="6" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="1.5"/>
+ <text x="835" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">6 Waves</text>
+ <rect x="382" y="128" width="184" height="40" rx="6" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="1.5"/>
+ <text x="474" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">4 Network tokens</text>
+ <text x="324" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">Shadow</text>
+ <path d="M152 77 L163 90 L152 103 L141 90 Z" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+ <text x="152" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">G0</text>
+ <path d="M290 77 L301 90 L290 103 L279 90 Z" fill="#ffffff" stroke="#5b6b7d" stroke-width="2"/>
+ <text x="290" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">G1</text>
+ <path d="M359 77 L370 90 L359 103 L348 90 Z" fill="#ffffff" stroke="#5b6b7d" stroke-width="2"/>
+ <text x="359" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">G2</text>
+ <path d="M474 77 L485 90 L474 103 L463 90 Z" fill="#ffffff" stroke="#5b6b7d" stroke-width="2"/>
+ <text x="474" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">G3</text>
+ <path d="M566 135 L577 148 L566 161 L555 148 Z" fill="#ffffff" stroke="#5b6b7d" stroke-width="2"/>
+ <text x="566" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">G4</text>
+ <path d="M796 77 L807 90 L796 103 L785 90 Z" fill="#ffffff" stroke="#5b6b7d" stroke-width="2"/>
+ <text x="796" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">G5</text>
+ <line x1="60" y1="216" x2="888" y2="216" stroke="#9fb0c3" stroke-width="2"/>
+ <line x1="60" y1="210" x2="60" y2="222" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="60" y="238" text-anchor="middle" font-size="11" fill="#5b6b7d">wk 1</text>
+ <text x="60" y="254" text-anchor="middle" font-size="11" fill="#5b6b7d">12 Oct</text>
+ <line x1="152" y1="210" x2="152" y2="222" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="152" y="238" text-anchor="middle" font-size="11" fill="#5b6b7d">wk 5</text>
+ <text x="152" y="254" text-anchor="middle" font-size="11" fill="#5b6b7d">9 Nov</text>
+ <line x1="290" y1="210" x2="290" y2="222" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="290" y="238" text-anchor="middle" font-size="11" fill="#5b6b7d">wk 11</text>
+ <text x="290" y="254" text-anchor="middle" font-size="11" fill="#5b6b7d">21 Dec</text>
+ <line x1="359" y1="210" x2="359" y2="222" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="359" y="238" text-anchor="middle" font-size="11" fill="#5b6b7d">wk 14</text>
+ <text x="359" y="254" text-anchor="middle" font-size="11" fill="#5b6b7d">11 Jan</text>
+ <line x1="566" y1="210" x2="566" y2="222" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="566" y="238" text-anchor="middle" font-size="11" fill="#5b6b7d">wk 23</text>
+ <text x="566" y="254" text-anchor="middle" font-size="11" fill="#5b6b7d">15 Mar</text>
+ <line x1="796" y1="210" x2="796" y2="222" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="796" y="238" text-anchor="middle" font-size="11" fill="#5b6b7d">wk 33</text>
+ <text x="796" y="254" text-anchor="middle" font-size="11" fill="#5b6b7d">24 May</text>
+ <line x1="232" y1="114" x2="232" y2="216" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="5 4"/>
+ <circle cx="232" cy="216" r="6" fill="#b91c1c"/>
+ <text x="242" y="200" font-size="12" font-weight="700" fill="#b91c1c">30 Nov: week 8</text>
+ <text x="20" y="288" font-size="13" fill="#1f2937">Week 1 is Monday 12 Oct 2026, the kickoff date the plan proposed. Weeks are planning placeholders.</text>
+ <text x="20" y="310" font-size="13" fill="#1f2937">The developers give their own estimates after they read the code. On 23 Nov they had not re-estimated.</text>
+</svg>
+<p class="cap">Figure 2. Seven phases and six gates on the plan&#x27;s week line. 30 Nov 2026 is week 8.</p>
+</div>
+
+<p>Each phase ends at a gate. The gate is the go or no-go point for the next phase.</p>
+
+<div class="tw"><table>
+<tr><th>Phase</th><th>Weeks</th><th>What it delivers</th><th>Exit gate</th></tr>
+<tr><td><b>0 Mobilise and discovery</b></td><td>1 to 4</td><td>Five discovery deliverables, accepted. Nothing is built on unchecked assumptions.</td><td>G0</td></tr>
+<tr><td><b>1 Foundation</b></td><td>5 to 10</td><td>A working orchestrator in staging. It takes a Canadian payment on both processors with parity.</td><td>G1</td></tr>
+<tr><td><b>2 Canada shadow</b></td><td>11 to 13</td><td>The orchestrator decides beside today&#x27;s service, in production, with no charges.</td><td>G2</td></tr>
+<tr><td><b>3 Canada live, controlled share</b></td><td>14 to 18</td><td>Real Canadian card traffic in four steps: 5, 25, 50, then 100%.</td><td>G3</td></tr>
+<tr><td><b>4 Network tokens on Canada</b></td><td>15 to 22</td><td>Network tokens for Canadian cards. This phase overlaps phase 3.</td><td>G4</td></tr>
+<tr><td><b>5 United States</b></td><td>23 to 32</td><td>The United States on the same core, with the same gates.</td><td>G5</td></tr>
+<tr><td><b>6 Waves 3 to 7</b></td><td>from 33</td><td>Latin America, Europe, Middle East and North Africa (MENA), Asia Pacific (APAC), then Korea.</td><td>One review per wave</td></tr>
+</table></div>
+
+<ul>
+ <li>Week 1 is Monday 12 Oct 2026. The plan proposed this kickoff date.</li>
+ <li>The weeks are planning placeholders. The developers give their own estimates after they read the code.</li>
+ <li>On 23 Nov 2026 the developers had not re-estimated. The gate dates in this guide are the plan&#x27;s arithmetic.</li>
+</ul>
+
+<p>The plan of 4 Oct 2026 names the gate decider: Howard Koziara makes each go or no-go decision in an acceptance review.</p>
+
+<h2>Part 2. The gates, gate 0 to gate 5 (G0 to G5)</h2>
+
+<div class="card">
+<svg viewBox="0 0 920 470" role="img" aria-label="Six gates with their plan thresholds and dates worked out from the plan. No written gate 0 acceptance record found. Gates 1 to 5 are not reached.">
+ <rect x="0" y="0" width="920" height="470" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Six gates. Each one is a go or no-go, on record.</text>
+ <rect x="20" y="50" width="286" height="186" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="36" y="78" font-size="15" font-weight="700" fill="#1f2937">Gate 0: discovery accepted</text>
+ <text x="36" y="100" font-size="12" fill="#5b6b7d">End of week 4, about 6 Nov 2026</text>
+ <text x="36" y="130" font-size="12.5" fill="#1f2937">Both Canadian processor paths traced</text>
+ <text x="36" y="152" font-size="12.5" fill="#1f2937">Vault contents known, draft contract</text>
+ <text x="36" y="174" font-size="12.5" fill="#1f2937">Estimates, priorities and pilot criteria</text>
+ <rect x="34" y="196" width="258" height="28" rx="14" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+ <text x="163" y="215" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">No written record found (23 Nov)</text>
+ <rect x="317" y="50" width="286" height="186" rx="12" fill="#ffffff" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="333" y="78" font-size="15" font-weight="700" fill="#1f2937">Gate 1: parity in staging</text>
+ <text x="333" y="100" font-size="12" fill="#5b6b7d">End of week 10, about 18 Dec 2026</text>
+ <text x="333" y="130" font-size="12.5" fill="#1f2937">Every Canadian payment type of 90 days</text>
+ <text x="333" y="152" font-size="12.5" fill="#1f2937">Rule tests (60) and connector tests pass</text>
+ <text x="333" y="174" font-size="12.5" fill="#1f2937">Security review signed, rollback drill</text>
+ <rect x="331" y="196" width="258" height="28" rx="14" fill="#ffffff" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="460" y="215" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b6b7d">Not reached</text>
+ <rect x="614" y="50" width="286" height="186" rx="12" fill="#ffffff" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="630" y="78" font-size="15" font-weight="700" fill="#1f2937">Gate 2: Canada shadow</text>
+ <text x="630" y="100" font-size="12" fill="#5b6b7d">End of week 13, about 8 Jan 2027</text>
+ <text x="630" y="130" font-size="12.5" fill="#1f2937">Decisions mirrored, no charges</text>
+ <text x="630" y="152" font-size="12.5" fill="#1f2937">99% match for 10 days, mismatches explained</text>
+ <text x="630" y="174" font-size="12.5" fill="#1f2937">Rollback in under 15 minutes</text>
+ <rect x="628" y="196" width="258" height="28" rx="14" fill="#ffffff" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="757" y="215" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b6b7d">Not reached</text>
+ <rect x="20" y="250" width="286" height="186" rx="12" fill="#ffffff" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="36" y="278" font-size="15" font-weight="700" fill="#1f2937">Gate 3: Canada at 100%</text>
+ <text x="36" y="300" font-size="12" fill="#5b6b7d">End of week 18, about 12 Feb 2027</text>
+ <text x="36" y="330" font-size="12.5" fill="#1f2937">Shares of 5, 25, 50, then 100%</text>
+ <text x="36" y="352" font-size="12.5" fill="#1f2937">100% for 7 days, measures held</text>
+ <text x="36" y="374" font-size="12.5" fill="#1f2937">Service owner and on-call confirmed</text>
+ <rect x="34" y="396" width="258" height="28" rx="14" fill="#ffffff" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="163" y="415" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b6b7d">Not reached</text>
+ <rect x="317" y="250" width="286" height="186" rx="12" fill="#ffffff" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="333" y="278" font-size="15" font-weight="700" fill="#1f2937">Gate 4: network tokens</text>
+ <text x="333" y="300" font-size="12" fill="#5b6b7d">End of week 22, about 12 Mar 2027</text>
+ <text x="333" y="330" font-size="12.5" fill="#1f2937">Token group no worse on approval</text>
+ <text x="333" y="352" font-size="12.5" fill="#1f2937">Better on expired-card declines</text>
+ <text x="333" y="374" font-size="12.5" fill="#1f2937">Token life events proven</text>
+ <rect x="331" y="396" width="258" height="28" rx="14" fill="#ffffff" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="460" y="415" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b6b7d">Not reached</text>
+ <rect x="614" y="250" width="286" height="186" rx="12" fill="#ffffff" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="630" y="278" font-size="15" font-weight="700" fill="#1f2937">Gate 5: United States</text>
+ <text x="630" y="300" font-size="12" fill="#5b6b7d">End of week 32, about 21 May 2027</text>
+ <text x="630" y="330" font-size="12.5" fill="#1f2937">The same gates on the United States</text>
+ <text x="630" y="352" font-size="12.5" fill="#1f2937">Parity, shadow, then the four shares</text>
+ <text x="630" y="374" font-size="12.5" fill="#1f2937">Card-testing block list in routing</text>
+ <rect x="628" y="396" width="258" height="28" rx="14" fill="#ffffff" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="757" y="415" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b6b7d">Not reached</text>
+ <text x="20" y="456" font-size="12" fill="#5b6b7d">Plan thresholds, not measurements. Dates worked out from the 4 Oct 2026 plan. The developers have not re-estimated them.</text>
+</svg>
+<p class="cap">Figure 3. The six gates with their plan thresholds. No written gate 0 acceptance record was found (status picture, 23 Nov 2026).</p>
+</div>
+
+<p>A gate is a go or no-go decision, written down in an acceptance review.</p>
+
+<div class="warn"><b>Plan thresholds, not measurements.</b>
+<ul style="margin:6px 0 0">
+ <li>Every percentage and day count in a gate comes from the plan of 4 Oct 2026.</li>
+ <li>None of them is a result. No gate after gate 0 has been reached.</li>
+</ul></div>
+
+<div class="tw"><table>
+<tr><th>Gate</th><th>About</th><th>What it asks for (plan thresholds)</th><th>State on 23 Nov 2026</th></tr>
+<tr><td><b>G0 discovery accepted</b></td><td>6 Nov 2026</td><td>Both Canadian processor paths traced. Vault contents known. Every function of today&#x27;s service has a destination. Draft contract. Estimates. Priorities and pilot criteria approved.</td><td class="red">See the status line in Part 4</td></tr>
+<tr><td><b>G1 parity in staging</b></td><td>18 Dec 2026</td><td>Parity for every Canadian payment type used in the last 90 days. Rule tests (60 cases) and connector tests pass. Security review signed. Rollback drill run in staging.</td><td>Not reached</td></tr>
+<tr><td><b>G2 Canada shadow</b></td><td>8 Jan 2027</td><td>99% match for ten days. Every mismatch explained. Baseline recorded. Production rollback drill passed: traffic back in under 15 minutes.</td><td>Not reached</td></tr>
+<tr><td><b>G3 Canada at 100%</b></td><td>12 Feb 2027</td><td>100% of Canadian card traffic for seven days with the measures held. Acceptance review signed. Service owner and on-call confirmed.</td><td>Not reached</td></tr>
+<tr><td><b>G4 network tokens</b></td><td>12 Mar 2027</td><td>Token group no worse than the card-number group on approval, and better on expired-card declines. Token life events proven.</td><td>Not reached</td></tr>
+<tr><td><b>G5 United States</b></td><td>21 May 2027</td><td>The same gates for the United States: parity, shadow, then the four shares.</td><td>Not reached</td></tr>
+</table></div>
+
+<p>Gate dates are the end of each gate&#x27;s week, worked out from the plan. They are not forecasts.</p>
+
+<h2>Part 3. Canada first, then the United States</h2>
+
+<div class="card">
+<svg viewBox="0 0 920 380" role="img" aria-label="Canada first: shadow with no charges, then 5, 25, 50 and 100 percent of Canadian card traffic, held 4, 5, 5 and 7 days. Then the United States, weeks 23 to 32. Then waves 3 to 7 from week 33.">
+ <rect x="0" y="0" width="920" height="380" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Canada first: shadow, then four shares of real traffic</text>
+ <rect x="20" y="50" width="176" height="150" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="108" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Shadow</text>
+ <text x="108" y="102" text-anchor="middle" font-size="12" fill="#1f2937">decisions mirrored</text>
+ <text x="108" y="120" text-anchor="middle" font-size="12" fill="#1f2937">no charges</text>
+ <text x="108" y="148" text-anchor="middle" font-size="12" fill="#1f2937">99% match</text>
+ <text x="108" y="166" text-anchor="middle" font-size="12" fill="#1f2937">for 10 days</text>
+ <text x="108" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">gate 2</text>
+ <path d="M198 125 H210" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#d1)"/>
+ <rect x="214" y="50" width="140" height="150" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="284" y="88" text-anchor="middle" font-size="28" font-weight="700" fill="#0f766e">5%</text>
+ <text x="284" y="110" text-anchor="middle" font-size="12" fill="#1f2937">of Canadian card traffic</text>
+ <rect x="228" y="124" width="112" height="14" rx="7" fill="#cdeee7"/>
+ <rect x="228" y="124" width="6" height="14" rx="7" fill="#0f766e"/>
+ <text x="284" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">held 4 days</text>
+ <path d="M350 125 H362" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#d1)"/>
+ <rect x="366" y="50" width="140" height="150" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="436" y="88" text-anchor="middle" font-size="28" font-weight="700" fill="#0f766e">25%</text>
+ <text x="436" y="110" text-anchor="middle" font-size="12" fill="#1f2937">of Canadian card traffic</text>
+ <rect x="380" y="124" width="112" height="14" rx="7" fill="#cdeee7"/>
+ <rect x="380" y="124" width="28" height="14" rx="7" fill="#0f766e"/>
+ <text x="436" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">held 5 days</text>
+ <path d="M502 125 H514" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#d1)"/>
+ <rect x="518" y="50" width="140" height="150" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="588" y="88" text-anchor="middle" font-size="28" font-weight="700" fill="#0f766e">50%</text>
+ <text x="588" y="110" text-anchor="middle" font-size="12" fill="#1f2937">of Canadian card traffic</text>
+ <rect x="532" y="124" width="112" height="14" rx="7" fill="#cdeee7"/>
+ <rect x="532" y="124" width="56" height="14" rx="7" fill="#0f766e"/>
+ <text x="588" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">held 5 days</text>
+ <path d="M654 125 H666" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#d1)"/>
+ <rect x="670" y="50" width="140" height="150" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="740" y="88" text-anchor="middle" font-size="28" font-weight="700" fill="#0f766e">100%</text>
+ <text x="740" y="110" text-anchor="middle" font-size="12" fill="#1f2937">of Canadian card traffic</text>
+ <rect x="684" y="124" width="112" height="14" rx="7" fill="#cdeee7"/>
+ <rect x="684" y="124" width="112" height="14" rx="7" fill="#0f766e"/>
+ <text x="740" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">held 7 days</text>
+ <path d="M822 125 H850" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#d1)"/>
+ <path d="M874 112 L889 125 L874 138 L859 125 Z" fill="#ffffff" stroke="#5b6b7d" stroke-width="2"/>
+ <text x="874" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">G3</text>
+ <text x="20" y="226" font-size="12.5" fill="#1f2937">Exit test at every share: success measures held, zero duplicate charges, unknown outcomes resolved.</text>
+ <rect x="20" y="244" width="430" height="92" rx="12" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="36" y="270" font-size="14" font-weight="700" fill="#1e40af">Then the United States, weeks 23 to 32</text>
+ <text x="36" y="290" font-size="12.5" fill="#1f2937">The Network Merchants Inc. (NMI) gateway,</text>
+ <text x="36" y="308" font-size="12.5" fill="#1f2937">Worldpay United States, Braintree unchanged.</text>
+ <text x="36" y="326" font-size="12.5" fill="#1f2937">The same gates.</text>
+ <rect x="470" y="244" width="430" height="92" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="486" y="270" font-size="14" font-weight="700" fill="#1f2937">Then waves 3 to 7, from week 33</text>
+ <text x="486" y="294" font-size="12.5" fill="#1f2937">Latin America, Europe, Middle East and North Africa,</text>
+ <text x="486" y="314" font-size="12.5" fill="#1f2937">Asia Pacific, then Korea. Each wave has its own review.</text>
+ <text x="20" y="362" font-size="12" fill="#5b6b7d">Plan thresholds, not measurements. On 23 Nov 2026 no share had started: Live mode had 0 processors connected.</text>
+ <defs><marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+<p class="cap">Figure 4. Canada first: shadow, then four shares of real traffic, then the United States and the waves.</p>
+</div>
+
+<p>The pilot is Canada, on the two processors already in use there: Worldpay Canada and Nuvei Canada.</p>
+
+<ul>
+ <li>Shadow comes first. The orchestrator makes its decision beside today&#x27;s service, and charges nothing.</li>
+ <li>Then real Canadian card traffic moves in four shares: 5% for 4 days, 25% for 5 days, 50% for 5 days, 100% for 7 days.</li>
+ <li>At every share, the exit test is the same: success measures held, zero duplicate charges, unknown outcomes resolved.</li>
+ <li>At 25%, refunds and voids on orchestrator charges must also work. At 50%, the first rebills follow their original processor.</li>
+ <li>The rollout plan of 4 Oct 2026 puts the first refund and void at 5%. Which plan rules is open.</li>
+ <li>PayPal, Apple Pay and Google Pay in Canada stay on Braintree.</li>
+ <li>Then the United States, weeks 23 to 32: the Network Merchants Inc. (NMI) gateway, Worldpay United States, and Braintree unchanged.</li>
+ <li>The United States also takes the card-testing block list into routing, and the dunning module for rebills.</li>
+</ul>
+
+<div class="now"><b>Canada first is the working assumption.</b>
+<ul style="margin:6px 0 0">
+ <li>The first market is one of two decisions opened on 16 Oct 2026. It is not recorded as closed.</li>
+ <li>Howard Koziara, 10 Nov 2026: &quot;we are going to focus on canada first&quot;.</li>
+</ul></div>
+
+<p>The companion figure &quot;Parity, shadow and the share dial&quot; shows these steps as a working machine.</p>
+
+<h2>Part 4. Where the plan puts us today</h2>
+
+<div class="card">
+<svg viewBox="0 0 920 480" role="img" aria-label="Built: connectors to five processors, routing by version and share, failover, two approvals for Live changes. Live mode had 0 processors. Against gate 1: parity not met, identity check not met, tests not measured, security review and rollback drill not established.">
+ <rect x="0" y="0" width="920" height="480" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">What the record shows on 23 Nov 2026, against gate 1</text>
+ <rect x="20" y="48" width="290" height="104" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="36" y="74" font-size="14" font-weight="700" fill="#0f766e">Built</text>
+ <text x="36" y="96" font-size="12.5" fill="#1f2937">Connectors to 5 processors</text>
+ <text x="36" y="116" font-size="12.5" fill="#1f2937">Routing by version and share, failover</text>
+ <text x="36" y="136" font-size="12.5" fill="#1f2937">Two approvals for Live routing changes</text>
+ <rect x="315" y="48" width="290" height="104" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="331" y="74" font-size="14" font-weight="700" fill="#b91c1c">Live mode</text>
+ <text x="331" y="104" font-size="26" font-weight="700" fill="#b91c1c">0 processors</text>
+ <text x="331" y="134" font-size="12.5" fill="#1f2937">connected. Test mode: 11 accounts.</text>
+ <rect x="610" y="48" width="290" height="104" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="626" y="74" font-size="14" font-weight="700" fill="#1f2937">No live caller</text>
+ <text x="626" y="98" font-size="12.5" fill="#1f2937">No other system calls the</text>
+ <text x="626" y="118" font-size="12.5" fill="#1f2937">new payment service yet.</text>
+ <text x="20" y="186" font-size="14" font-weight="700" fill="#1f2937">Gate 1 asks for (end of week 10)</text>
+ <text x="470" y="186" font-size="14" font-weight="700" fill="#1f2937">The record on 23 Nov 2026</text>
+ <rect x="20" y="198" width="440" height="42" rx="8" fill="#f4f6f9" stroke="#dbe2ea"/>
+ <text x="34" y="224" font-size="13" fill="#1f2937">Parity for every Canadian payment type</text>
+ <rect x="470" y="198" width="430" height="42" rx="8" fill="#fdeeee" stroke="#b91c1c" stroke-width="1.5"/>
+ <text x="484" y="224" font-size="12.5" font-weight="700" fill="#b91c1c">Not met: refunds, voids and rebill charges not built</text>
+ <rect x="20" y="248" width="440" height="42" rx="8" fill="#f4f6f9" stroke="#dbe2ea"/>
+ <text x="34" y="274" font-size="13" fill="#1f2937">Bank identity check on both processors</text>
+ <rect x="470" y="248" width="430" height="42" rx="8" fill="#fdeeee" stroke="#b91c1c" stroke-width="1.5"/>
+ <text x="484" y="274" font-size="12.5" font-weight="700" fill="#b91c1c">Not met: only Worldpay runs it end to end</text>
+ <rect x="20" y="298" width="440" height="42" rx="8" fill="#f4f6f9" stroke="#dbe2ea"/>
+ <text x="34" y="324" font-size="13" fill="#1f2937">Rule tests and connector tests pass</text>
+ <rect x="470" y="298" width="430" height="42" rx="8" fill="#fdf6e3" stroke="#a16207" stroke-width="1.5"/>
+ <text x="484" y="324" font-size="12.5" font-weight="700" fill="#a16207">Not measured: payment tests not in the automatic checks</text>
+ <rect x="20" y="348" width="440" height="42" rx="8" fill="#f4f6f9" stroke="#dbe2ea"/>
+ <text x="34" y="374" font-size="13" fill="#1f2937">Security review signed</text>
+ <rect x="470" y="348" width="430" height="42" rx="8" fill="#f4f6f9" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="484" y="374" font-size="12.5" font-weight="700" fill="#5b6b7d">NOT ESTABLISHED: no signed review in the sources</text>
+ <rect x="20" y="398" width="440" height="42" rx="8" fill="#f4f6f9" stroke="#dbe2ea"/>
+ <text x="34" y="424" font-size="13" fill="#1f2937">Rollback drill run in staging</text>
+ <rect x="470" y="398" width="430" height="42" rx="8" fill="#f4f6f9" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="484" y="424" font-size="12.5" font-weight="700" fill="#5b6b7d">NOT ESTABLISHED: no drill record in the sources</text>
+ <text x="20" y="466" font-size="12" fill="#5b6b7d">Gate 1 thresholds are from the plan. The states are from the status picture and the gate register of 23 Nov 2026.</text>
+</svg>
+<p class="cap">Figure 5. What the record shows on 23 Nov 2026, against what gate 1 asks for.</p>
+</div>
+
+<p>By the plan&#x27;s calendar, the programme is in phase 1. The record shows a different shape: some later work is built, some gate 1 work is not.</p>
+
+<h3>Ahead of the plan</h3>
+
+<ul>
+ <li>Connectors to five processors are built: Worldpay, NMI, Nuvei, Braintree and PayPal, plus Apple Pay.</li>
+ <li>The plan puts the NMI connector in phase 5, the United States.</li>
+ <li>Routing by version, split by share, and failover are built.</li>
+ <li>Every payment attempt keeps its request, its reply and the card&#x27;s Bank Identification Number (BIN).</li>
+ <li>A lost processor answer is now settled at all five processors (16 Nov 2026).</li>
+ <li>A Live routing change needs two admins since 19 Nov 2026, built by Matthew Winn (from the commit records).</li>
+</ul>
+
+<h3>Behind the plan, or not yet on record</h3>
+
+<ul>
+ <li>Gate 0: no written acceptance record found (status picture, 23 Nov 2026). Owner of the record: NOT ESTABLISHED.</li>
+ <li>No refunds, voids or separate captures are built. The parity list of the charter includes a refund and a void.</li>
+ <li>Only Worldpay runs the bank&#x27;s identity check, 3-D Secure (3DS), end to end.</li>
+ <li>Rebills cannot be charged yet. The rebill engine is built. The saved-card work was still open on 24 Nov 2026: 20 pull requests.</li>
+ <li>Live mode had 0 processors connected. Test mode had 11 processor test accounts: 7 enabled and 4 disabled.</li>
+ <li>Canada online routing version 6 was published in Test mode (record of 23 Nov 2026), at 03:34 on 23 Nov 2026. Cards split 50/50 between Worldpay Canada and Nuvei Canada, failover on.</li>
+ <li>No other system calls the new payment service yet.</li>
+</ul>
+
+<div class="tw"><table>
+<tr><th>Before real money: open on 23 Nov 2026</th><th>Proposed owner</th></tr>
+<tr><td>1. The main code line is not protected. Every merge goes straight to production.</td><td>Matthew Winn</td></tr>
+<tr><td>2. Payment tests are left out of the automatic checks.</td><td>Matthew Winn</td></tr>
+<tr><td>3. No refunds, voids or separate captures.</td><td class="red">NOT ESTABLISHED</td></tr>
+<tr><td>4. Only Worldpay runs 3-D Secure end to end.</td><td class="red">NOT ESTABLISHED</td></tr>
+<tr><td>5. Payment pull requests with any review, 9 to 20 Nov 2026: 22 of 95 (23.2%).</td><td>Matthew Winn</td></tr>
+<tr><td>6. The NMI duplicate check is switched off &quot;for now&quot; (13 Nov 2026).</td><td class="red">NOT ESTABLISHED</td></tr>
+<tr><td>7. No named logins. Who changed routing is NOT ESTABLISHED.</td><td>Matthew Winn</td></tr>
+</table></div>
+
+<p class="note">Proposed owners from the status picture of 23 Nov 2026: Matthew Winn, lead developer, to accept or reassign. Items 3, 4 and 6 carry no proposed owner in the records.</p>
+
+<p>Fixed since 9 Nov 2026: an unknown outcome is now settled at all five processors. On 24 Nov 2026, 41 more pull requests had merged since 20 Nov 2026. 11 of them touch the payments code.</p>
+
+<h2>Part 5. Charter decisions still open</h2>
+
+<div class="card">
+<svg viewBox="0 0 920 520" role="img" aria-label="Eight open decisions: D0 to D5 from the charter and two opened on 16 Oct. None is recorded as closed. By the plan calendar on 30 Nov, D0, D1, D4 and D5 are past their week, D2 is due this week, D3 is due in week 10.">
+ <rect x="0" y="0" width="920" height="520" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">Eight decisions open. None recorded as closed.</text>
+ <rect x="20" y="50" width="435" height="96" rx="12" fill="#fdeeee" stroke="#b91c1c" stroke-width="1.5"/>
+ <text x="34" y="78" font-size="16" font-weight="800" fill="#b91c1c">D0</text>
+ <text x="84" y="78" font-size="13.5" font-weight="700" fill="#1f2937">Who approved the in-house build, and the budget</text>
+ <text x="84" y="102" font-size="12.5" fill="#1f2937">Proposed owner: Dan Hughes, AJ Pardilla</text>
+ <text x="84" y="124" font-size="12.5" fill="#5b6b7d">Needed by: kickoff (week 1)</text>
+ <rect x="320" y="110" width="122" height="24" rx="12" fill="#ffffff" stroke="#b91c1c"/>
+ <text x="381" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Past its week</text>
+ <rect x="465" y="50" width="435" height="96" rx="12" fill="#fdeeee" stroke="#b91c1c" stroke-width="1.5"/>
+ <text x="479" y="78" font-size="16" font-weight="800" fill="#b91c1c">D1</text>
+ <text x="529" y="78" font-size="13.5" font-weight="700" fill="#1f2937">What the card vault holds</text>
+ <text x="529" y="102" font-size="12.5" fill="#1f2937">Proposed owner: Fidel Bello</text>
+ <text x="529" y="124" font-size="12.5" fill="#5b6b7d">Needed by: week 2</text>
+ <rect x="765" y="110" width="122" height="24" rx="12" fill="#ffffff" stroke="#b91c1c"/>
+ <text x="826" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Past its week</text>
+ <rect x="20" y="156" width="435" height="96" rx="12" fill="#fdf6e3" stroke="#a16207" stroke-width="1.5"/>
+ <text x="34" y="184" font-size="16" font-weight="800" fill="#a16207">D2</text>
+ <text x="84" y="184" font-size="13.5" font-weight="700" fill="#1f2937">Who requests network tokens</text>
+ <text x="84" y="208" font-size="12.5" fill="#1f2937">Proposed owner: Dan Hughes</text>
+ <text x="84" y="230" font-size="12.5" fill="#5b6b7d">Needed by: week 8</text>
+ <rect x="320" y="216" width="122" height="24" rx="12" fill="#ffffff" stroke="#a16207"/>
+ <text x="381" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#a16207">Due this week</text>
+ <rect x="465" y="156" width="435" height="96" rx="12" fill="#f4f6f9" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="479" y="184" font-size="16" font-weight="800" fill="#5b6b7d">D3</text>
+ <text x="529" y="184" font-size="13.5" font-weight="700" fill="#1f2937">Service owner and on-call after launch</text>
+ <text x="529" y="208" font-size="12.5" fill="#1f2937">Proposed owner: Walter Portillo, Orders team</text>
+ <text x="529" y="230" font-size="12.5" fill="#5b6b7d">Needed by: week 10</text>
+ <rect x="765" y="216" width="122" height="24" rx="12" fill="#ffffff" stroke="#5b6b7d"/>
+ <text x="826" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">Due week 10</text>
+ <rect x="20" y="262" width="435" height="96" rx="12" fill="#fdeeee" stroke="#b91c1c" stroke-width="1.5"/>
+ <text x="34" y="290" font-size="16" font-weight="800" fill="#b91c1c">D4</text>
+ <text x="84" y="290" font-size="13.5" font-weight="700" fill="#1f2937">Where the orchestrator runs, and its language</text>
+ <text x="84" y="314" font-size="12.5" fill="#1f2937">Proposed owner: The development lead</text>
+ <text x="84" y="336" font-size="12.5" fill="#5b6b7d">Needed by: end of week 4</text>
+ <rect x="320" y="322" width="122" height="24" rx="12" fill="#ffffff" stroke="#b91c1c"/>
+ <text x="381" y="339" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Past its week</text>
+ <rect x="465" y="262" width="435" height="96" rx="12" fill="#fdeeee" stroke="#b91c1c" stroke-width="1.5"/>
+ <text x="479" y="290" font-size="16" font-weight="800" fill="#b91c1c">D5</text>
+ <text x="529" y="290" font-size="13.5" font-weight="700" fill="#1f2937">How orders reach it during the move</text>
+ <text x="529" y="314" font-size="12.5" fill="#1f2937">Proposed owner: Development lead, Fidel Bello</text>
+ <text x="529" y="336" font-size="12.5" fill="#5b6b7d">Needed by: end of week 4</text>
+ <rect x="765" y="322" width="122" height="24" rx="12" fill="#ffffff" stroke="#b91c1c"/>
+ <text x="826" y="339" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Past its week</text>
+ <rect x="20" y="368" width="435" height="96" rx="12" fill="#f4f6f9" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="34" y="396" font-size="16" font-weight="800" fill="#5b6b7d">New</text>
+ <text x="84" y="396" font-size="13.5" font-weight="700" fill="#1f2937">The first market (working assumption Canada)</text>
+ <text x="84" y="420" font-size="12.5" fill="#1f2937">Opened 16 Oct 2026</text>
+ <text x="84" y="442" font-size="12.5" fill="#5b6b7d">Needed by: no week set</text>
+ <rect x="320" y="428" width="122" height="24" rx="12" fill="#ffffff" stroke="#5b6b7d"/>
+ <text x="381" y="445" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">Open</text>
+ <rect x="465" y="368" width="435" height="96" rx="12" fill="#f4f6f9" stroke="#5b6b7d" stroke-width="1.5"/>
+ <text x="479" y="396" font-size="16" font-weight="800" fill="#5b6b7d">New</text>
+ <text x="529" y="396" font-size="13.5" font-weight="700" fill="#1f2937">Does the first release include rebills?</text>
+ <text x="529" y="420" font-size="12.5" fill="#1f2937">Opened 16 Oct 2026</text>
+ <text x="529" y="442" font-size="12.5" fill="#5b6b7d">Needed by: no week set</text>
+ <rect x="765" y="428" width="122" height="24" rx="12" fill="#ffffff" stroke="#5b6b7d"/>
+ <text x="826" y="445" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6b7d">Open</text>
+ <text x="20" y="490" font-size="12" fill="#5b6b7d">Status: the gate register of 23 Nov 2026, checked again 30 Nov 2026. Weeks by the plan's calendar: 30 Nov 2026 is week 8.</text>
+ <text x="20" y="508" font-size="12" fill="#5b6b7d">Owners are the charter's proposals (4 Oct 2026), to accept or reassign.</text>
+</svg>
+<p class="cap">Figure 6. Eight decisions open: the six charter decisions and two opened on 16 Oct 2026.</p>
+</div>
+
+<p>The charter of 4 Oct 2026 set six decisions, D0 to D5. Two more opened on 16 Oct 2026. None is recorded as closed.</p>
+
+<div class="tw"><table>
+<tr><th>Decision</th><th>Proposed owner (charter)</th><th>Needed by</th><th>On 30 Nov 2026 (week 8)</th></tr>
+<tr><td><b>D0 Record who approved the in-house build, and the budget envelope</b></td><td>Dan Hughes, AJ Pardilla</td><td>Kickoff</td><td class="red">Past its week</td></tr>
+<tr><td><b>D1 Confirm what the card vault holds. Three statements on file disagree.</b></td><td>Fidel Bello</td><td>Week 2</td><td class="red">Past its week</td></tr>
+<tr><td><b>D2 Who requests network tokens: Unicity direct, a token service provider under Unicity&#x27;s own identity, or a third party</b></td><td>Dan Hughes</td><td>Week 8</td><td class="amb">Due this week</td></tr>
+<tr><td><b>D3 Service owner after launch, and the on-call model</b></td><td>Walter Portillo, Orders team</td><td>Week 10</td><td>Due in week 10</td></tr>
+<tr><td><b>D4 Where the orchestrator runs, and its language</b></td><td>The development lead</td><td>End of week 4</td><td class="red">Past its week</td></tr>
+<tr><td><b>D5 How orders reach the orchestrator during the move: called directly, or through today&#x27;s service</b></td><td>The development lead, with Fidel Bello</td><td>End of week 4</td><td class="red">Past its week</td></tr>
+<tr><td><b>The first market (working assumption Canada)</b></td><td>Not set</td><td>Not set</td><td>Open</td></tr>
+<tr><td><b>Does the first release include rebills?</b></td><td>Not set</td><td>Not set</td><td>Open</td></tr>
+</table></div>
+
+<ul>
+ <li>The charter named no development lead. The team slide of 22 Oct 2026 names Matthew Winn as lead developer and Fidel Bello as associate developer.</li>
+ <li>On the rebill question, Matthew Winn proposed on 13 Nov 2026 a rebill pilot without the cart service.</li>
+ <li>The risk register holds 22 risks. It is unchanged since 4 Oct 2026.</li>
+</ul>
+
+<h2>What must close next</h2>
+
+<p>Five proposals, in order. Each owner is a proposal, to accept or reassign.</p>
+
+<div class="tw"><table>
+<tr><th>#</th><th>Proposal</th><th>Proposed owner</th></tr>
+<tr><td><b>1</b></td><td>Write the gate 0 acceptance record: accepted or not, and on what evidence.</td><td>Presenters: Matthew Winn, Fidel Bello. Owner of the written record: NOT ESTABLISHED.</td></tr>
+<tr><td><b>2</b></td><td>Replace the plan&#x27;s placeholder weeks with the developers&#x27; own estimates, and re-date the gates.</td><td>Matthew Winn, Fidel Bello</td></tr>
+<tr><td><b>3</b></td><td>Close D0, D1, D4 and D5, which are past their week. Close D2 this week.</td><td>The charter owners in Part 5</td></tr>
+<tr><td><b>4</b></td><td>Close the four items that block every later gate. They are a protected main code line, payment tests in the automatic checks, review of payment changes, and named logins.</td><td>Matthew Winn</td></tr>
+<tr><td><b>5</b></td><td>Build refunds, voids, and the bank&#x27;s identity check on Nuvei Canada. Parity at gate 1 needs them.</td><td class="red">NOT ESTABLISHED</td></tr>
+</table></div>
+
+<h3>What the record cannot tell you</h3>
+
+<div class="warn"><b>NOT ESTABLISHED.</b>
+<ul style="margin:6px 0 0">
+ <li>Who owns the written gate 0 acceptance record. No record names an owner.</li>
+ <li>Who made each change in the admin portal. Every change is logged under one shared login.</li>
+ <li>Who formally made the in-house call, and when. Decision D0 asks for that record.</li>
+ <li>A forecast date for any gate. The developers have not re-estimated.</li>
+ <li>The first market for live traffic and its date. The 12 notes of the checkout and subscription huddle, 9 to 25 Nov 2026, name none.</li>
+ <li>Owners for items 3, 4 and 6 of the before-real-money list, and for proposal 5. Proposed in this guide: Matthew Winn, to accept or reassign.</li>
+</ul></div>
+
+<h2>Quick answers</h2>
+
+<p class="q">Are we on schedule?</p>
+<p>The plan&#x27;s calendar puts the programme in phase 1. No gate has a recorded acceptance. The developers have not re-estimated, so no forecast exists to compare against.</p>
+
+<p class="q">Is real money going through the orchestrator?</p>
+<p>No. On 23 Nov 2026, Live mode had 0 processors connected. No other system calls the new payment service yet.</p>
+
+<p class="q">Are the 99% and the 5, 25, 50 and 100% results?</p>
+<p>No. They are plan thresholds. A share starts only after gate 2, the shadow.</p>
+
+<p class="q">What does parity mean here?</p>
+<p>Every Canadian payment type used in the last 90 days completes through the new layer. The charter lists seven types. They are a one-time payment with the bank&#x27;s identity check, a saved card, a first order, a rebill, a refund, a void and a retry.</p>
+
+<p class="q">Why Canada first?</p>
+<p>Canada has two processors already in use, Worldpay Canada and Nuvei Canada. The plan pilots there. The first market is still an open decision, with Canada as the working assumption.</p>
+
+<p class="q">What closes next?</p>
+<p>The written gate 0 record, the four charter decisions past their week, and the four items that block every later gate.</p>
+
+<h2>Words in this guide</h2>
+
+<table class="key">
+ <tr><td><b>Orchestrator</b></td><td>Unicity&#x27;s own payment layer. It picks the processor and merchant account for each payment.</td></tr>
+ <tr><td><b>Phase</b></td><td>A stretch of the plan with one goal. The plan has seven, numbered 0 to 6.</td></tr>
+ <tr><td><b>Gate</b></td><td>A go or no-go decision at the end of a phase, recorded in an acceptance review.</td></tr>
+ <tr><td><b>Plan threshold</b></td><td>A target set in the plan. It is not a measurement.</td></tr>
+ <tr><td><b>Parity</b></td><td>Every payment type works through the new layer as it does today.</td></tr>
+ <tr><td><b>Shadow</b></td><td>The orchestrator decides beside today&#x27;s service in production, and charges nothing.</td></tr>
+ <tr><td><b>Share</b></td><td>The part of real Canadian card traffic sent through the orchestrator: 5, 25, 50, then 100%.</td></tr>
+ <tr><td><b>Test mode, Live mode</b></td><td>The admin portal&#x27;s two modes. Test mode uses processor test accounts. Live mode takes real money.</td></tr>
+ <tr><td><b>Charter decision</b></td><td>One of the decisions D0 to D5 that the charter of 4 Oct 2026 asked for.</td></tr>
+ <tr><td><b>Network token</b></td><td>A card-network replacement for the card number, held for one merchant.</td></tr>
+ <tr><td><b>3-D Secure (3DS)</b></td><td>The bank&#x27;s identity check on an online card payment.</td></tr>
+ <tr><td><b>Network Merchants Inc. (NMI)</b></td><td>A gateway in front of two United States processors.</td></tr>
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, with no customer present.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>Project plan, version 1.0, 4 Oct 2026: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\04-plan\PROJECT_PLAN.md (phases, gates, shares, week calendar from 12 Oct 2026).</li>
+ <li>Rollout and rollback plan, version 1.0, 4 Oct 2026: 04-plan\ROLLOUT_AND_ROLLBACK.md (step 1 at 5% for 4 days lists one refund and one void).</li>
+ <li>Project charter, 4 Oct 2026: 00-charter\00_PROJECT_CHARTER.md (decisions D0 to D5 and their proposed owners in section 9, the parity list in section 4, development lead not named in section 5).</li>
+ <li>Status full picture, 23 Nov 2026: _0-LATEST\diagrams\Orchestrator-Status-Full-Picture-23Nov2026.svg (week 7, gate 0, built and in-flight work, Test and Live mode). It also gives the seven before-real-money items, 22 of 95, proposed owner Matt Winn (Matthew Winn), and 22 risks.</li>
+ <li>Gate register PAYSERV-1 and decisions ticket PAYSERV-2 (Payment-Services space), read 30 Nov 2026. They give the status of 23 Nov 2026, the gate dates worked out from the plan, and developers not re-estimated. They also give the two decisions opened 16 Oct 2026, Howard Koziara 10 Nov 2026 on Canada, and Matt Winn 13 Nov 2026 on the rebill pilot. No comments added after 23 Nov 2026.</li>
+ <li>Programme notes: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\CLAUDE_NOTES.md, 23 Nov 2026 entries. Ticket map: 08-tickets\Payment-Services-Ticket-Map-23Nov2026.md (list 5 Before real money, PAYSERV-13 to 20 and 32 to 34).</li>
+ <li>Two approvals for Live routing changes: Figure-Test-Mode-Live-Mode-Two-Approvals-30Nov2026.html (PAYMT-483). Pull requests 566, 567, 568, 570, 571, 572 and 578, merged 19 Nov 2026, author Matthew Winn from the commit records.</li>
+ <li>Pull requests merged after 20 Nov 2026 (41, 11 touching payments) and the 20 open saved-card and subscription pull requests: BRAIN\journal\2026-11-24.md, PAYMT-588 entry. Repository: Unicity frontier.</li>
+ <li>Team slide of 22 Oct 2026 (Matthew Winn lead developer, Fidel Bello associate developer): BRAIN\projects\orchestrator.md, Unicon team review decks (PAYMT-438).</li>
+ <li>Huddle notes 9 to 25 Nov 2026, no beta market named: PAYMT-624 timeline read-me.</li>
+ <li>Canada version 6 in Test mode: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\08-tickets\payment-services-space-seed-23Nov2026.json, ticket seed T06 (task 1dfg0rkpu69), written 23 Nov 2026.</li>
+ <li>Companion figure: Figure-Parity-Shadow-And-The-Share-Dial-30Nov2026.html in this folder (PAYMT-515).</li>
+ <li>Written with the training-writing rules and narrative discipline for leadership. No money values. Built 30 Nov 2026 for PAYMT-641 backlog item B6.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

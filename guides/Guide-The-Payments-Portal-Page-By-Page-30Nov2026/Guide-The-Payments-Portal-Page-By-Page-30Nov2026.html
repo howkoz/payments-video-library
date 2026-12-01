@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Payments Portal</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+.gold{background:var(--goldbg);border:1px solid #ecd28f;border-radius:12px;padding:12px 16px;margin:12px 0}.gold b{color:var(--gold)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+ol.steps li{margin:4px 0}
+.ne{color:var(--red);font-weight:700}
+</style></head><body><div class="wrap">
+
+<h1>The payments portal, page by page</h1>
+<p class="sub">How the Payments team connects processor accounts, sets the routing and sees every payment, without a developer. For leadership and the Payments team. Every screen is described as read on 23 Nov 2026, in Test mode.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-The-Payments-Portal-Page-By-Page-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 470" role="img" aria-label="The portal header as read on 23 Nov 2026 and the nine pages in three jobs: connect, route and see. Live mode had 0 processors connected. Test mode had 11 accounts, 7 enabled and 4 disabled.">
+ <rect x="0" y="0" width="920" height="470" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">The portal on 23 Nov 2026: one header, three jobs</text>
+ <rect x="20" y="44" width="880" height="46" rx="10" fill="#0f3d4a"/>
+ <text x="36" y="73" font-size="15" font-weight="700" fill="#ffffff">UNICITY Payments</text>
+ <text x="220" y="73" font-size="14" fill="#ffffff">Dashboard</text>
+ <text x="315" y="73" font-size="14" fill="#ffffff">Checkout</text>
+ <text x="402" y="73" font-size="14" fill="#ffffff">Processing</text>
+ <text x="503" y="73" font-size="14" fill="#ffffff">Settings</text>
+ <rect x="600" y="54" width="140" height="26" rx="13" fill="#fdf6e3"/>
+ <text x="670" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207">Pending changes</text>
+ <rect x="770" y="54" width="56" height="26" rx="6" fill="#ffffff"/>
+ <text x="798" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Test</text>
+ <rect x="830" y="54" width="56" height="26" rx="6" fill="none" stroke="#ffffff"/>
+ <text x="858" y="72" text-anchor="middle" font-size="13" fill="#ffffff">Live</text>
+ <text x="20" y="110" font-size="12" fill="#5b6b7d">The header as read on 23 Nov 2026, in Test mode. The numbers 1 to 9 are the nine pages the portal film names.</text>
+ <rect x="20" y="124" width="280" height="256" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="40" y="150" font-size="16" font-weight="800" fill="#0f766e">CONNECT</text>
+ <text x="40" y="168" font-size="12" fill="#1f2937">accounts, the form, keys, people</text>
+ <rect x="36" y="180" width="248" height="38" rx="8" fill="#ffffff" stroke="#3fb3a2"/><text x="50" y="204" font-size="14" fill="#1f2937">1  Processors</text>
+ <rect x="36" y="226" width="248" height="38" rx="8" fill="#ffffff" stroke="#3fb3a2"/><text x="50" y="250" font-size="14" fill="#1f2937">2  Checkout (Payment Form)</text>
+ <rect x="36" y="272" width="248" height="38" rx="8" fill="#ffffff" stroke="#3fb3a2"/><text x="50" y="296" font-size="14" fill="#1f2937">3  Settings, and Company</text>
+ <rect x="36" y="318" width="248" height="38" rx="8" fill="#ffffff" stroke="#3fb3a2"/><text x="50" y="342" font-size="14" fill="#1f2937">4  Team</text>
+ <rect x="320" y="124" width="280" height="256" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="340" y="150" font-size="16" font-weight="800" fill="#a16207">ROUTE</text>
+ <text x="340" y="168" font-size="12" fill="#1f2937">which account takes each payment</text>
+ <rect x="336" y="180" width="248" height="38" rx="8" fill="#ffffff" stroke="#d6a84a"/><text x="350" y="204" font-size="14" fill="#1f2937">5  Routing</text>
+ <rect x="336" y="226" width="248" height="38" rx="8" fill="#ffffff" stroke="#d6a84a" stroke-dasharray="5 4"/><text x="350" y="250" font-size="13" fill="#1f2937">inside Routing: Try a payment</text>
+ <rect x="336" y="272" width="248" height="38" rx="8" fill="#ffffff" stroke="#d6a84a" stroke-dasharray="5 4"/><text x="350" y="296" font-size="13" fill="#1f2937">+  Pending changes (new)</text>
+ <text x="350" y="334" font-size="12" fill="#5b6b7d">Dashed: not one of the</text>
+ <text x="350" y="350" font-size="12" fill="#5b6b7d">film's nine pages</text>
+ <rect x="620" y="124" width="280" height="256" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="640" y="150" font-size="16" font-weight="800" fill="#1e40af">SEE</text>
+ <text x="640" y="168" font-size="12" fill="#1f2937">every payment, attempt and message</text>
+ <rect x="636" y="180" width="248" height="38" rx="8" fill="#ffffff" stroke="#6b8de3"/><text x="650" y="204" font-size="14" fill="#1f2937">6  Payments</text>
+ <rect x="636" y="226" width="248" height="38" rx="8" fill="#ffffff" stroke="#6b8de3"/><text x="650" y="250" font-size="14" fill="#1f2937">7  Orders</text>
+ <rect x="636" y="272" width="248" height="38" rx="8" fill="#ffffff" stroke="#6b8de3"/><text x="650" y="296" font-size="14" fill="#1f2937">8  Webhooks</text>
+ <rect x="636" y="318" width="248" height="38" rx="8" fill="#ffffff" stroke="#6b8de3"/><text x="650" y="342" font-size="14" fill="#1f2937">9  Dashboard</text>
+ <rect x="20" y="396" width="430" height="58" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="40" y="420" font-size="13" font-weight="700" fill="#b91c1c">LIVE MODE, 23 NOV 2026 (takes real money)</text>
+ <text x="40" y="443" font-size="17" font-weight="700" fill="#1f2937">0 processors connected</text>
+ <rect x="470" y="396" width="430" height="58" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="490" y="420" font-size="13" font-weight="700" fill="#0f766e">TEST MODE, 23 NOV 2026 (no real money)</text>
+ <text x="490" y="443" font-size="17" font-weight="700" fill="#1f2937">11 accounts: 7 enabled, 4 disabled</text>
+</svg>
+</div>
+
+<div class="warn"><b>Test mode only.</b> On 23 Nov 2026, Live mode had 0 processors connected. Test mode had 11 processor accounts: 7 enabled and 4 disabled. Test mode uses processor test accounts and takes no real money. Nothing in this guide describes a real shopper.</div>
+<p class="note">How to read this guide: each part starts with a picture. "As read on 23 Nov 2026" marks what the portal showed that day. A page that was not opened on 23 Nov 2026 carries the date of its last read.</p>
+
+<h2>Part 1. What the portal is for</h2>
+<div class="card">
+<svg viewBox="0 0 920 280" role="img" aria-label="One payment and the page that sets each step: Settings, Checkout, Routing, Processors, Webhooks, then the Dashboard, Payments and Orders pages.">
+ <rect x="0" y="0" width="920" height="280" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">One payment, and the page that sets each step</text>
+ <rect x="20" y="52" width="135" height="140" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="87" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">1 Settings</text>
+ <text x="87" y="108" text-anchor="middle" font-size="12" fill="#1f2937">our checkout opens</text><text x="87" y="125" text-anchor="middle" font-size="12" fill="#1f2937">the payment with</text><text x="87" y="142" text-anchor="middle" font-size="12" fill="#1f2937">our key, on an</text><text x="87" y="159" text-anchor="middle" font-size="12" fill="#1f2937">allowed website</text>
+ <rect x="169" y="52" width="135" height="140" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="236" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">2 Checkout</text>
+ <text x="236" y="108" text-anchor="middle" font-size="12" fill="#1f2937">the shopper sees</text><text x="236" y="125" text-anchor="middle" font-size="12" fill="#1f2937">the ways to pay</text><text x="236" y="142" text-anchor="middle" font-size="12" fill="#1f2937">for their market</text>
+ <rect x="318" y="52" width="135" height="140" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="385" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">3 Routing</text>
+ <text x="385" y="108" text-anchor="middle" font-size="12" fill="#1f2937">the rules pick</text><text x="385" y="125" text-anchor="middle" font-size="12" fill="#1f2937">one processor</text><text x="385" y="142" text-anchor="middle" font-size="12" fill="#1f2937">account</text>
+ <rect x="467" y="52" width="135" height="140" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="534" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">4 Processors</text>
+ <text x="534" y="108" text-anchor="middle" font-size="12" fill="#1f2937">that account</text><text x="534" y="125" text-anchor="middle" font-size="12" fill="#1f2937">charges the card</text><text x="534" y="142" text-anchor="middle" font-size="12" fill="#1f2937">or wallet</text>
+ <rect x="616" y="52" width="135" height="140" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="683" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">5 Webhooks</text>
+ <text x="683" y="108" text-anchor="middle" font-size="12" fill="#1f2937">a signed message</text><text x="683" y="125" text-anchor="middle" font-size="12" fill="#1f2937">tells our systems</text><text x="683" y="142" text-anchor="middle" font-size="12" fill="#1f2937">the result</text>
+ <rect x="765" y="52" width="135" height="140" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="832" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">6 Dashboard</text>
+ <text x="832" y="100" text-anchor="middle" font-size="11" fill="#5b6b7d">Payments, Orders</text>
+ <text x="832" y="125" text-anchor="middle" font-size="12" fill="#1f2937">the Payments team</text><text x="832" y="142" text-anchor="middle" font-size="12" fill="#1f2937">sees every attempt</text><text x="832" y="159" text-anchor="middle" font-size="12" fill="#1f2937">and the figures</text>
+ <path d="M155 122 H165" stroke="#5b6b7d" stroke-width="2" marker-end="url(#p1)"/>
+ <path d="M304 122 H314" stroke="#5b6b7d" stroke-width="2" marker-end="url(#p1)"/>
+ <path d="M453 122 H463" stroke="#5b6b7d" stroke-width="2" marker-end="url(#p1)"/>
+ <path d="M602 122 H612" stroke="#5b6b7d" stroke-width="2" marker-end="url(#p1)"/>
+ <path d="M751 122 H761" stroke="#5b6b7d" stroke-width="2" marker-end="url(#p1)"/>
+ <rect x="20" y="210" width="880" height="54" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="460" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Each page sets one step. The Test / Live switch in the header picks the mode.</text>
+ <text x="460" y="252" text-anchor="middle" font-size="13" fill="#5b6b7d">Test and Live keep separate settings and separate routing.</text>
+ <defs><marker id="p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>The portal is the control room of Unicity's in-house payment orchestrator.</li>
+ <li>The orchestrator is our own payment service. It sends each payment to one of our processor accounts.</li>
+ <li>The Payments team runs the portal. No page in this guide needs a developer.</li>
+ <li>The portal has three jobs: connect, route and see.</li>
+ <li>The portal film of 23 Nov 2026 names nine pages. The read of 23 Nov 2026 also found a Pending changes page.</li>
+ <li>The header has a Test / Live switch. Every page follows it.</li>
+</ul>
+
+<h3>Page by page</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Page</th><th>Job</th><th>What the Payments team does there</th><th>What the page showed</th></tr>
+<tr><td>1</td><td>Processors</td><td>Connect</td><td>Connects our merchant accounts. Tests their credentials. Switches each account on or off.</td><td>As read on 23 Nov 2026: Live mode had 0 processors connected. Test mode had 11 accounts, 7 enabled and 4 disabled.</td></tr>
+<tr><td>2</td><td>Checkout (the Payment Form page)</td><td>Connect</td><td>Previews the payment form as a shopper sees it, per market, at desktop or mobile size. Sets the billing address fields per country.</td><td>As read on 23 Nov 2026: a Market picker and a "Billing address" tab. The page says each mode keeps its own settings. The preview shows the box "Billing address is the same as shipping".</td></tr>
+<tr><td>3</td><td>Settings, and the Company page</td><td>Connect</td><td>Settings holds the websites allowed to show the form and the application programming interface (API) keys. The Company page shows how many admins must approve each live change.</td><td>As read on 23 Nov 2026: "You have 2 admins". 7 kinds of protected change: 6 need 2 admins in Live mode, and 1 (a webhook endpoint) needs 1. A Test mode change always needs 1.</td></tr>
+<tr><td>4</td><td>Team</td><td>Connect</td><td>Shows everyone who signs in, and their role. An admin invites a teammate by link, as a member or an admin.</td><td>As read on 23 Nov 2026: the shared "Unicity Admin" login, a placeholder admin on a test email domain, and a placeholder member.</td></tr>
+<tr><td>5</td><td>Routing</td><td>Route</td><td>Sets which processor account charges each payment, per market and kind of payment. Holds Try a payment, the dry run.</td><td>As read on 23 Nov 2026: Canada online version 6, published in Test mode at 03:34. Cards split 50 | 50 between Worldpay Canada and Nuvei Canada, failover on.</td></tr>
+<tr><td>6</td><td>Payments</td><td>See</td><td>Lists every payment. Opens one to show every attempt and how it ended.</td><td>As read on 23 Nov 2026: search by payment identifier, the card's Bank Identification Number (BIN), its last four digits or a reference. One test payment's attempt showed three parts: sent, received and our reading.</td></tr>
+<tr><td>7</td><td>Orders</td><td>See</td><td>Shows the payments under our own order reference, one row per order.</td><td>As read on 23 Nov 2026: the Orders view was new. Its contents were not recorded.</td></tr>
+<tr><td>8</td><td>Webhooks</td><td>See</td><td>Lists the signed messages that tell our systems what happened, and every delivery. A delivery can be sent again.</td><td>Not opened on 23 Nov 2026. Last read on 10 Nov 2026: 2 endpoints, both verified.</td></tr>
+<tr><td>9</td><td>Dashboard</td><td>See</td><td>Adds it all up: 11 figures, each compared with the period before.</td><td>As read on 23 Nov 2026, Test mode, 30 days: 410 payments, 41 paid of 410 (10.0%), 369 expired of 410 (90.0%).</td></tr>
+<tr><td>+</td><td>Pending changes</td><td>Route</td><td>Lists every change that waits for a second admin.</td><td>As read on 23 Nov 2026: the page was there, and it was empty.</td></tr>
+</table></div>
+<p class="note">The BIN is the first six or eight digits of a card. On 23 Nov 2026 the header showed four menus: Dashboard, Checkout, Processing and Settings. The read did not record which page sits under which menu.</p>
+
+<h2>Part 2. Connect a processor account</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="Test mode and Live mode are separate rooms. Test mode: 11 accounts, 7 enabled and 4 disabled. Live mode: 0 processors connected on 23 Nov 2026. Five steps connect an account.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">Connect a processor account: Test and Live are separate rooms</text>
+ <rect x="20" y="48" width="520" height="200" rx="14" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="40" y="76" font-size="15" font-weight="800" fill="#0f766e">TEST MODE</text>
+ <text x="140" y="76" font-size="13" fill="#1f2937">processor test accounts, no real money</text>
+ <rect x="42" y="110" width="36" height="70" rx="5" fill="#0f766e"/><rect x="86" y="110" width="36" height="70" rx="5" fill="#0f766e"/>
+ <rect x="130" y="110" width="36" height="70" rx="5" fill="#0f766e"/><rect x="174" y="110" width="36" height="70" rx="5" fill="#0f766e"/>
+ <rect x="218" y="110" width="36" height="70" rx="5" fill="#0f766e"/><rect x="262" y="110" width="36" height="70" rx="5" fill="#0f766e"/>
+ <rect x="306" y="110" width="36" height="70" rx="5" fill="#0f766e"/>
+ <rect x="350" y="150" width="36" height="30" rx="5" fill="#9fb0c3"/><rect x="394" y="150" width="36" height="30" rx="5" fill="#9fb0c3"/>
+ <rect x="438" y="150" width="36" height="30" rx="5" fill="#9fb0c3"/><rect x="482" y="150" width="36" height="30" rx="5" fill="#9fb0c3"/>
+ <line x1="36" y1="181" x2="524" y2="181" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="40" y="208" font-size="14" font-weight="700" fill="#1f2937">11 accounts on 23 Nov 2026</text>
+ <text x="40" y="230" font-size="13" fill="#1f2937">7 enabled (tall blocks), 4 disabled (low blocks)</text>
+ <rect x="560" y="48" width="340" height="200" rx="14" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="580" y="76" font-size="15" font-weight="800" fill="#b91c1c">LIVE MODE</text>
+ <text x="680" y="76" font-size="13" fill="#1f2937">takes real money</text>
+ <rect x="640" y="96" width="180" height="88" rx="10" fill="#ffffff" stroke="#e8a0a0" stroke-dasharray="6 5"/>
+ <text x="730" y="160" text-anchor="middle" font-size="56" font-weight="800" fill="#b91c1c">0</text>
+ <text x="730" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">processors connected</text>
+ <text x="730" y="230" text-anchor="middle" font-size="13" fill="#1f2937">as read on 23 Nov 2026</text>
+ <text x="20" y="276" font-size="13" font-weight="700" fill="#5b6b7d">CONNECTING ONE ACCOUNT, IN FIVE STEPS</text>
+ <rect x="20" y="286" width="168" height="58" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="104" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">1 Label and</text><text x="104" y="328" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">account type</text>
+ <rect x="198" y="286" width="168" height="58" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="282" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">2 Credentials</text><text x="282" y="328" text-anchor="middle" font-size="12" fill="#5b6b7d">never shown again</text>
+ <rect x="376" y="286" width="168" height="58" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="460" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">3 Markets, currency,</text><text x="460" y="328" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">brands, wallets</text>
+ <rect x="554" y="286" width="168" height="58" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="638" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">4 Test connection</text><text x="638" y="328" text-anchor="middle" font-size="12" fill="#5b6b7d">credentials work?</text>
+ <rect x="732" y="286" width="168" height="58" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="816" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207">5 Save</text><text x="816" y="328" text-anchor="middle" font-size="12" fill="#1f2937">Live: waits for 2 admins</text>
+</svg>
+</div>
+<ul>
+ <li>A processor account is one of our merchant accounts at a processor, for example Worldpay Canada.</li>
+ <li>The Payments team connects it on the Processors page. No developer is needed.</li>
+ <li>The portal connects accounts at five processors: Worldpay, Network Merchants Inc. (NMI), Nuvei, Braintree and PayPal.</li>
+ <li>Each account has a label, an account type and its credentials. The account type is online, phone and mail, or rebills.</li>
+ <li>Each account says what it takes: its markets, the currency in each market, its card brands and its wallets.</li>
+</ul>
+<h3>Steps: connect an account</h3>
+<div class="warn"><b>WARNING:</b> In Live mode, a processor account takes real money. Adding or changing one waits for a second admin.</div>
+<ol class="steps">
+ <li>Choose Test or Live in the header.</li>
+ <li>Open Processors. Click Connect a processor.</li>
+ <li>Choose the processor.</li>
+ <li>Enter a label and the account type.</li>
+ <li>Enter the credentials. The portal never shows a secret again. To keep a secret, leave its field blank.</li>
+ <li>Choose the markets, the currency in each market, the card brands and the wallets.</li>
+ <li>Click Test connection. Read the answer: "Credentials work" or "Credentials refused".</li>
+ <li>Save. In Test mode, the account is ready. In Live mode, a second admin must approve it.</li>
+</ol>
+<p class="note">The steps come from the portal read of 10 Nov 2026 and its code of 11 Nov 2026. The Processors page was not opened on 23 Nov 2026. Its account counts come from the status read of 23 Nov 2026.</p>
+<ul>
+ <li>One admin can disable an account, and it stops at once. Turning it back on is a protected change.</li>
+ <li>An account that never took a payment can be deleted. An account that took a payment can only be disabled.</li>
+ <li>Settings makes the API keys our checkout uses. After a rotation, the old key keeps working for 24 hours.</li>
+</ul>
+<div class="gold"><b>Not behind the two-approval rule.</b> Making or rotating a live API key takes one admin. The portal review of 31 Oct 2026 asked for a second approval on live keys. The release of 19 Nov 2026 does not include it. Proposed owner of the decision: Matthew Winn, to accept or reassign.</div>
+
+<h2>Part 3. Set the routing</h2>
+<div class="card">
+<svg viewBox="0 0 920 444" role="img" aria-label="Canada online version 6 as read on 23 Nov 2026, Test mode: cards split 50 and 50 between Worldpay Canada and Nuvei Canada with failover on, wallets to Worldpay Canada, PayPal to Braintree. Three answers: a processor fault is tried once more at the other account and never a third time, a bank decline stops, no rule matched goes to the fallback.">
+ <rect x="0" y="0" width="920" height="444" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">Canada online, version 6, as read on 23 Nov 2026</text>
+ <rect x="20" y="46" width="540" height="306" rx="14" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="40" y="72" font-size="13" fill="#1f2937">Published 23 Nov 2026 at 03:34, under the shared login.</text>
+ <text x="40" y="90" font-size="13" font-weight="700" fill="#0f766e">Test mode, 23 Nov 2026</text>
+ <rect x="40" y="108" width="90" height="40" rx="8" fill="#ffffff" stroke="#d6a84a"/><text x="85" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Cards</text>
+ <path d="M130 128 H150" stroke="#5b6b7d" stroke-width="2" marker-end="url(#r1)"/>
+ <rect x="156" y="108" width="190" height="40" rx="8" fill="#0f766e"/><text x="251" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">50 of 100</text><text x="251" y="142" text-anchor="middle" font-size="12" fill="#ffffff">Worldpay Canada</text>
+ <rect x="350" y="108" width="190" height="40" rx="8" fill="#1e40af"/><text x="445" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">50 of 100</text><text x="445" y="142" text-anchor="middle" font-size="12" fill="#ffffff">Nuvei Canada</text>
+ <text x="348" y="166" text-anchor="middle" font-size="12" fill="#1f2937">failover on: once more at the other account, never a third time</text>
+ <rect x="40" y="186" width="90" height="40" rx="8" fill="#ffffff" stroke="#d6a84a"/><text x="85" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Wallets</text>
+ <path d="M130 206 H150" stroke="#5b6b7d" stroke-width="2" marker-end="url(#r1)"/>
+ <rect x="156" y="186" width="190" height="40" rx="8" fill="#0f766e"/><text x="251" y="211" text-anchor="middle" font-size="13" fill="#ffffff">Worldpay Canada</text>
+ <rect x="40" y="240" width="90" height="40" rx="8" fill="#ffffff" stroke="#d6a84a"/><text x="85" y="265" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">PayPal</text>
+ <path d="M130 260 H150" stroke="#5b6b7d" stroke-width="2" marker-end="url(#r1)"/>
+ <rect x="156" y="240" width="190" height="40" rx="8" fill="#5b6b7d"/><text x="251" y="265" text-anchor="middle" font-size="13" fill="#ffffff">Braintree</text>
+ <text x="40" y="330" font-size="12" fill="#5b6b7d">The portal film shows the 5 Nov 2026 draft: 80 to Nuvei, 20 to Worldpay Canada.</text>
+ <rect x="580" y="46" width="320" height="306" rx="14" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="600" y="72" font-size="15" font-weight="700" fill="#1f2937">Three answers, three outcomes</text>
+ <rect x="596" y="84" width="288" height="110" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="610" y="106" font-size="13" font-weight="700" fill="#0f766e">The processor itself fails</text>
+ <text x="610" y="127" font-size="12" fill="#1f2937">Tried once more at the other account,</text>
+ <text x="610" y="144" font-size="12" fill="#1f2937">never a third time. Card payments only,</text>
+ <text x="610" y="161" font-size="12" fill="#1f2937">when neither account runs the bank's</text>
+ <text x="610" y="178" font-size="12" fill="#1f2937">identity check (3-D Secure)</text>
+ <rect x="596" y="202" width="288" height="66" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="610" y="224" font-size="13" font-weight="700" fill="#b91c1c">The card's bank declines</text>
+ <text x="610" y="244" font-size="12" fill="#1f2937">Stop: never tried again</text><text x="610" y="260" font-size="12" fill="#1f2937">at another account</text>
+ <rect x="596" y="276" width="288" height="66" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="610" y="298" font-size="13" font-weight="700" fill="#a16207">No rule matches</text>
+ <text x="610" y="318" font-size="12" fill="#1f2937">The fallback account takes it.</text><text x="610" y="334" font-size="12" fill="#1f2937">With no fallback: refused</text>
+ <rect x="20" y="368" width="880" height="60" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="460" y="392" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">The rules run from top to bottom. The first rule that matches decides.</text>
+ <text x="460" y="414" text-anchor="middle" font-size="13" fill="#1f2937">On 23 Nov 2026 Live mode had 0 processors connected, so no real payment was split.</text>
+ <defs><marker id="r1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>Routing decides which processor account charges each payment.</li>
+ <li>Rules belong to one market and one kind of payment: online, phone and mail, or rebills.</li>
+ <li>The portal checks the rules from top to bottom. The first rule that matches decides.</li>
+ <li>A rule sends payments to one account, or splits them across accounts by share.</li>
+ <li>Failover: if the processor itself fails, the payment is tried once more at the other account, never a third time. This happens for card payments only, when neither account runs the bank's identity check (3-D Secure).</li>
+ <li>The verified routing split figure adds two more conditions: the outcome is known, and the backup account can hold the billing address.</li>
+ <li>A decline by the card's bank is never tried again at another account.</li>
+ <li>The fallback account takes any payment that no rule matches. With no fallback, the portal refuses the payment.</li>
+ <li>The portal keeps every version, with who drafted it and who published it.</li>
+</ul>
+<h3>As read on 23 Nov 2026: Canada online version 6</h3>
+<ul>
+ <li>Version 6 was published in Test mode at 03:34 on 23 Nov 2026, under the shared login.</li>
+ <li>Cards: 50 of every 100 go to Worldpay Canada and 50 to Nuvei Canada. Failover is on.</li>
+ <li>Wallets go to Worldpay Canada. PayPal goes to Braintree.</li>
+ <li>Rule 1, "Cards in CAD", lists CAD or USD (Canadian dollars or United States dollars). Its two accounts, WorldPay CA Ecom Test and Nuvei CA Ecom Test, take CAD only. The page's "Where payments go" table shows every payment in United States dollars as refused.</li>
+ <li>The portal film shows an older draft, saved on 5 Nov 2026: 80 of every 100 cards to Nuvei Canada, 20 to Worldpay Canada. Version 6 replaced that split.</li>
+</ul>
+
+<h3>Two approvals before a Live change</h3>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="In Test mode a change needs one approval. In Live mode, since 19 Nov 2026, admin one saves the request (1 of 2), admin two approves it from Pending changes (2 of 2), and only then is it applied. The same admin twice is refused. An edit voids earlier approvals. A live API key takes one admin.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">A Live change waits for two admins (since 19 Nov 2026)</text>
+ <rect x="20" y="48" width="240" height="170" rx="14" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="140" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">TEST MODE</text>
+ <text x="140" y="124" text-anchor="middle" font-size="34" font-weight="800" fill="#0f766e">1</text>
+ <text x="140" y="150" text-anchor="middle" font-size="13" fill="#1f2937">approval</text>
+ <text x="140" y="178" text-anchor="middle" font-size="12" fill="#1f2937">The admin who saves it</text>
+ <text x="140" y="196" text-anchor="middle" font-size="12" fill="#1f2937">can apply it at once</text>
+ <rect x="280" y="48" width="196" height="170" rx="14" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="378" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#a16207">LIVE: ADMIN ONE</text>
+ <text x="378" y="104" text-anchor="middle" font-size="12" fill="#1f2937">saves the change</text>
+ <text x="378" y="120" text-anchor="middle" font-size="12" fill="#1f2937">as a request</text>
+ <text x="378" y="168" text-anchor="middle" font-size="30" font-weight="800" fill="#a16207">1 of 2</text>
+ <text x="378" y="196" text-anchor="middle" font-size="12" fill="#5b6b7d">saving counts</text>
+ <rect x="496" y="48" width="196" height="170" rx="14" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="594" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#a16207">LIVE: ADMIN TWO</text>
+ <text x="594" y="104" text-anchor="middle" font-size="12" fill="#1f2937">opens Pending changes</text>
+ <text x="594" y="120" text-anchor="middle" font-size="12" fill="#1f2937">and approves</text>
+ <text x="594" y="168" text-anchor="middle" font-size="30" font-weight="800" fill="#0f766e">2 of 2</text>
+ <text x="594" y="196" text-anchor="middle" font-size="12" fill="#5b6b7d">a different admin</text>
+ <rect x="712" y="48" width="188" height="170" rx="14" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="806" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">APPLIED TO LIVE</text>
+ <text x="806" y="104" text-anchor="middle" font-size="12" fill="#1f2937">only after 2 of 2</text>
+ <text x="806" y="150" text-anchor="middle" font-size="12" fill="#1f2937">Live mode, 23 Nov 2026:</text>
+ <text x="806" y="178" text-anchor="middle" font-size="26" font-weight="800" fill="#b91c1c">0</text>
+ <text x="806" y="200" text-anchor="middle" font-size="12" fill="#1f2937">processors connected</text>
+ <path d="M476 133 H490" stroke="#5b6b7d" stroke-width="2" marker-end="url(#t1)"/>
+ <path d="M692 133 H706" stroke="#5b6b7d" stroke-width="2" marker-end="url(#t1)"/>
+ <rect x="20" y="238" width="212" height="104" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="36" y="262" font-size="13" font-weight="700" fill="#b91c1c">Same admin twice</text>
+ <text x="36" y="284" font-size="12" fill="#1f2937">Refused. One admin counts</text><text x="36" y="300" font-size="12" fill="#1f2937">once per version.</text>
+ <rect x="242" y="238" width="212" height="104" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="258" y="262" font-size="13" font-weight="700" fill="#b91c1c">Edit the request</text>
+ <text x="258" y="284" font-size="12" fill="#1f2937">Every earlier approval</text><text x="258" y="300" font-size="12" fill="#1f2937">stops counting.</text>
+ <rect x="464" y="238" width="212" height="104" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="480" y="262" font-size="13" font-weight="700" fill="#a16207">Live API key</text>
+ <text x="480" y="284" font-size="12" fill="#1f2937">One admin makes or rotates</text><text x="480" y="300" font-size="12" fill="#1f2937">it. Not behind the rule.</text>
+ <rect x="686" y="238" width="214" height="104" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="702" y="262" font-size="13" font-weight="700" fill="#1f2937">Logins on 23 Nov 2026</text>
+ <text x="702" y="284" font-size="12" fill="#1f2937">The shared login and a</text><text x="702" y="300" font-size="12" fill="#1f2937">placeholder admin.</text>
+ <text x="702" y="322" font-size="12" font-weight="700" fill="#b91c1c">Who made each change:</text><text x="702" y="337" font-size="12" font-weight="700" fill="#b91c1c">NOT ESTABLISHED</text>
+ <defs><marker id="t1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>In Test mode, a change needs one approval. The admin who saves it can apply it at once.</li>
+ <li>In Live mode, since 19 Nov 2026, six kinds of change wait for two admins.</li>
+ <li>The six kinds: routing rules, processor accounts, a new admin, the allowed websites, the billing address settings, and the order of the ways to pay.</li>
+ <li>A change to a webhook endpoint needs one admin.</li>
+ <li>Saving the request counts as the first approval: 1 of 2.</li>
+ <li>The second admin opens Pending changes and approves: 2 of 2. Only then can the change be applied.</li>
+ <li>The same admin cannot approve twice. An edit voids every earlier approval.</li>
+ <li>The rule is only as strong as the logins behind it.</li>
+ <li>On 23 Nov 2026 the Team page listed the shared "Unicity Admin" login, a placeholder admin on a test email domain, and a placeholder member.</li>
+ <li>Every change is recorded under the shared login. Which person made each change is NOT ESTABLISHED.</li>
+ <li>Matthew Winn built the two-approval rule. It was merged on 19 Nov 2026 (from the commit records).</li>
+</ul>
+
+<h2>Part 4. See the payments</h2>
+<div class="card">
+<svg viewBox="0 0 920 390" role="img" aria-label="The Dashboard for the 30 days to 23 Nov 2026 in Test mode: 410 payments, 41 succeeded, 369 expired, 18 declines, 8 succeeded after a decline. Opening one payment shows each attempt in three parts.">
+ <rect x="0" y="0" width="920" height="390" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">The Dashboard, 30 days to 23 Nov 2026, Test mode</text>
+ <rect x="20" y="46" width="168" height="84" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="36" y="70" font-size="12" fill="#5b6b7d">Payments</text><text x="36" y="108" font-size="30" font-weight="800" fill="#1f2937">410</text>
+ <rect x="198" y="46" width="168" height="84" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="214" y="70" font-size="12" fill="#5b6b7d">Succeeded</text><text x="214" y="108" font-size="30" font-weight="800" fill="#0f766e">41</text>
+ <rect x="376" y="46" width="168" height="84" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="392" y="70" font-size="12" fill="#5b6b7d">Expired</text><text x="392" y="108" font-size="30" font-weight="800" fill="#5b6b7d">369</text>
+ <rect x="554" y="46" width="168" height="84" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="570" y="70" font-size="12" fill="#5b6b7d">Declines</text><text x="570" y="108" font-size="30" font-weight="800" fill="#b91c1c">18</text>
+ <rect x="732" y="46" width="168" height="84" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="748" y="70" font-size="12" fill="#5b6b7d">Succeeded after a decline</text><text x="748" y="108" font-size="30" font-weight="800" fill="#1e40af">8</text>
+ <text x="20" y="160" font-size="13" font-weight="700" fill="#1f2937">Every one of the 410 payments</text>
+ <rect x="20" y="170" width="88" height="40" rx="6" fill="#0f766e"/>
+ <rect x="108" y="170" width="792" height="40" rx="6" fill="#d5dde6"/>
+ <text x="64" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">41 paid</text>
+ <text x="504" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">369 expired: left unfinished for 60 minutes</text>
+ <text x="20" y="232" font-size="12" fill="#1f2937">41 of 410 paid (10.0%). 369 of 410 expired (90.0%).</text>
+ <text x="20" y="252" font-size="13" font-weight="700" fill="#b91c1c">The success rate tile reads 10%. It counts every expired payment as a failure.</text>
+ <rect x="20" y="268" width="880" height="106" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="36" y="292" font-size="13" font-weight="700" fill="#1f2937">Open one payment: each attempt shows three parts (a test payment of 20 Nov 2026)</text>
+ <rect x="36" y="306" width="272" height="52" rx="8" fill="#ffffff" stroke="#9fb0c3"/><text x="172" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">SENT TO WORLDPAY</text>
+ <rect x="324" y="306" width="272" height="52" rx="8" fill="#ffffff" stroke="#9fb0c3"/><text x="460" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">RECEIVED FROM WORLDPAY</text>
+ <rect x="612" y="306" width="272" height="52" rx="8" fill="#eaf0fd" stroke="#6b8de3"/><text x="748" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">OUR READING</text>
+</svg>
+</div>
+<ul>
+ <li>The Dashboard adds up the payments in the mode the header shows.</li>
+ <li>It shows 11 figures. Each figure is compared with the period before.</li>
+ <li>The range is Today, 7 days, 30 days, 90 days or a custom range.</li>
+</ul>
+<h3>As read on 23 Nov 2026: 30 days, Test mode</h3>
+<div class="tw"><table>
+<tr><th>Figure on the Dashboard</th><th>Value</th></tr>
+<tr><td>Payments</td><td>410</td></tr>
+<tr><td>Succeeded</td><td>41 of 410 (10.0%)</td></tr>
+<tr><td>Success rate</td><td>10%</td></tr>
+<tr><td>Expired</td><td>369 of 410 (90.0%)</td></tr>
+<tr><td>Declines</td><td>18</td></tr>
+<tr><td>Failed</td><td>0</td></tr>
+<tr><td>Awaiting processor</td><td>0</td></tr>
+<tr><td>Paid without a reference</td><td>0</td></tr>
+<tr><td>Succeeded after a decline</td><td>8</td></tr>
+<tr><td>In progress</td><td>0</td></tr>
+<tr><td>Challenge rate (the bank's identity check, 3-D Secure)</td><td>0% (tile reading, the count is not shown)</td></tr>
+</table></div>
+<ul>
+ <li>These are Test mode payments. No real shopper paid.</li>
+ <li>Read the success rate with care. It counts an expired payment as a failure.</li>
+ <li>A payment expires when it stays unfinished for 60 minutes.</li>
+ <li>The tiles count "success rate" per payment. The "By processor account" table counts it per attempt.</li>
+</ul>
+<h3>Payments, Orders and Webhooks</h3>
+<ul>
+ <li>Payments lists every payment in the mode and range chosen. Open one to see every attempt, the account that took it, and how it ended.</li>
+ <li>On 23 Nov 2026 one test payment of 20 Nov 2026 was opened. Its attempt showed three parts: "SENT TO WORLDPAY", "RECEIVED FROM WORLDPAY" and "OUR READING".</li>
+ <li>The search box reads: "A payment id, a card's BIN or last four digits, or a reference".</li>
+ <li>Orders shows the same payments under our own order reference.</li>
+ <li>Webhooks shows every delivery, the body as sent, and the reply. A delivery can be sent again. This page was not opened on 23 Nov 2026.</li>
+</ul>
+
+<h2>Part 5. Prove a change with a test run</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="Try a payment: you enter an amount, currency and brand or wallet, the portal runs the draft or published rules, and answers with the account or a refusal. On 10 Nov 2026, 43 of 43 dry runs went where the rules said: 30 for Canada and 13 for the United States and United Kingdom. A dry run of version 6 is not established.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <text x="20" y="30" font-size="18" font-weight="700" fill="#1f2937">Try a payment: a dry run charges nothing and saves nothing</text>
+ <rect x="20" y="48" width="260" height="110" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="150" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">1 You enter</text>
+ <text x="150" y="104" text-anchor="middle" font-size="13" fill="#1f2937">an amount, a currency,</text><text x="150" y="124" text-anchor="middle" font-size="13" fill="#1f2937">a card brand or a wallet</text>
+ <rect x="330" y="48" width="260" height="110" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="460" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">2 The rules run</text>
+ <text x="460" y="104" text-anchor="middle" font-size="13" fill="#1f2937">the draft, or the</text><text x="460" y="124" text-anchor="middle" font-size="13" fill="#1f2937">published version</text>
+ <rect x="640" y="48" width="260" height="110" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="770" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">3 The answer</text>
+ <text x="770" y="104" text-anchor="middle" font-size="13" fill="#1f2937">the account that takes it,</text><text x="770" y="124" text-anchor="middle" font-size="13" fill="#1f2937">or the refusal</text>
+ <path d="M280 103 H324" stroke="#5b6b7d" stroke-width="2" marker-end="url(#d1)"/>
+ <path d="M590 103 H634" stroke="#5b6b7d" stroke-width="2" marker-end="url(#d1)"/>
+ <rect x="20" y="178" width="540" height="164" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="40" y="204" font-size="14" font-weight="700" fill="#0f766e">10 Nov 2026: 43 of 43 went where the rules said</text>
+ <g fill="#0f766e">
+  <rect x="40" y="220" width="16" height="16" rx="3"/><rect x="60" y="220" width="16" height="16" rx="3"/><rect x="80" y="220" width="16" height="16" rx="3"/><rect x="100" y="220" width="16" height="16" rx="3"/><rect x="120" y="220" width="16" height="16" rx="3"/><rect x="140" y="220" width="16" height="16" rx="3"/><rect x="160" y="220" width="16" height="16" rx="3"/><rect x="180" y="220" width="16" height="16" rx="3"/><rect x="200" y="220" width="16" height="16" rx="3"/><rect x="220" y="220" width="16" height="16" rx="3"/><rect x="240" y="220" width="16" height="16" rx="3"/><rect x="260" y="220" width="16" height="16" rx="3"/><rect x="280" y="220" width="16" height="16" rx="3"/><rect x="300" y="220" width="16" height="16" rx="3"/><rect x="320" y="220" width="16" height="16" rx="3"/>
+  <rect x="340" y="220" width="16" height="16" rx="3"/><rect x="360" y="220" width="16" height="16" rx="3"/><rect x="380" y="220" width="16" height="16" rx="3"/><rect x="400" y="220" width="16" height="16" rx="3"/><rect x="420" y="220" width="16" height="16" rx="3"/><rect x="440" y="220" width="16" height="16" rx="3"/><rect x="460" y="220" width="16" height="16" rx="3"/>
+  <rect x="40" y="242" width="16" height="16" rx="3"/><rect x="60" y="242" width="16" height="16" rx="3"/><rect x="80" y="242" width="16" height="16" rx="3"/><rect x="100" y="242" width="16" height="16" rx="3"/><rect x="120" y="242" width="16" height="16" rx="3"/><rect x="140" y="242" width="16" height="16" rx="3"/><rect x="160" y="242" width="16" height="16" rx="3"/><rect x="180" y="242" width="16" height="16" rx="3"/>
+ </g>
+ <g fill="#1e40af">
+  <rect x="200" y="242" width="16" height="16" rx="3"/><rect x="220" y="242" width="16" height="16" rx="3"/><rect x="240" y="242" width="16" height="16" rx="3"/><rect x="260" y="242" width="16" height="16" rx="3"/><rect x="280" y="242" width="16" height="16" rx="3"/><rect x="300" y="242" width="16" height="16" rx="3"/><rect x="320" y="242" width="16" height="16" rx="3"/><rect x="340" y="242" width="16" height="16" rx="3"/><rect x="360" y="242" width="16" height="16" rx="3"/><rect x="380" y="242" width="16" height="16" rx="3"/><rect x="400" y="242" width="16" height="16" rx="3"/><rect x="420" y="242" width="16" height="16" rx="3"/><rect x="440" y="242" width="16" height="16" rx="3"/>
+ </g>
+ <rect x="40" y="280" width="14" height="14" rx="3" fill="#0f766e"/><text x="62" y="292" font-size="12" fill="#1f2937">30 for Canada: version 1, the 5 Nov draft, rebills</text>
+ <rect x="40" y="302" width="14" height="14" rx="3" fill="#1e40af"/><text x="62" y="314" font-size="12" fill="#1f2937">13 for the United States and the United Kingdom</text>
+ <text x="40" y="334" font-size="12" fill="#5b6b7d">Test mode. Nothing was charged and nothing was saved.</text>
+ <rect x="580" y="178" width="320" height="164" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="600" y="206" font-size="14" font-weight="700" fill="#1f2937">Canada online version 6</text>
+ <text x="600" y="226" font-size="12" fill="#1f2937">published 23 Nov 2026</text>
+ <text x="600" y="258" font-size="15" font-weight="800" fill="#b91c1c">A dry run of version 6:</text>
+ <text x="600" y="280" font-size="15" font-weight="800" fill="#b91c1c">NOT ESTABLISHED</text>
+ <text x="600" y="308" font-size="12" fill="#1f2937">Proposed owner: the Payments team,</text>
+ <text x="600" y="326" font-size="12" fill="#1f2937">to accept or reassign</text>
+ <defs><marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>Try a payment is a dry run on the Routing page. It charges nothing and saves nothing.</li>
+ <li>It runs one payment through the draft or the published version, and names the account that takes it, or the refusal.</li>
+ <li>"Where payments go" lists the rule or fallback for every currency, brand and wallet. It warns about anything the rules would refuse.</li>
+</ul>
+<h3>Steps: prove a routing change</h3>
+<div class="warn"><b>WARNING:</b> Publish only after every dry run matches. In Live mode, a published change moves real payments.</div>
+<ol class="steps">
+ <li>Open Routing. Choose the market and the kind of payment.</li>
+ <li>Make your change and save it as a draft.</li>
+ <li>Read "Where payments go". Look for any refusal you did not plan.</li>
+ <li>Click Try a payment. Enter the amount, the currency and the brand or wallet.</li>
+ <li>Compare the answer with the rule you meant to write.</li>
+ <li>Do steps 4 and 5 again for each currency, brand and wallet the market takes.</li>
+ <li>If every answer matches, publish. In Live mode, a second admin must approve.</li>
+</ol>
+<h3>The record so far</h3>
+<ul>
+ <li>On 10 Nov 2026 the Payments team ran 43 dry runs in Test mode. 43 of 43 went where the rules said.</li>
+ <li>30 runs were for Canada: version 1, the 5 Nov draft and the rebill rules. 13 were for the United States and the United Kingdom.</li>
+ <li>The 43 runs came before version 6 of 23 Nov 2026.</li>
+ <li>A dry run proves the rules, not the processor. A test of failover needs a processor fault in Test mode.</li>
+</ul>
+
+<h2>What this guide cannot tell you</h2>
+<div class="warn"><b>NOT ESTABLISHED</b>
+<ul>
+ <li>Which person made each change. Every change is recorded under the shared "Unicity Admin" login. Proposed owner of one named login per person: Matthew Winn, to accept or reassign.</li>
+ <li>A dry run of version 6, and test payments that force a processor fault. Proposed owner: the Payments team, to accept or reassign.</li>
+ <li>Which page sits under which header menu on 23 Nov 2026, and the Webhooks page on that day. Proposed owner: the Payments team, to accept or reassign.</li>
+ <li>Who holds Unicity system admin rights. Only they can change the approval numbers. Proposed owner: Matthew Winn, to accept or reassign.</li>
+ <li>Live mode with real shoppers: not measured. On 23 Nov 2026 Live mode had 0 processors connected.</li>
+</ul></div>
+
+<h2>Quick answers</h2>
+<p class="q">Can the Payments team add a merchant account without a developer?</p>
+<p>Yes, on the Processors page. In Live mode, a second admin must approve it.</p>
+<p class="q">Did the portal take real money on 23 Nov 2026?</p>
+<p>No. Live mode had 0 processors connected. Every account was a test account.</p>
+<p class="q">Does a payment declined by the bank go to the backup account?</p>
+<p>No. Failover is for processor faults only. A decline by the card's bank is never tried again at another account.</p>
+<p class="q">Why does the Dashboard show a 10% success rate?</p>
+<p>It counts expired test payments as failures. 41 of 410 paid (10.0%). 369 of 410 expired (90.0%).</p>
+<p class="q">How do I know a routing change works before it goes live?</p>
+<p>Run Try a payment on the draft, for every currency, brand and wallet. It charges nothing and saves nothing.</p>
+<p class="q">The portal film says every change carries a name. Is that true on 23 Nov 2026?</p>
+<p>Not on 23 Nov 2026. The Team page allows one login per person. On 23 Nov 2026 every change was still recorded under the shared "Unicity Admin" login.</p>
+
+<h2>Words in this guide</h2>
+<div class="tw"><table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>Orchestrator</td><td>Unicity's in-house payment service. It sends each payment to one of our processor accounts.</td></tr>
+<tr><td>Portal</td><td>The website where the Payments team runs the orchestrator.</td></tr>
+<tr><td>Processor account</td><td>One of our merchant accounts at a processor, for example Nuvei Canada.</td></tr>
+<tr><td>Test mode</td><td>Processor test accounts. No real money moves.</td></tr>
+<tr><td>Live mode</td><td>Real processor accounts. Real money moves.</td></tr>
+<tr><td>Routing rule</td><td>A rule that picks the processor account for a payment.</td></tr>
+<tr><td>Split</td><td>A rule that shares payments across accounts, for example 50 of every 100 to each.</td></tr>
+<tr><td>Failover</td><td>If the processor itself fails, the payment is tried once more at the other account, never a third time. Card payments only, when neither account runs 3-D Secure.</td></tr>
+<tr><td>Fallback</td><td>The account that takes any payment no rule matches.</td></tr>
+<tr><td>Dry run (Try a payment)</td><td>A test of the rules with one made-up payment. Nothing is charged or saved.</td></tr>
+<tr><td>Admin, member</td><td>An admin changes the setup and approves. A member sees everything and drafts routing.</td></tr>
+<tr><td>Pending changes</td><td>The list of changes that wait for another admin.</td></tr>
+<tr><td>Webhook</td><td>A signed message that tells our systems what happened to a payment.</td></tr>
+<tr><td>API key</td><td>The secret our checkout uses to call the payment service.</td></tr>
+<tr><td>BIN</td><td>Bank Identification Number: the first six or eight digits of a card.</td></tr>
+<tr><td>3-D Secure</td><td>The bank's identity check on an online card payment.</td></tr>
+</table></div>
+
+<h2>Sources</h2>
+<ul class="src">
+ <li>Portal read of 23 Nov 2026 (Test mode, read only: header, Dashboard, Payments, Payment Form, Company and Pending changes): fact sheet "Orchestrator update, the week to 20 November 2026", written 23 Nov 2026 (PAYMT-588), .clickup-tickets\PAYMT-588 Global - Orchestrator weekly update explainer video\Fact-Sheet-Orchestrator-Update-23Nov2026.md.</li>
+ <li>Live mode 0 processors connected, Test mode 11 accounts (7 enabled, 4 disabled), Canada online version 6, the shared login, the placeholder users, Pending changes and the Orders view: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\_0-LATEST\diagrams\Orchestrator-Status-Full-Picture-23Nov2026.svg, box "Portal today (read 23 Nov)".</li>
+ <li>Version 6 in Test mode, published 03:34 on 23 Nov 2026 by "Unicity Admin", rule 1 "Cards in CAD" with the condition CAD or USD, its accounts WorldPay CA Ecom Test and Nuvei CA Ecom Test taking CAD only, and the "Where payments go" table showing every USD payment as refused: PAYSERV-6 (seed T06, task 1dfg0rkpu69), payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\08-tickets\payment-services-space-seed-23Nov2026.json.</li>
+ <li>Dashboard figures and header menus, 23 Nov 2026, Test mode, 30 days: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\_0-LATEST\diagrams\Portal-Dashboard-Before-and-After-Mockup-23Nov2026.svg (left side, "Today"). Expired after 60 minutes, and success rate per payment against per attempt: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\_0-LATEST\diagrams\Portal-Dashboard-Where-Each-Display-Gets-Its-Data-23Nov2026.svg (PAYSERV-35, watch-outs W1 and W2).</li>
+ <li>Two-approval rules and the Team page read of 23 Nov 2026: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\15-portal-review\Payments-Portal-Two-Approval-Rules-23Nov2026.docx (code read 23 Nov 2026 at commit 8a2e7fe43). Release: pull requests #566, #567, #568, #570, #571, #572 and #578, merged 19 Nov 2026, author Matthew Winn (from the commit records).</li>
+ <li>Nine pages and three jobs: the portal film, version 12, 23 Nov 2026, captions, payment-projects\.DEMO-VIDEOS\06-finished-videos\2026-11-23 The payments portal for the orchestrator (v12, with the opening, married look, the real site in a window, routing said right, Kaycee, PAYMT-523).vtt.</li>
+ <li>Page functions, the connect steps, the Webhooks read and the 43 dry runs: payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\18-testing-and-review\04-portal-review\Portal-Routing-Review-10Nov2026.md (portal read 10 Nov 2026, Test mode) and payment-projects\.UNICITY-IN-HOUSE-ORCHESTRATOR\18-testing-and-review\04-portal-review\portal-update-demo-11Nov2026\Payments-Portal-What-We-Have-Today-11Nov2026.html (code of 11 Nov 2026). 30 Canada runs: _0-LATEST\diagrams\Orchestrator-Canada-Routing-Test-Plan-10Nov2026.svg, step 2.</li>
+ <li>Failover tried once more at the other account, never a third time, for card payments only, when neither account runs 3-D Secure, the outcome is known and the backup can hold the billing address: the verified routing split figure of 30 Nov 2026, .clickup-tickets\PAYMT-523 Global - Payments portal stakeholder demo 12 November\Figure-Drag-The-Routing-Split-30Nov2026.html (part 6 and the scene "A processor fault").</li>
+ <li>Agrees with the verified figure "Test mode, Live mode, two approvals" of 30 Nov 2026, .clickup-tickets\PAYMT-483 Global - Payments portal review and test plan\Figure-Test-Mode-Live-Mode-Two-Approvals-30Nov2026.html, and with the routing split figure above. Both were corrected on 30 Nov 2026 to give version 6 as Test mode (PAYSERV-6, seed T06).</li>
+ <li>Paths are under the CLAUDE-WORK folder. Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026.</li>
+</ul>
+</div><style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

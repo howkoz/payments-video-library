@@ -17,7 +17,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </style></head><body><div class="wrap">
 
 <h1>The new dunning program, to date</h1>
-<p class="sub">How we retry a declined subscription rebill in the United States and Canada, and how it is doing. For Customer Service, Finance and anyone outside Payments. Records to 27 November 2026.</p>
+<p class="sub">How we retry a declined subscription rebill in the United States and Canada, and how it is doing. For Customer Service, Finance and anyone outside Payments. Records to 29 November 2026. Rules as of 30 November 2026.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-New-Dunning-Program-To-Date-01Dec2026.mp4">Watch this guide as a 4-minute video, voiced</a></p>
+<p class="sub">For what to tell a customer, see the Customer Service guide "Subscription declines" (30 Nov 2026).</p>
 
 <div class="card">
 <svg viewBox="0 0 920 330" role="img" aria-label="The old model retried once after 12 hours. The new model sorts the wording, retries on day 4 and day 8, and stops after day 14.">
@@ -25,7 +27,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
  <text x="20" y="34" font-size="17" font-weight="700" fill="#5b6b7d">Before, to 3 November 2026</text>
  <line x1="40" y1="70" x2="880" y2="70" stroke="#c9d3de" stroke-width="4"/>
  <circle cx="40" cy="70" r="14" fill="#b91c1c"/><text x="40" y="104" text-anchor="middle" font-size="13" fill="#1f2937">declined</text>
- <circle cx="90" cy="70" r="12" fill="#9fb0c3"/><text x="78" y="128" text-anchor="start" font-size="13" fill="#1f2937">one retry after 12 hours, any wording</text>
+ <circle cx="90" cy="70" r="12" fill="#9fb0c3"/><text x="78" y="128" text-anchor="start" font-size="13" fill="#1f2937">one retry after 12 hours. From 1 November the wording was already sorted.</text>
  <text x="20" y="172" font-size="17" font-weight="700" fill="#0f766e">Now, since 4 November (day 4) and 23 November (day 8)</text>
  <line x1="40" y1="220" x2="880" y2="220" stroke="#9fe1cb" stroke-width="4"/>
  <circle cx="40" cy="220" r="14" fill="#b91c1c"/><text x="40" y="254" text-anchor="middle" font-size="13" fill="#1f2937">declined</text>
@@ -42,33 +44,45 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <h2>Part 1. What changed</h2>
 <table>
  <tr><th></th><th>Before (to 3 Nov 2026)</th><th>Now</th></tr>
- <tr><td>Which declines are retried</td><td>Every declined rebill</td><td>Only wording in the RETRY group</td></tr>
- <tr><td>When</td><td>Once, 12 hours after the decline</td><td>Day 4, then day 8 if the bank says "not now" again</td></tr>
+ <tr><td>Which declines are retried</td><td>From 1 Nov the wording was already sorted (272 of 523 United States declines on 1 Nov were sent to the retry)</td><td>Only wording in the RETRY group</td></tr>
+ <tr><td>When</td><td>Once, 12 hours after the decline</td><td>Day 4, then day 8 if the bank says "not now" again. Some wordings get one retry only.</td></tr>
  <tr><td>Last possible charge</td><td>12 hours after the decline</td><td>Day 14</td></tr>
  <tr><td>Where</td><td>United States and Canada</td><td>United States and Canada</td></tr>
 </table>
-<p>The settings sit in the production configuration: 2 retries per order, waits of 3 days and 4 days.</p>
+<p>The settings sit in the production configuration: 2 retries per order, waits of 3 days and 4 days. Day 4 has run since 4 November 2026. Day 8 was switched on 23 November 2026. The first day 8 retry ran on 28 November 2026.</p>
 
 <h2>Part 2. How the bank's wording is sorted</h2>
 <p>The bank sends a reason with every decline. The program matches that wording against its rules and puts it in one group.</p>
 <table>
  <tr><th>Group</th><th>What the bank means</th><th>What we do</th></tr>
- <tr><td><span class="tag" style="background:#0f766e">RETRY</span></td><td>Not now: not enough funds, limit exceeded, withdrawal limit</td><td>Retry on day 4</td></tr>
- <tr><td><span class="tag" style="background:#a16207">UPDATE</span></td><td>The card expired or closed. The customer needs a new card.</td><td>No retry</td></tr>
- <tr><td><span class="tag" style="background:#b91c1c">STOP</span></td><td>Never: lost, stolen, fraud, stop all recurring payments</td><td>No retry</td></tr>
+ <tr><td><span class="tag" style="background:#0f766e">RETRY</span></td><td>Not now: insufficient funds, limit exceeded, withdrawal limit, try later, system malfunction, re-enter transaction, refused, contact card issuer, issuer declined MCC (Merchant Category Code).<br><b>One retry only:</b> do not honor (do not honour).<br><b>United States only, one retry only:</b> the exact wording "Pick up card - SF".<br><b>Canada only, one retry only:</b> the exact wording "Generic Decline" or "Decline", no earlier than 7 days after the decline.</td><td>Retry on day 4. Retry again on day 8 if retry 1 is declined, except the one-retry wordings.</td></tr>
+ <tr><td><span class="tag" style="background:#a16207">UPDATE</span></td><td>The card expired or closed, or the bank says "life cycle". The customer needs a new card.</td><td>No retry</td></tr>
+ <tr><td><span class="tag" style="background:#b91c1c">STOP</span></td><td>Never: lost, stolen, fraud, stop all recurring payments, and every "Pick up card" wording except the United States "Pick up card - SF"</td><td>No retry</td></tr>
  <tr><td><span class="tag" style="background:#5b6b7d">FIX</span></td><td>Our own setup was wrong. A retry would fail the same way.</td><td>No retry</td></tr>
- <tr><td><span class="tag" style="background:#9fb0c3">UNKNOWN</span></td><td>Wording the rules do not know</td><td>No retry</td></tr>
+ <tr><td><span class="tag" style="background:#9fb0c3">UNKNOWN</span></td><td>Wording the rules do not know, for example "Issuer or switch is unavailable"</td><td>No retry</td></tr>
 </table>
 <div class="warn"><b>The cautious rule.</b> When a wording matches two groups, the most cautious one wins. A wording that matches both STOP and RETRY is never retried.</div>
 
+<h3>Wordings added in November, and what the traffic shows</h3>
+<p>The date is the first day the declines were sorted into the new group. The counts run to 29 November 2026.</p>
+<table>
+ <tr><th>Wording</th><th>Before</th><th>Now</th><th>Traffic to 29 Nov 2026</th></tr>
+ <tr><td>"Declined - Contact card issuer" (United States)</td><td>UNKNOWN, declines of 1 to 18 Nov</td><td>RETRY from 19 Nov</td><td>75 declines joined the retry list. Retries paid: 0 of 57 (22 to 29 Nov).</td></tr>
+ <tr><td>"Issuer Declined MCC" (United States)</td><td>UNKNOWN, declines of 1 to 18 Nov</td><td>RETRY from 19 Nov</td><td>29 declines joined the retry list. Retries paid: 0 of 20 (22 to 29 Nov).</td></tr>
+ <tr><td>"Generic Decline" (Canada)</td><td>UNKNOWN, declines to 22 Nov</td><td>RETRY from 24 Nov, one retry, no earlier than 7 days after the decline</td><td>12 declines joined the retry list. No retry had run by 29 Nov.</td></tr>
+ <tr><td>"Pick up card - SF"</td><td>RETRY in the United States and Canada</td><td>RETRY in the United States only, one retry only</td><td>Retries paid: 23 of 228 (10.1%), 1 to 29 Nov. No day 8 retry ran for it.</td></tr>
+ <tr><td>"Life Cycle" (Canada)</td><td>UNKNOWN, declines of 1 to 18 Nov</td><td>UPDATE from 19 Nov</td><td>No retry. The customer needs a new card.</td></tr>
+</table>
+<div class="now"><b>The one-retry limits hold.</b> 249 day 8 retries ran by 29 November 2026. None was for "Pick up card - SF" or "Do Not Honor".</div>
+
 <h3>Day by day</h3>
 <ol>
- <li>Day 0: the rebill is declined. The program sorts the wording.</li>
+ <li>Day 1: the rebill is declined. The program sorts the wording.</li>
  <li>Only a RETRY wording in the United States or Canada joins the retry list.</li>
  <li>Day 4: retry 1 runs, 72 hours after the decline.</li>
  <li>If it pays, the order is finished.</li>
  <li>If retry 1 is declined with a RETRY wording, or one the rules do not know, the order waits for day 8.</li>
- <li>STOP, UPDATE, FIX or "Do Not Honor" ends the retries.</li>
+ <li>STOP, UPDATE or FIX ends the retries. "Do Not Honor" and "Pick up card - SF" get one retry only. So does the Canada "Generic Decline".</li>
  <li>Day 8: retry 2 runs, 96 hours after retry 1. This is the last attempt.</li>
  <li>Nothing is charged after day 14.</li>
 </ol>
@@ -102,34 +116,48 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </ul>
 <div class="warn"><b>Read this with care.</b> The gain belongs to the whole new model. Since 4 November the rules also retry more wordings, for example "LIMIT EXCEEDED" and "REFUSED". How much of the gain comes from the wait and how much from the wider list is NOT ESTABLISHED. The figures were counted twice, from the workbook and from the retry log, on 26 November 2026.</div>
 
-<h2>Part 4. Day 8, so far</h2>
-<div class="now"><b>On the morning of 27 November 2026:</b> 515 first retries were declined again and held for day 8 (United States 413, Canada 102). No second retry had run. The first was due on 28 November at 02:16 Mountain time. The day 8 result is NOT ESTABLISHED yet. It is counted apart from day 4.</div>
+<h2>Part 4. Day 8, a first count</h2>
+<p>The first second retry ran on 28 November 2026 at 02:17 Mountain time. The morning read of 29 November 2026 counted rebills first declined 21 to 26 November. Only those declined on 21 and 22 November had reached day 8.</p>
+<table>
+ <tr><th>Market</th><th>Second retries paid (day 8)</th></tr>
+ <tr><td>United States</td><td>22 of 202 (10.9%)</td></tr>
+ <tr><td>Canada</td><td>3 of 47 (6.4%)</td></tr>
+ <tr><td>Both markets</td><td>25 of 249 (10.0%)</td></tr>
+</table>
+<div class="now"><b>An early count.</b> 797 first retries had been declined again and were held for day 8 (United States 640, Canada 157). Only 249 had run. The day 8 figure will move as the rest run. It is counted apart from day 4.</div>
 
 <h2>Part 5. What we watch every morning</h2>
-<p>A morning check reads the retry log every day. These are its findings for 27 November 2026.</p>
+<p>A morning check reads the retry log every day. These are its findings for 29 November 2026.</p>
 <table>
- <tr><th>Check</th><th>27 Nov 2026</th></tr>
- <tr><td>Retries due more than 3 hours ago with nothing logged</td><td><b style="color:#b91c1c">38 to look at</b> (3 new overnight)</td></tr>
+ <tr><th>Check</th><th>29 Nov 2026</th></tr>
+ <tr><td>Retries due more than 3 hours ago with nothing logged</td><td><b style="color:#b91c1c">37 to look at</b> (2 new overnight)</td></tr>
+ <tr><td>Second retries (day 8) due more than 3 hours ago with nothing logged</td><td>0 of 797 held for day 8</td></tr>
  <tr><td>Retries outside their wait (retry 1: 70 to 80 hours, retry 2: 90 to 102 hours)</td><td>0</td></tr>
  <tr><td>An order charged again after an approved retry, or more than two retries</td><td>0 overnight</td></tr>
- <tr><td>"Send Now" skips that point at an older order (the PAYMT-533 fault)</td><td>0 of 3 skips overnight</td></tr>
+ <tr><td>"Send Now" skips that point at an older order (the PAYMT-533 fault)</td><td>0 of 0 skips overnight</td></tr>
  <tr><td>Decline wordings never seen before this month</td><td>0</td></tr>
 </table>
 
 <h2>Part 6. Still open</h2>
 <ul>
- <li>Canada "Generic Decline": one retry on day 8 is proposed. It is not live. It waits on the decision owner, Walter Portillo.</li>
- <li>"Issuer or switch is unavailable" and "Declined - Contact card issuer" stay unretried until a rule is added.</li>
- <li>The 38 retries that were due and never logged.</li>
+ <li>"Issuer or switch is unavailable" is still UNKNOWN. It is not retried until a rule is added.</li>
+ <li>"Declined - Contact card issuer" and "Issuer Declined MCC" are retried since 19 November 2026. No retry of either had paid by 29 November (0 of 57 and 0 of 20). The decision owner for retry rules is Walter Portillo.</li>
+ <li>Canada "Generic Decline" is retried since 24 November 2026. No retry had run by 29 November. Its result is NOT ESTABLISHED.</li>
+ <li>The day 8 result is an early count (Part 4).</li>
+ <li>The 37 retries that were due and never logged.</li>
 </ul>
 
 <h2>Part 7. Quick answers</h2>
 <p class="q">A customer was charged again 4 days after a decline. Is that right?</p>
-<p>Yes, when the bank said "not now". Retry 1 runs on day 4. A second retry can follow on day 8.</p>
+<p>Yes, when the bank said "not now". Retry 1 runs on day 4. A second retry can follow on day 8, only if retry 1 is declined.</p>
 <p class="q">The customer's card expired. Will we keep trying it?</p>
 <p>No. An expired or closed card is in the UPDATE group. The customer must add a new card.</p>
 <p class="q">The bank said the card was stolen. Will we retry?</p>
 <p>No. Lost, stolen and fraud wordings are in the STOP group. We never retry them.</p>
+<p class="q">The bank said "Do not honor". Will we retry twice?</p>
+<p>No. "Do not honor" gets one retry only, on day 4. So does the United States "Pick up card - SF".</p>
+<p class="q">Do we retry "Contact card issuer"?</p>
+<p>Yes, since 19 November 2026. It is in the RETRY group.</p>
 <p class="q">Can we charge on day 20?</p>
 <p>No. Nothing is charged after day 14.</p>
 <p class="q">Does this apply in every market?</p>
@@ -142,14 +170,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
  <tr><td><b>Retry</b></td><td>A new attempt to charge the same order after a decline.</td></tr>
  <tr><td><b>Wording</b></td><td>The reason the bank sends back with a decline.</td></tr>
  <tr><td><b>Mountain time</b></td><td>The time zone the retry schedule runs on.</td></tr>
+ <tr><td><b>Merchant Category Code (MCC)</b></td><td>The code that tells the bank what kind of business is charging.</td></tr>
+ <tr><td><b>Day 1</b></td><td>The day the rebill is declined. Retry 1 is on day 4, retry 2 on day 8.</td></tr>
 </table>
 
 <p class="src"><b>Sources.</b></p>
 <ul class="src">
  <li>Operating description "Subscription Payment Retry: Day 4 and Day 8", version 1.0, 16 Nov 2026 (PAYMT-403).</li>
  <li>Fact sheet "The new dunning model, how it is doing", 26 Nov 2026 (PAYMT-403): every result counted twice.</li>
- <li>Dunning morning findings, 27 Nov 2026 (PAYMT-403, daily folder).</li>
- <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 28 Nov 2026.</li>
+ <li>Dunning morning findings, 29 Nov 2026, and the retry log workbook of 1 to 29 Nov 2026 (PAYMT-403, daily folder).</li>
+ <li>The production business rules, read 30 Nov 2026 (the configuration of 27 Nov 2026). Pull request 2297 (ORD-8626, merged 17 Nov 2026) added "contact card issuer" and "issuer declined MCC" to RETRY and "life cycle" to UPDATE. Pull request 2349 (merged 17 Nov 2026) made "Pick up card - SF" United States only, one retry. Both reached the production branch on 18 Nov 2026 at 12:34 Mountain time, after that day's United States run. Pull request 2307 (merged 19 Nov 2026) added the Canada "Generic Decline" rule. Pull request 2294 (merged 23 Nov 2026) set 2 retries per order and the 4-day second wait. Both reached the production branch on 23 Nov 2026 at 11:22 Mountain time, after that morning's Canada run. That is why the first Canada "Generic Decline" sorted RETRY is on 24 Nov 2026. Devin Stockwell wrote all four.</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026. It replaces the version of 28 Nov 2026.</li>
 </ul>
 </div><style id="theme-toggle-style">/* theme-toggle-v2 */
 html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }

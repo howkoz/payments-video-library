@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 14 Routing Rules</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd;--gold:#a16207;--goldbg:#fdf6e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+figure.card{margin:14px 0}figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.kf{background:var(--card);border:1px solid var(--line);border-top:5px solid;border-radius:12px;padding:12px 14px}
+.kv{font-size:22px;font-weight:800;line-height:1.2}.kl{font-size:14px;color:var(--muted);margin-top:4px}
+.warn,.now,.gold{border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2}.warn>b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8}.now>b{color:var(--blue)}
+.gold{background:var(--goldbg);border:1px solid #ecd49a}.gold>b{color:var(--gold)}
+.warn ul,.now ul,.gold ul{margin:6px 0 0;padding-left:22px}
+b.ne{color:var(--red)}b.rp{color:var(--gold)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px;margin-bottom:4px}.key{font-size:14px}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+a{color:var(--blue)}
+</style></head><body><div class="wrap">
+
+<h1>The 14 routing rules</h1>
+<p class="sub">Which business rule picks the processor account for each payment, and what each rule gains. For leadership and for the developers who build the in-house orchestrator. Rules as written on 9 October 2026. Retry rules as of 30 November 2026.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-The-14-Routing-Rules-01Dec2026.mp4">Watch this guide as a 4-minute video, voiced</a></p>
+<div class="keys"><div class="kf" style="border-top-color:#0f766e"><div class="kv" style="color:#0f766e">8 of 14</div><div class="kl">rules in the pilot</div></div><div class="kf" style="border-top-color:#a16207"><div class="kv" style="color:#a16207">10,922 of 21,474</div><div class="kl">card orders on a different account type than rule 1 expects (50.9%), 20 Sep to 5 Oct 2026</div></div><div class="kf" style="border-top-color:#a16207"><div class="kv" style="color:#a16207">84.2% today, 84.3% measured, 89.1% with assumed rates (<b class="rp">REPLAY</b>)</div><div class="kl">1 to 27 Oct 2026 orders: 77,411, 77,513 and 81,918 of 91,927 approved</div></div><div class="kf" style="border-top-color:#b91c1c"><div class="kv" style="color:#b91c1c">2,583 of 4,507</div><div class="kl">replayed extra orders that come from rule 5 (57.3%), at an assumed 1 in 2</div></div></div>
+<figure class="card">
+<svg viewBox="0 0 920 430" role="img" aria-label="The 14 routing rules in three rows: fewer declines (rules 1 to 8), cheaper processing (9 to 12), protect money taken (13 and 14). Eight are in the pilot, five after parity, one later." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="430" rx="14" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">The 14 routing rules: three jobs, three stages</text>
+<text x="20" y="96" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Fewer declines</text>
+<text x="20" y="116" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">rules 1 to 8</text>
+<rect x="186" y="56" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="228" y="90" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">1</text>
+<text x="228" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Right account</text>
+<text x="228" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">for the channel</text>
+<rect x="276" y="56" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="318" y="90" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">2</text>
+<text x="318" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Rebills follow</text>
+<text x="318" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">first payment</text>
+<rect x="366" y="56" width="84" height="92" rx="10" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="408" y="90" font-size="24" font-weight="800" fill="#1e40af" text-anchor="middle">3</text>
+<text x="408" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">State and</text>
+<text x="408" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">card range</text>
+<rect x="456" y="56" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="498" y="90" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">4</text>
+<text x="498" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Brand</text>
+<text x="498" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">rules</text>
+<rect x="546" y="56" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="588" y="90" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">5</text>
+<text x="588" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Second try,</text>
+<text x="588" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">soft declines</text>
+<rect x="636" y="56" width="84" height="92" rx="10" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="678" y="90" font-size="24" font-weight="800" fill="#1e40af" text-anchor="middle">6</text>
+<text x="678" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Authenticate</text>
+<text x="678" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">when asked</text>
+<rect x="726" y="56" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="768" y="90" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">7</text>
+<text x="768" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Retry rebills</text>
+<text x="768" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">on time</text>
+<rect x="816" y="56" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="858" y="90" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">8</text>
+<text x="858" y="116" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Authenticate</text>
+<text x="858" y="132" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">when it helps</text>
+<text x="20" y="200" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Cheaper processing</text>
+<text x="20" y="220" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">rules 9 to 12</text>
+<rect x="186" y="160" width="84" height="92" rx="10" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="228" y="194" font-size="24" font-weight="800" fill="#1e40af" text-anchor="middle">9</text>
+<text x="228" y="220" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Cheapest,</text>
+<text x="228" y="236" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">approval floor</text>
+<rect x="276" y="160" width="84" height="92" rx="10" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="318" y="194" font-size="24" font-weight="800" fill="#1e40af" text-anchor="middle">10</text>
+<text x="318" y="220" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Merchant</text>
+<text x="318" y="236" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">category</text>
+<rect x="366" y="160" width="84" height="92" rx="10" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="408" y="194" font-size="24" font-weight="800" fill="#1e40af" text-anchor="middle">11</text>
+<text x="408" y="220" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Amount</text>
+<text x="408" y="236" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">band</text>
+<rect x="456" y="160" width="84" height="92" rx="10" fill="#eef0f3" stroke="#5b6b7d" stroke-width="2"/>
+<text x="498" y="194" font-size="24" font-weight="800" fill="#5b6b7d" text-anchor="middle">12</text>
+<text x="498" y="220" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Domestic</text>
+<text x="498" y="236" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">first</text>
+<text x="20" y="304" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Protect money taken</text>
+<text x="20" y="324" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">rules 13 and 14</text>
+<rect x="186" y="264" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="228" y="298" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">13</text>
+<text x="228" y="324" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Scheme caps,</text>
+<text x="228" y="340" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">sick accounts</text>
+<rect x="276" y="264" width="84" height="92" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="318" y="298" font-size="24" font-weight="800" fill="#0f766e" text-anchor="middle">14</text>
+<text x="318" y="324" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Stop a wrong</text>
+<text x="318" y="340" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">charge</text>
+<rect x="186" y="365" width="22" height="20" rx="5" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="218" y="380" font-size="14" font-weight="700" fill="#0f766e" text-anchor="start">In the pilot: 8 rules</text>
+<rect x="416" y="365" width="22" height="20" rx="5" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="448" y="380" font-size="14" font-weight="700" fill="#1e40af" text-anchor="start">After parity: 5 rules</text>
+<rect x="646" y="365" width="22" height="20" rx="5" fill="#eef0f3" stroke="#5b6b7d" stroke-width="2"/>
+<text x="678" y="380" font-size="14" font-weight="700" fill="#5b6b7d" text-anchor="start">Later: 1 rule</text>
+<text x="460" y="414" font-size="13" font-weight="400" fill="#5b6b7d" text-anchor="middle">Rule 7 is split: the schedule and the cap are in the pilot, timing by decline reason comes after parity.</text>
+</svg>
+<figcaption>Figure 1. The 14 rules in three rows by job. The colour shows when each rule starts: pilot, after parity or later.</figcaption></figure>
+<div class="now"><b>Read this first</b><ul><li>The 14 rules are business rules for the in-house orchestrator. A routing rule decides which processor account takes a payment.</li><li>No number in this guide is a live result of the new engine.</li><li>Two numbers are replays. A replay runs past orders through the rules on paper. Each replay is labelled <b class="rp">REPLAY</b>.</li><li>This guide has no money values. It shows orders and percentages, by region.</li><li>To drop one payment through the rules yourself, open the interactive figure "The 14 routing rules" (<a href="Figure-The-14-Routing-Rules-30Nov2026.html">Figure-The-14-Routing-Rules-30Nov2026.html</a>) in the same folder.</li></ul></div>
+<h2>Part 1. What a routing rule is</h2>
+<figure class="card">
+<svg viewBox="0 0 920 366" role="img" aria-label="One payment read through the rules: rule 14 guards, rule 1 sets the account type, rule 2 or 4 may pick, otherwise the processor is picked (market's own in the pilot, rule 9 after parity), rule 13 checks limits and health, rule 8 authenticates, the bank answers, and rules 5, 6 and 7 act after a decline." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="366" rx="14" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b8794"/></marker></defs>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">One payment, read through the rules in order</text>
+<rect x="20" y="56" width="162" height="112" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="101.0" y="80" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Rule 14</text>
+<text x="101.0" y="102" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Can it be right?</text>
+<text x="101.0" y="119" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">If not: stopped</text>
+<text x="101.0" y="136" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">before any processor</text>
+<line x1="182" y1="112" x2="198" y2="112" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="200" y="56" width="162" height="112" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="281.0" y="80" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Rule 1</text>
+<text x="281.0" y="102" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Sets the account type:</text>
+<text x="281.0" y="119" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">e-commerce, phone</text>
+<text x="281.0" y="136" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">order or recurring</text>
+<line x1="362" y1="112" x2="378" y2="112" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="380" y="56" width="162" height="112" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="461.0" y="80" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Rule 2</text>
+<text x="461.0" y="102" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">A rebill goes to the</text>
+<text x="461.0" y="119" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">processor that took</text>
+<text x="461.0" y="136" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">the first payment</text>
+<line x1="542" y1="112" x2="558" y2="112" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="560" y="56" width="162" height="112" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="641.0" y="80" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Rule 4</text>
+<text x="641.0" y="102" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">American Express and</text>
+<text x="641.0" y="119" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Maestro go to the one</text>
+<text x="641.0" y="136" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">processor that approves</text>
+<line x1="722" y1="112" x2="738" y2="112" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="740" y="56" width="162" height="112" rx="10" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="821.0" y="80" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">Pick the processor</text>
+<text x="821.0" y="102" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Pilot: the market's own</text>
+<text x="821.0" y="119" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">After parity: rule 9</text>
+<text x="821.0" y="136" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">picks, 3, 10, 11, 12 weigh in</text>
+<line x1="821" y1="168" x2="821" y2="204" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="740" y="206" width="162" height="112" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="821.0" y="230" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Rule 13</text>
+<text x="821.0" y="252" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Under the try limits?</text>
+<text x="821.0" y="269" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Account timing out:</text>
+<text x="821.0" y="286" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">the backup takes it</text>
+<line x1="740" y1="262" x2="724" y2="262" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="560" y="206" width="162" height="112" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="641.0" y="230" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Rule 8</text>
+<text x="641.0" y="252" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Web: authenticate if</text>
+<text x="641.0" y="269" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">needed or it helps.</text>
+<text x="641.0" y="286" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Phone, rebill: never</text>
+<line x1="560" y1="262" x2="544" y2="262" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="380" y="206" width="162" height="112" rx="10" fill="#f4f6f9" stroke="#5b6b7d" stroke-width="2"/>
+<text x="461.0" y="230" font-size="14" font-weight="700" fill="#5b6b7d" text-anchor="middle">The card's bank</text>
+<text x="461.0" y="252" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">answers:</text>
+<text x="461.0" y="269" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">approved or declined</text>
+<line x1="380" y1="262" x2="364" y2="262" stroke="#7b8794" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="20" y="206" width="342" height="112" rx="10" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+<text x="191" y="230" font-size="14" font-weight="700" fill="#a16207" text-anchor="middle">After a decline</text>
+<text x="32" y="254" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Rule 5: one-time order, soft decline: one try on the backup</text>
+<text x="32" y="275" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Rule 6: the bank asks to authenticate: send it again with it</text>
+<text x="32" y="296" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Rule 7: a rebill: retried on the schedule, dead card to the updater</text>
+<text x="460" y="350" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="middle">Teal: in the pilot. Blue: after parity. Rules 8, 10, 11 and 12 are not in the written order of 4 Oct 2026: their places here are the figure's.</text>
+</svg>
+<figcaption>Figure 2. One payment, read through the rules in order. One rule picks the account. Other rules check it, weigh in or stop it.</figcaption></figure>
+<ul>
+ <li>We send card payments to more than one processor. A processor passes the payment to the card's bank.</li>
+ <li>Each processor gives us more than one merchant account: an e-commerce account, a phone-order account and a recurring account.</li>
+ <li>A routing rule picks the processor and the account. Some rules act after the bank answers.</li>
+ <li>The rules read in a fixed order. One rule picks the account. Other rules check the payment, weigh in or stop it.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Order</th><th>Rule</th><th>What it does with the payment</th></tr>
+<tr><td><b>1</b></td><td>Rule 14</td><td>Checks that the payment can be right. If not, it stops the payment before any processor.</td></tr>
+<tr><td><b>2</b></td><td>Rule 1</td><td>Sets the account type: e-commerce for a customer on the web, phone-order for a phone order, recurring for a rebill.</td></tr>
+<tr><td><b>3</b></td><td>Rule 2</td><td>A rebill goes to the processor that took the card's first payment. Rule 2 picks.</td></tr>
+<tr><td><b>4</b></td><td>Rule 4</td><td>American Express and Maestro go to the one processor that approves them. Rule 4 picks.</td></tr>
+<tr><td><b>5</b></td><td>Rules 12, 3, 11, 10, 9</td><td>In the pilot, the market's own processor takes the payment. After parity, rules 12, 3, 11 and 10 weigh in, and rule 9 picks.</td></tr>
+<tr><td><b>6</b></td><td>Rule 13</td><td>Checks the card's try limits. If the chosen account is timing out, the backup takes the payment.</td></tr>
+<tr><td><b>7</b></td><td>Rule 8</td><td>Authenticates a web payment if it is needed or if it lifts approval. Phone orders and rebills are never challenged.</td></tr>
+<tr><td><b>8</b></td><td>The card's bank</td><td>Approves or declines.</td></tr>
+<tr><td><b>9</b></td><td>Rules 5, 6, 7</td><td>After a decline: rule 5 for a one-time order, rule 6 if the bank asks to authenticate, rule 7 for a rebill.</td></tr>
+</table></div>
+<p class="note">The order is the evaluation order of routing rules version 0.1 (4 Oct 2026). Rules 8, 10, 11 and 12 are not in that order. Their places here are the interactive figure's placement.</p>
+<h2>Part 2. Fewer declines: rules 1 to 8</h2>
+<figure class="card">
+<svg viewBox="0 0 920 356" role="img" aria-label="Rule 1: 10,922 of 21,474 card orders (50.9%) were on a different account type than the rule expects, 20 Sep to 5 Oct 2026. United States 82.6%, Canada 86.3%, Europe 9.5%, Asia Pacific 60.9%, Middle East 100%, Latin America 43.4%." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="356" rx="14" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Rule 1: card orders on a different account type than the rule expects</text>
+<text x="20" y="79" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">United States</text>
+<rect x="200" y="64" width="460" height="20" rx="6" fill="#eef0f3"/>
+<rect x="200" y="64" width="380" height="20" rx="6" fill="#1e40af"/>
+<text x="672" y="79" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">4,231 of 5,121 (82.6%)</text>
+<text x="20" y="117" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Canada</text>
+<rect x="200" y="102" width="460" height="20" rx="6" fill="#eef0f3"/>
+<rect x="200" y="102" width="397" height="20" rx="6" fill="#1e40af"/>
+<text x="672" y="117" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">718 of 832 (86.3%)</text>
+<text x="20" y="155" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Europe</text>
+<rect x="200" y="140" width="460" height="20" rx="6" fill="#eef0f3"/>
+<rect x="200" y="140" width="44" height="20" rx="6" fill="#1e40af"/>
+<text x="672" y="155" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">714 of 7,514 (9.5%)</text>
+<text x="20" y="193" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Asia Pacific</text>
+<rect x="200" y="178" width="460" height="20" rx="6" fill="#eef0f3"/>
+<rect x="200" y="178" width="280" height="20" rx="6" fill="#1e40af"/>
+<text x="672" y="193" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">3,935 of 6,461 (60.9%)</text>
+<text x="20" y="231" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Middle East</text>
+<rect x="200" y="216" width="460" height="20" rx="6" fill="#eef0f3"/>
+<rect x="200" y="216" width="460" height="20" rx="6" fill="#1e40af"/>
+<text x="672" y="231" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">1,154 of 1,154 (100%)</text>
+<text x="20" y="269" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Latin America</text>
+<rect x="200" y="254" width="460" height="20" rx="6" fill="#eef0f3"/>
+<rect x="200" y="254" width="199" height="20" rx="6" fill="#1e40af"/>
+<text x="672" y="269" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">170 of 392 (43.4%)</text>
+<text x="20" y="307" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">All</text>
+<rect x="200" y="292" width="460" height="20" rx="6" fill="#eef0f3"/>
+<rect x="200" y="292" width="234" height="20" rx="6" fill="#1f2937"/>
+<text x="672" y="307" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">10,922 of 21,474 (50.9%)</text>
+<text x="20" y="340" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">Card orders, 20 Sep to 5 Oct 2026, on the one processor whose account code shows the account type.</text>
+</svg>
+<figcaption>Figure 3. Rule 1 by region: card orders on a different account type than the rule expects, 20 Sep to 5 Oct 2026.</figcaption></figure>
+<p>Eight rules turn a decline into an approval, or stop a decline before it happens.</p>
+<div class="tw"><table>
+<tr><th>Rule</th><th>What the rule does</th><th>What our data shows</th><th>Starts</th></tr>
+<tr><td><b>1. Right account for the channel</b></td><td>The account follows who started the payment. Web goes to e-commerce, a phone order to phone-order, a rebill to recurring.</td><td>10,922 of 21,474 card orders (50.9%) were on a different account type than this rule expects, 20 Sep to 5 Oct 2026.</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+<tr><td><b>2. Rebills follow the first payment</b></td><td>A rebill goes to the processor that took the card's first payment and holds its network reference.</td><td>32,211 rebills from 20 Sep to 5 Oct 2026 that this rule routes. The 9 Oct 2026 rules page states that today they are routed by market.</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+<tr><td><b>3. State and card-range routing</b></td><td>Where one processor approves a slice clearly better, with at least 50 decisions on each, the slice goes to it. A thin slice falls back to the market rule.</td><td><b class="rp">REPLAY</b> on January to April 2026 orders, not a live result. United States 305,193 of 383,288 approved (79.62%), replayed 81.89%. Europe 30,167 of 44,425 (67.91%), replayed 73.17%. Canada 17,773 of 23,083 (77.00%), replayed 79.03%.</td><td><span class="tag" style="background:#1e40af">After parity</span></td></tr>
+<tr><td><b>4. Brand rules</b></td><td>American Express and Maestro each go to the one processor that approves them, in the markets the brand rules name.</td><td>Maestro: 0 of 57 tries approved on two United States and Canada processors that the rule does not name, Jan to Apr 2026. American Express counts by processor: <b class="ne">NOT ESTABLISHED</b>.</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+<tr><td><b>5. Second try on soft declines</b></td><td>A soft decline on a customer's one-time order gets one try on the backup. Never on a hard decline, a dead card, a rebill or a timeout.</td><td>The second try as measured 24 Sep to 9 Oct 2026, one-time card orders: 62 of 889 approved by the backup (7.0%). 772 of 889 declined again (86.8%). 55 outcome not found.</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+<tr><td><b>6. Authenticate when the bank asks</b></td><td>An answer of "authentication required" is not a decline. The same payment goes again with authentication, on the same account.</td><td>Visa answer code 65 is Visa's "authentication required". Mastercard words the same answer "Authentication Requested".</td><td><span class="tag" style="background:#1e40af">After parity</span></td></tr>
+<tr><td><b>7. Retry rebills at the right time</b></td><td>A declined rebill is retried on a schedule only while it can still succeed. A dead card goes to the card updater, never to the schedule.</td><td>Dead subscriptions: 1,593 of 43,928 rebills approved (3.6%). Live subscriptions: 298,868 of 373,761 (80.0%). 12 months, all markets, study of 14 Jun 2026.</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+<tr><td><b>8. Authenticate only when it helps</b></td><td>Web payments are authenticated where it is required or where it lifts approval. Phone orders and rebills are never challenged.</td><td>About 3,000 chargebacks a year, from the 2026 request-for-proposal scenarios (no date range given). Authentication moves the cost of a fraud chargeback to the card's bank.</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+</table></div>
+<h3>The numbers behind rules 1, 2, 3 and 5, by region</h3>
+<ul>
+ <li>Rule 1, card orders on a different account type: United States 4,231 of 5,121 (82.6%). Canada 718 of 832 (86.3%). Europe 714 of 7,514 (9.5%).</li>
+ <li>Rule 1, continued: Asia Pacific 3,935 of 6,461 (60.9%). Middle East 1,154 of 1,154 (100%). Latin America 170 of 392 (43.4%).</li>
+ <li>Rule 1 counts card orders on the one processor whose account code shows the account type. Card-testing tries (13,986) and wallet charges (7,687) are left out.</li>
+ <li>Rule 1 counts every staff-portal order as a phone order, because the record does not say whether it was a phone call.</li>
+ <li>Rule 2, rebills it routes: United States 21,638. Canada 4,505. Europe 3,216. Asia Pacific 2,558. Latin America 289. Middle East 5.</li>
+ <li>Rule 3: 375 card ranges were seen on two or more processors, with a 21-point average approval spread. The largest spread was 76 points.</li>
+ <li>Rule 5, the second try as measured 24 Sep to 9 Oct 2026. United States: 50 of 719 approved (7.0%), 628 of 719 declined again (87.3%). Canada 12 of 170 approved (7.1%), 144 of 170 declined again (84.7%).</li>
+</ul>
+<div class="warn"><b>Rule 3's replay is not rule 3 as written</b><ul><li>The replay compares card ranges with at least 5 payments per processor. Rule 3 asks for at least 50 decisions per slice.</li><li>The replay has no ship-to state.</li><li>The source says the replayed lift combines card-range approval, processor performance and decline patterns.</li><li>The replay covers 450,796 card payments from 7 processor exports, United States, Europe and Canada, January to April 2026.</li></ul></div>
+<div class="now"><b>Rule 7 today: the retry rules for United States and Canada rebills, 30 November 2026</b><ul><li>Retry 1 is on day 4: 72 hours after the decline, since 4 Nov 2026.</li><li>Retry 2 is on day 8, only if retry 1 is declined: 96 hours after retry 1, since 23 Nov 2026.</li><li>Nothing is charged after day 14.</li><li>Do Not Honor gets one retry only. So does the United States wording "Pick up card - SF".</li><li>The Canada wording "Generic Decline" or "Decline" gets one retry, no earlier than 7 days after the decline.</li><li>One retry at 72 hours, rebills declined 4 to 20 Nov 2026: United States 277 of 2,600 approved (10.7%). Canada 88 of 446 (19.7%).</li><li>After parity, the wait also follows the decline reason. For example, insufficient funds waits for payday.</li></ul></div>
+<div class="now"><b>Rule 6 on rebills</b><ul><li>Rule 6 acts on web orders in this guide and in the figure.</li><li>For rebills: the 4 Sep 2026 release sent European rebills as merchant-initiated, that is, started by us with no customer present.</li><li>No Visa 65 was seen on those rebills after it, measured 7 to 11 Sep 2026.</li><li>A lasting fix needs a valid chaining reference from an authenticated first payment. Banks find a reference that is present but not valid only later.</li><li>Whether the references sent since 4 Sep 2026 are valid: <b class="ne">NOT ESTABLISHED</b>. Proposed owner: Payment Operations, owner of the routing rule set, to accept or reassign.</li></ul></div>
+<h2>Part 3. Cheaper processing: rules 9 to 12</h2>
+<figure class="card">
+<svg viewBox="0 0 920 414" role="img" aria-label="Rule 9 illustration: four accounts can take a slice of payments. The cheapest is below the approval floor (market median minus 5 points) and is never picked; the cheapest account above the floor is picked. No measured numbers." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="414" rx="14" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Rule 9: the cheapest account that clears the approval floor</text>
+<text x="20" y="56" font-size="13" font-weight="400" fill="#5b6b7d" text-anchor="start">Illustration: no measured numbers. One slice of payments, four accounts that can take it.</text>
+<rect x="40" y="140" width="72" height="190" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="76" y="352" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">Account A</text>
+<text x="76" y="370" font-size="11.5" font-weight="400" fill="#5b6b7d" text-anchor="middle">cost: second lowest</text>
+<text x="76" y="132" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">PICKED</text>
+<rect x="158" y="100" width="72" height="230" rx="8" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+<text x="194" y="352" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">Account B</text>
+<text x="194" y="370" font-size="11.5" font-weight="400" fill="#5b6b7d" text-anchor="middle">cost: highest</text>
+<rect x="276" y="250" width="72" height="80" rx="8" fill="#fdeeee" stroke="#b91c1c" stroke-width="2"/>
+<text x="312" y="352" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">Account C</text>
+<text x="312" y="370" font-size="11.5" font-weight="400" fill="#5b6b7d" text-anchor="middle">cost: lowest</text>
+<text x="312" y="242" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle">NEVER</text>
+<rect x="394" y="120" width="72" height="210" rx="8" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+<text x="430" y="352" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">Account D</text>
+<text x="430" y="370" font-size="11.5" font-weight="400" fill="#5b6b7d" text-anchor="middle">cost: third lowest</text>
+<line x1="30" y1="200" x2="478" y2="200" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="486" y="194" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">Floor: market median</text>
+<text x="486" y="210" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">approval minus 5 points</text>
+<text x="20" y="395" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Bar height: approval on this slice. Account C is cheapest but below the floor, so A is picked.</text>
+<rect x="636" y="76" width="266" height="300" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+<text x="769" y="102" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">What a slice is made of</text>
+<text x="652" y="134" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Market and account type (rule 1)</text>
+<text x="652" y="162" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Card range, ship-to state (rule 3)</text>
+<text x="652" y="190" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Amount band (rule 11)</text>
+<text x="652" y="218" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Merchant category (rule 10)</text>
+<text x="652" y="246" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Domestic scheme or debit</text>
+<text x="652" y="274" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">network (rule 12, later)</text>
+<text x="652" y="318" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Rules 3, 10, 11 and 12 weigh in.</text>
+<text x="652" y="340" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Rule 9 picks. All after parity,</text>
+<text x="652" y="362" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">rule 12 later.</text>
+</svg>
+<figcaption>Figure 4. Rule 9 picks the cheapest account that clears the approval floor. Illustration only, no measured numbers.</figcaption></figure>
+<p>Four rules lower the cost of a payment that the bank approves anyway. All four start after parity or later.</p>
+<div class="tw"><table>
+<tr><th>Rule</th><th>What the rule does</th><th>What our data shows</th><th>Starts</th></tr>
+<tr><td><b>9. Cheapest processor, approval as the floor</b></td><td>Among the accounts that can take the payment, pick the cheapest for the slice. Never pick one whose approval on the slice is below the floor: the market median minus five points.</td><td>No rate is shown. The cost comparison is a share of a dollar amount, so it cannot carry an order count. It stays in the cost workbook.</td><td><span class="tag" style="background:#1e40af">After parity</span></td></tr>
+<tr><td><b>10. Merchant category fits the payment</b></td><td>A rebill goes to an account registered as a subscription merchant. A one-off order goes to a retail account.</td><td>Subscription-merchant code: 15,417 of 17,601 approved (87.6%), one United States processor, Jan to Apr 2026.</td><td><span class="tag" style="background:#1e40af">After parity</span></td></tr>
+<tr><td><b>11. Best processor by amount band</b></td><td>The cheapest-processor rule also reads the amount band, because the best processor changes with the order size.</td><td>In every market studied (United States, Europe, Canada) the best processor changes at least once across six amount bands, January to April 2026.</td><td><span class="tag" style="background:#1e40af">After parity</span></td></tr>
+<tr><td><b>12. Domestic first</b></td><td>A card with a domestic scheme runs on it. A market with a domestic acquirer uses it. United States debit runs over the cheapest debit network.</td><td>Not measured. The saving needs the network agreements and the fee tables first.</td><td><span class="tag" style="background:#5b6b7d">Later</span></td></tr>
+</table></div>
+<ul>
+ <li>Rule 11 as written names five amount bands: under 150, 150 to 300, 300 to 500, 500 to 1,000, and above. The study used six bands.</li>
+ <li>The rule 11 study counted 448,178 card payments that were approved or declined, January to April 2026. A processor counts in a band only with at least 25 payments there.</li>
+ <li>How rule 12 and rule 9 share the choice for a United States debit card: <b class="ne">NOT ESTABLISHED</b>. Rule 12 has no design yet. Proposed owner: Payment Operations, owner of the routing rule set, to accept or reassign.</li>
+</ul>
+<h2>Part 4. Protect money already taken: rules 13 and 14</h2>
+<figure class="card">
+<svg viewBox="0 0 920 396" role="img" aria-label="Rule 14 refuses a payment before any processor if the currency is wrong, the order is already charged, or a rebill has no network reference. Rule 13 keeps tries under the scheme limits (Visa 15 per card per 30 days, Mastercard 10 a day and 35 per 30 days) and moves payments off an account that is timing out." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="396" rx="14" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Rules 13 and 14: stop a try that costs more than it can win</text>
+<rect x="20" y="54" width="430" height="300" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+<text x="235" y="82" font-size="15" font-weight="700" fill="#b91c1c" text-anchor="middle">Rule 14: before any processor is called</text>
+<rect x="40" y="110" width="390" height="40" rx="8" fill="#ffffff" stroke="#e8a0a0"/>
+<text x="56" y="136" font-size="13.5" font-weight="600" fill="#1f2937" text-anchor="start">1. Is the currency right for the market?</text>
+<rect x="40" y="162" width="390" height="40" rx="8" fill="#ffffff" stroke="#e8a0a0"/>
+<text x="56" y="188" font-size="13.5" font-weight="600" fill="#1f2937" text-anchor="start">2. Is the order not yet charged?</text>
+<rect x="40" y="214" width="390" height="40" rx="8" fill="#ffffff" stroke="#e8a0a0"/>
+<text x="56" y="240" font-size="13.5" font-weight="600" fill="#1f2937" text-anchor="start">3. Does a rebill carry its network reference?</text>
+<text x="235" y="286" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="middle">Any answer no: the payment is refused.</text>
+<text x="235" y="308" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">No processor is called. A rebill with no reference:</text>
+<text x="235" y="326" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">the customer is asked to pay once more.</text>
+<rect x="470" y="54" width="430" height="300" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+<text x="685" y="82" font-size="15" font-weight="700" fill="#0f766e" text-anchor="middle">Rule 13: scheme caps and sick accounts</text>
+<text x="490" y="116" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Tries per card that the card schemes allow:</text>
+<rect x="490" y="128" width="390" height="34" rx="8" fill="#ffffff" stroke="#3fb3a2"/>
+<text x="506" y="151" font-size="13.5" font-weight="600" fill="#1f2937" text-anchor="start">Visa: 15 per card per 30 days</text>
+<rect x="490" y="170" width="390" height="34" rx="8" fill="#ffffff" stroke="#3fb3a2"/>
+<text x="506" y="193" font-size="13.5" font-weight="600" fill="#1f2937" text-anchor="start">Mastercard: 10 a day and 35 per 30 days</text>
+<text x="490" y="226" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Tries above that are fined, so no try is sent.</text>
+<text x="490" y="262" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">An account that is timing out leaves the list</text>
+<text x="490" y="282" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">for a while. The backup takes its payments.</text>
+<text x="490" y="316" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">A rebill stays where its reference is. American</text>
+<text x="490" y="334" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">Express and Maestro: no backup named yet.</text>
+<text x="460" y="380" font-size="13" font-weight="400" fill="#5b6b7d" text-anchor="middle">Both rules are in the pilot.</text>
+</svg>
+<figcaption>Figure 5. Rule 14 stops a charge that cannot be right. Rule 13 keeps every card under the schemes' try limits and skips a sick account.</figcaption></figure>
+<p>Two rules stop money we already took from leaking out again as refunds, chargebacks and fines. Both are in the pilot.</p>
+<div class="tw"><table>
+<tr><th>Rule</th><th>What the rule does</th><th>What our data shows</th><th>Starts</th></tr>
+<tr><td><b>13. Scheme caps and sick accounts</b></td><td>No card is sent more times than the card schemes allow. An account that is timing out leaves the list for a while, and the backup takes its payments.</td><td>Visa allows 15 tries per card per 30 days. Mastercard allows 10 a day and 35 per 30 days. Tries above that are fined.</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+<tr><td><b>14. Stop a charge that cannot be right</b></td><td>Some payments are refused before any processor is called. That is a payment whose currency is wrong for the market, whose order is already charged, or whose rebill has no network reference.</td><td>6,746 order numbers collided across merchant accounts in one 24-day window recorded in the field-mapping library (dates not given).</td><td><span class="tag" style="background:#0f766e">Pilot</span></td></tr>
+</table></div>
+<ul>
+ <li>Rule 13 example, Canada, 24 Sep to 9 Oct 2026: 28 second tries on 28 order numbers with one market, province and amount.</li>
+ <li>Each of the 28 was a decline on the first processor. 23 of 28 were declined again on the backup (82.1%).</li>
+ <li>Whether the 28 order numbers are one customer: <b class="ne">NOT ESTABLISHED</b>. Proposed owner: Payment Operations, owner of the routing rule set, to accept or reassign.</li>
+ <li>Rule 14 and a rebill with no network reference: the customer is asked to pay once more. The rebill is never sent as a disguised first payment.</li>
+</ul>
+<h2>Part 5. Which rules come first: pilot, after parity, later</h2>
+<figure class="card">
+<svg viewBox="0 0 920 388" role="img" aria-label="Pilot: rules 1, 2, 4, 5, 7, 8, 13, 14. Then the parity gate: shadow for ten days agreeing with 99 of every 100 live decisions, then a live share of 5, 25, 50 and all payments. After parity: rules 3, 6, 9, 10, 11 and rule 7's timing by reason. Later: rule 12." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="388" rx="14" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Which rules come first</text>
+<rect x="20" y="54" width="250" height="290" rx="12" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+<text x="145.0" y="80" font-size="15" font-weight="700" fill="#0f766e" text-anchor="middle">In the pilot: 8 rules</text>
+<text x="34" y="110" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">1 Right account for the channel</text>
+<text x="34" y="138" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">2 Rebills follow the first payment</text>
+<text x="34" y="166" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">4 Brand rules</text>
+<text x="34" y="194" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">5 Second try on soft declines</text>
+<text x="34" y="222" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">7 Retry rebills (schedule, cap)</text>
+<text x="34" y="250" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">8 Authenticate when it helps</text>
+<text x="34" y="278" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">13 Scheme caps, sick accounts</text>
+<text x="34" y="306" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">14 Stop a wrong charge</text>
+<rect x="430" y="54" width="270" height="290" rx="12" fill="#eaf0fd" stroke="#1e40af" stroke-width="2"/>
+<text x="565.0" y="80" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">After parity: 5 rules</text>
+<text x="444" y="110" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">3 State and card-range routing</text>
+<text x="444" y="138" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">6 Authenticate when the bank asks</text>
+<text x="444" y="166" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">9 Cheapest, approval as the floor</text>
+<text x="444" y="194" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">10 Merchant category</text>
+<text x="444" y="222" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">11 Best processor by amount band</text>
+<text x="444" y="250" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">(and rule 7's timing by reason)</text>
+<rect x="720" y="54" width="180" height="290" rx="12" fill="#eef0f3" stroke="#5b6b7d" stroke-width="2"/>
+<text x="810.0" y="80" font-size="15" font-weight="700" fill="#5b6b7d" text-anchor="middle">Later: 1 rule</text>
+<text x="734" y="110" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">12 Domestic first</text>
+<text x="734" y="138" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">needs the network</text>
+<text x="734" y="166" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">agreements and</text>
+<text x="734" y="194" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">the fee tables</text>
+<rect x="284" y="54" width="132" height="290" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+<text x="350" y="80" font-size="15" font-weight="700" fill="#a16207" text-anchor="middle">Parity gate</text>
+<text x="350" y="101" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle"></text>
+<text x="350" y="122" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">1. Shadow:</text>
+<text x="350" y="143" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">decides, sends</text>
+<text x="350" y="164" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">nothing, agrees</text>
+<text x="350" y="185" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">with 99 of every</text>
+<text x="350" y="206" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">100 live decisions</text>
+<text x="350" y="227" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">for ten days</text>
+<text x="350" y="248" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle"></text>
+<text x="350" y="269" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">2. Live share:</text>
+<text x="350" y="290" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">5 in 100, then</text>
+<text x="350" y="311" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">25, 50, then all</text>
+<text x="460" y="372" font-size="13" font-weight="400" fill="#5b6b7d" text-anchor="middle">The rules that move payments between processors start after the gate, so every point of lift has one cause.</text>
+</svg>
+<figcaption>Figure 6. Eight rules in the pilot, then the parity gate, then five rules after parity, then one rule later.</figcaption></figure>
+<ul>
+ <li><b>Pilot, 8 rules:</b> 1, 2, 4, 5, 7, 8, 13 and 14. They put each payment on the right account and stop bad tries.</li>
+ <li><b>The parity gate:</b> before any rule moves payments between processors, the new engine proves that it makes the same decisions as today.</li>
+ <li>First in shadow: the engine decides, sends nothing, and must agree with 99 of every 100 live decisions for ten days.</li>
+ <li>Then on a live share: 5 in 100 payments, then 25, then 50, then all, with today's routing unchanged. Approval and cost must stay the same.</li>
+ <li><b>After parity, 5 rules:</b> 3, 6, 9, 10 and 11. They move payments between processors.</li>
+ <li>Each one is switched on after the gate and measured against it, so every point of lift has one cause.</li>
+ <li><b>Rule 7 is split:</b> the schedule and the cap are in the pilot. The wait that follows the decline reason comes after parity.</li>
+ <li><b>Later, 1 rule:</b> rule 12. It needs the network agreements and the fee tables.</li>
+</ul>
+<h2>Part 6. What the rules gained when replayed on real orders</h2>
+<figure class="card">
+<svg viewBox="0 0 920 516" role="img" aria-label="Replay on 1 to 27 October 2026 orders, not a live result: approved 77,411 of 91,927 today (84.2%), 77,513 measured on both sides (84.3%) and 81,918 with assumed rates (89.1%). United States 84.0%, 84.1%, 90.5%. Canada 84.1%, 84.5%, 86.4%. Europe 81.4%, 81.4%, 84.3%. Japan 95.2%, 95.2%, 95.6%. Middle East 93.7%, 93.7%, 94.2%. Other markets 71.7%, 71.7%, 75.2%." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="516" rx="14" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">REPLAY, not a live result: approved orders, 1 to 27 Oct 2026</text>
+<rect x="200" y="48" width="14" height="12" rx="3" fill="#9fb0c3"/>
+<text x="220" y="59" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start">Today</text>
+<rect x="282" y="48" width="14" height="12" rx="3" fill="#1e40af"/>
+<text x="302" y="59" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start">Measured on both sides</text>
+<rect x="468" y="48" width="14" height="12" rx="3" fill="#a16207"/>
+<text x="488" y="59" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start">With assumed rates (89.1% is the middle level)</text>
+<text x="20" y="102" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">United States</text>
+<rect x="200" y="76" width="336" height="12" rx="4" fill="#9fb0c3"/>
+<rect x="200" y="92" width="336" height="12" rx="4" fill="#1e40af"/>
+<rect x="200" y="108" width="362" height="12" rx="4" fill="#a16207"/>
+<text x="612" y="86" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Today 48,751 of 58,033 (84.0%)</text>
+<text x="612" y="102" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="start">Measured 48,803 of 58,033 (84.1%)</text>
+<text x="612" y="118" font-size="11.5" font-weight="700" fill="#a16207" text-anchor="start">Assumed rates 52,521 of 58,033 (90.5%)</text>
+<text x="20" y="158" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Canada</text>
+<rect x="200" y="132" width="337" height="12" rx="4" fill="#9fb0c3"/>
+<rect x="200" y="148" width="338" height="12" rx="4" fill="#1e40af"/>
+<rect x="200" y="164" width="346" height="12" rx="4" fill="#a16207"/>
+<text x="612" y="142" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Today 11,366 of 13,510 (84.1%)</text>
+<text x="612" y="158" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="start">Measured 11,416 of 13,510 (84.5%)</text>
+<text x="612" y="174" font-size="11.5" font-weight="700" fill="#a16207" text-anchor="start">Assumed rates 11,676 of 13,510 (86.4%)</text>
+<text x="20" y="214" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Europe</text>
+<rect x="200" y="188" width="326" height="12" rx="4" fill="#9fb0c3"/>
+<rect x="200" y="204" width="326" height="12" rx="4" fill="#1e40af"/>
+<rect x="200" y="220" width="337" height="12" rx="4" fill="#a16207"/>
+<text x="612" y="198" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Today 8,234 of 10,117 (81.4%)</text>
+<text x="612" y="214" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="start">Measured 8,234 of 10,117 (81.4%)</text>
+<text x="612" y="230" font-size="11.5" font-weight="700" fill="#a16207" text-anchor="start">Assumed rates 8,529 of 10,117 (84.3%)</text>
+<text x="20" y="270" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Japan</text>
+<rect x="200" y="244" width="381" height="12" rx="4" fill="#9fb0c3"/>
+<rect x="200" y="260" width="381" height="12" rx="4" fill="#1e40af"/>
+<rect x="200" y="276" width="382" height="12" rx="4" fill="#a16207"/>
+<text x="612" y="254" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Today 5,962 of 6,260 (95.2%)</text>
+<text x="612" y="270" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="start">Measured 5,962 of 6,260 (95.2%)</text>
+<text x="612" y="286" font-size="11.5" font-weight="700" fill="#a16207" text-anchor="start">Assumed rates 5,985 of 6,260 (95.6%)</text>
+<text x="20" y="326" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Middle East</text>
+<rect x="200" y="300" width="375" height="12" rx="4" fill="#9fb0c3"/>
+<rect x="200" y="316" width="375" height="12" rx="4" fill="#1e40af"/>
+<rect x="200" y="332" width="377" height="12" rx="4" fill="#a16207"/>
+<text x="612" y="310" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Today 957 of 1,021 (93.7%)</text>
+<text x="612" y="326" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="start">Measured 957 of 1,021 (93.7%)</text>
+<text x="612" y="342" font-size="11.5" font-weight="700" fill="#a16207" text-anchor="start">Assumed rates 962 of 1,021 (94.2%)</text>
+<text x="20" y="382" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">Other markets</text>
+<rect x="200" y="356" width="287" height="12" rx="4" fill="#9fb0c3"/>
+<rect x="200" y="372" width="287" height="12" rx="4" fill="#1e40af"/>
+<rect x="200" y="388" width="301" height="12" rx="4" fill="#a16207"/>
+<text x="612" y="366" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Today 2,141 of 2,986 (71.7%)</text>
+<text x="612" y="382" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="start">Measured 2,141 of 2,986 (71.7%)</text>
+<text x="612" y="398" font-size="11.5" font-weight="700" fill="#a16207" text-anchor="start">Assumed rates 2,245 of 2,986 (75.2%)</text>
+<text x="20" y="438" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">All</text>
+<rect x="200" y="412" width="337" height="12" rx="4" fill="#9fb0c3"/>
+<rect x="200" y="428" width="337" height="12" rx="4" fill="#1e40af"/>
+<rect x="200" y="444" width="356" height="12" rx="4" fill="#a16207"/>
+<text x="612" y="422" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">Today 77,411 of 91,927 (84.2%)</text>
+<text x="612" y="438" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="start">Measured 77,513 of 91,927 (84.3%)</text>
+<text x="612" y="454" font-size="11.5" font-weight="700" fill="#a16207" text-anchor="start">Assumed rates 81,918 of 91,927 (89.1%)</text>
+<text x="20" y="482" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">Card orders, each counted once however many tries it took. The extra orders are worked out from rates, rounded to whole orders.</text>
+<text x="20" y="500" font-size="12" font-weight="400" fill="#5b6b7d" text-anchor="start">The new engine did not route these orders. 42 orders in one currency with no exchange rate are left out. Korea is not covered.</text>
+</svg>
+<figcaption>Figure 7. <b class="rp">REPLAY</b> on 1 to 27 October 2026 orders, not a live result: approved orders today, measured on both sides, and with assumed rates, by region.</figcaption></figure>
+<div class="gold"><b><b class="rp">REPLAY</b>, not a live result</b><ul><li>The rules were run on paper over our card orders of 1 to 27 October 2026. The new engine did not route these orders.</li><li>Each order counts once, however many tries it took. The orders are in every currency with an exchange rate on file.</li><li>42 orders in one currency with no exchange rate are left out. Korea is not covered.</li><li>The replay works out the extra orders from rates on each slice. The counts are rounded to whole orders.</li></ul></div>
+<div class="warn"><b>Read these facts with the 89.1%</b><ul><li>The replay has three levels. 89.1% is the middle level. It uses the assumed rates in the second table below.</li><li>The level measured on both sides adds 102 orders: 77,513 of 91,927 approved (84.3%).</li><li>Rule 5 gives 2,583 of the 4,507 more orders (57.3%). It assumes that one in two soft declines approve on the second processor.</li><li>The second try as measured 24 Sep to 9 Oct 2026 approved 62 of 889 (7.0%).</li><li>The replay counts rule 5 on soft declines in the United States and Canada from every channel, rebills and phone orders included. Rule 5 covers one-time orders only.</li><li>The replay's rule 7 pool counts insufficient-funds declines on every channel, one-time web orders included. Rule 7 covers rebills only.</li><li>Without rule 5, the replay gives 79,335 of 91,927 approved (86.3%). This is worked out here from the replay's own split.</li><li>Proposed action: set rule 5's replay rate from the measured second try, and match the rule 5 and rule 7 pools to the rules' wording. Proposed owner: Payment Operations, owner of the routing rule set, to accept or reassign.</li></ul></div>
+<div class="tw"><table>
+<tr><th>Region</th><th>Approved today</th><th>Measured on both sides</th><th>With assumed rates</th><th>More orders, assumed rates</th></tr>
+<tr><td><b>United States</b></td><td>48,751 of 58,033 (84.0%)</td><td>48,803 of 58,033 (84.1%)</td><td>52,521 of 58,033 (90.5%)</td><td>3,770</td></tr>
+<tr><td><b>Canada</b></td><td>11,366 of 13,510 (84.1%)</td><td>11,416 of 13,510 (84.5%)</td><td>11,676 of 13,510 (86.4%)</td><td>310</td></tr>
+<tr><td><b>Europe</b></td><td>8,234 of 10,117 (81.4%)</td><td>8,234 of 10,117 (81.4%)</td><td>8,529 of 10,117 (84.3%)</td><td>295</td></tr>
+<tr><td><b>Japan</b></td><td>5,962 of 6,260 (95.2%)</td><td>5,962 of 6,260 (95.2%)</td><td>5,985 of 6,260 (95.6%)</td><td>23</td></tr>
+<tr><td><b>Middle East</b></td><td>957 of 1,021 (93.7%)</td><td>957 of 1,021 (93.7%)</td><td>962 of 1,021 (94.2%)</td><td>5</td></tr>
+<tr><td><b>Other markets</b></td><td>2,141 of 2,986 (71.7%)</td><td>2,141 of 2,986 (71.7%)</td><td>2,245 of 2,986 (75.2%)</td><td>104</td></tr>
+<tr><td><b>All</b></td><td>77,411 of 91,927 (84.2%)</td><td>77,513 of 91,927 (84.3%)</td><td>81,918 of 91,927 (89.1%)</td><td>4,507</td></tr>
+</table></div>
+<div class="now"><b>A newer run covers all of October</b><ul><li>The run behind these numbers is the run of 1 Nov 2026, over 1 to 27 October. A full-October run of 11 Nov 2026 has replaced it.</li><li>Full October, on the same basis (50 orders with no exchange rate left out): today 88,974 of 106,087 approved (83.9%).</li><li>Full October, measured on both sides: 89,217 of 106,087 (84.1%). With assumed rates: 93,634 of 106,087 (88.3%).</li><li>This guide keeps the 27-day run because the readiness impact page publishes it.</li></ul></div>
+<h3>Where the 4,507 more orders come from</h3>
+<figure class="card">
+<svg viewBox="0 0 920 418" role="img" aria-label="Where the 4,507 replayed orders come from: rule 5 2,583 (an input of one in two; measured second try 62 of 889, 7.0%), rule 3 1,077, card updater and network tokens 402, rule 7 347, rule 6 71, rule 13 27." font-family="Segoe UI,Arial,sans-serif">
+ <rect x="0" y="0" width="920" height="418" rx="14" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">REPLAY: where the 4,507 more orders at assumed rates come from</text>
+<rect x="20.0" y="54" width="504.3" height="40" fill="#c2410c"/>
+<text x="272.1677390725538" y="80" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2,583</text>
+<rect x="524.3" y="54" width="210.3" height="40" fill="#1e40af"/>
+<text x="629.4785888617705" y="80" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1,077</text>
+<rect x="734.6" y="54" width="78.5" height="40" fill="#6b7280"/>
+<text x="773.8673175061016" y="80" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">402</text>
+<rect x="813.1" y="54" width="67.8" height="40" fill="#0f766e"/>
+<text x="846.9891280230753" y="80" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">347</text>
+<rect x="880.9" y="54" width="13.9" height="40" fill="#7c3aed"/>
+<rect x="894.7" y="54" width="5.3" height="40" fill="#0e7490"/>
+<rect x="20" y="114" width="16" height="16" rx="3" fill="#c2410c"/>
+<text x="46" y="128" font-size="13.5" font-weight="700" fill="#1f2937" text-anchor="start">Rule 5, second try: 2,583 of 4,507 (57.3%)</text>
+<text x="46" y="146" font-size="12.5" font-weight="400" fill="#5b6b7d" text-anchor="start">Assumes 1 in 2 approve. Measured second try: 62 of 889 (7.0%). Pool includes rebills and phone orders: rule 5 covers one-time orders only.</text>
+<rect x="20" y="154" width="16" height="16" rx="3" fill="#1e40af"/>
+<text x="46" y="168" font-size="13.5" font-weight="700" fill="#1f2937" text-anchor="start">Rule 3, state and card range: 1,077 of 4,507 (23.9%)</text>
+<text x="46" y="186" font-size="12.5" font-weight="400" fill="#5b6b7d" text-anchor="start">Our own approval by card range. 102 measured on both sides.</text>
+<rect x="20" y="194" width="16" height="16" rx="3" fill="#6b7280"/>
+<text x="46" y="208" font-size="13.5" font-weight="700" fill="#1f2937" text-anchor="start">Card updater and network tokens: 402 of 4,507 (8.9%)</text>
+<text x="46" y="226" font-size="12.5" font-weight="400" fill="#5b6b7d" text-anchor="start">Input rates. Linked to no single rule.</text>
+<rect x="20" y="234" width="16" height="16" rx="3" fill="#0f766e"/>
+<text x="46" y="248" font-size="13.5" font-weight="700" fill="#1f2937" text-anchor="start">Rule 7, retry rebills: 347 of 4,507 (7.7%)</text>
+<text x="46" y="266" font-size="12.5" font-weight="400" fill="#5b6b7d" text-anchor="start">Pool counts insufficient-funds declines on every channel, one-time web orders included. Rule 7 covers rebills only.</text>
+<rect x="20" y="274" width="16" height="16" rx="3" fill="#7c3aed"/>
+<text x="46" y="288" font-size="13.5" font-weight="700" fill="#1f2937" text-anchor="start">Rule 6, authenticate when asked: 71 of 4,507 (1.6%)</text>
+<text x="46" y="306" font-size="12.5" font-weight="400" fill="#5b6b7d" text-anchor="start">An input of three in four.</text>
+<rect x="20" y="314" width="16" height="16" rx="3" fill="#0e7490"/>
+<text x="46" y="328" font-size="13.5" font-weight="700" fill="#1f2937" text-anchor="start">Rule 13, sick accounts: 27 of 4,507 (0.6%)</text>
+<text x="46" y="346" font-size="12.5" font-weight="400" fill="#5b6b7d" text-anchor="start">An input of four in five.</text>
+<text x="20" y="380" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start">Rules 1, 2, 4, 8, 10, 11 and 14 add no approved orders to this replay. Rules 9 and 12 are about cost.</text>
+<text x="20" y="400" font-size="12.5" font-weight="700" fill="#c2410c" text-anchor="start">Without rule 5 the replay gives 79,335 of 91,927 approved (86.3%), worked out here from the replay's own split.</text>
+</svg>
+<figcaption>Figure 8. <b class="rp">REPLAY</b>: the 4,507 more orders at assumed rates, split by the rule that adds them, with what each part rests on.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Part of the replay</th><th>More orders</th><th>What it rests on</th></tr>
+<tr><td><b>Rule 5, second try on soft declines</b></td><td>2,583 of 4,507 (57.3%)</td><td>An assumed rate: one in two soft declines approve on the second processor. The second try as measured 24 Sep to 9 Oct 2026: 62 of 889 (7.0%). The pool includes rebills and phone orders. Rule 5 covers one-time orders only.</td></tr>
+<tr><td><b>Rule 3, state and card-range routing</b></td><td>1,077 of 4,507 (23.9%)</td><td>Approval by card range on our own orders. 102 of the 1,077 are measured on both processors on the same card range.</td></tr>
+<tr><td><b>Card updater and network tokens</b></td><td>402 of 4,507 (8.9%)</td><td>Input rates for expired and replaced cards. The replay links it to no single rule. Rule 7 sends a dead card to the card updater.</td></tr>
+<tr><td><b>Rule 7, retry rebills at the right time</b></td><td>347 of 4,507 (7.7%)</td><td>A recovery rate from an earlier retry replay. The replay's pool counts insufficient-funds declines on every channel, one-time web orders included. Rule 7 covers rebills only.</td></tr>
+<tr><td><b>Rule 6, authenticate when the bank asks</b></td><td>71 of 4,507 (1.6%)</td><td>An input: three in four recover.</td></tr>
+<tr><td><b>Rule 13, skip a sick account</b></td><td>27 of 4,507 (0.6%)</td><td>An input: four in five recover.</td></tr>
+</table></div>
+<p>Rules 1, 2, 4, 8, 10, 11 and 14 add no approved orders to this replay. Rules 9 and 12 lower cost, and this guide shows no cost.</p>
+<h2>What the sources do not establish</h2>
+<div class="warn"><b><b class="ne">NOT ESTABLISHED</b></b><ul><li>American Express approval counts by processor (rule 4).</li><li>Which backup takes a second try for American Express or Maestro (rules 4 and 5). The brand rule names one processor for each.</li><li>Whether the chaining references sent on European rebills since 4 Sep 2026 are valid (rule 6).</li><li>How rule 12 and rule 9 share the choice for a United States debit card.</li><li>Whether the 28 order numbers in the rule 13 example are one customer.</li><li>Proposed owner: Payment Operations, owner of the routing rule set, to accept or reassign.</li></ul></div>
+<h2>Quick answers</h2>
+<p class="q">Is the 89.1% a live result?</p>
+<p>No. It is a replay on 1 to 27 October 2026 orders. The new engine did not route them. 89.1% uses assumed rates. The level measured on both sides gives 84.3%.</p>
+<p class="q">Which rule picks the account for my payment?</p>
+<ul><li>A rebill: rule 2 picks the processor that took the first payment.</li><li>American Express or Maestro: rule 4 picks the one processor that approves the brand.</li><li>Any other card in the pilot: the market's own processor, on the account type that rule 1 sets.</li><li>Any other card after parity: rule 9 picks, and rules 3, 10, 11 and 12 weigh in.</li><li>If the chosen account is timing out: rule 13 hands the payment to the backup.</li></ul>
+<p class="q">Does a declined rebill get a second try on another processor?</p>
+<p>No. Rule 5 covers one-time orders only. A rebill stays on the processor that holds its network reference. Rule 7 schedules its retries.</p>
+<p class="q">Why not switch on all 14 rules at once?</p>
+<p>The rules that move payments between processors start after the parity gate, one at a time. Then every point of lift has one cause.</p>
+<p class="q">Which rule adds the most orders in the replay?</p>
+<p>Rule 5: 2,583 of 4,507 (57.3%). It assumes one in two approve. The second try as measured 24 Sep to 9 Oct 2026 approved 62 of 889 (7.0%).</p>
+<p class="q">Where are the money values?</p>
+<p>Orchestrator documents show orders and percentages only, by region. The money values stay in the cost and impact workbooks.</p>
+<h2>Words in this guide</h2>
+<table class="key"><tr><td><b>Routing rule</b></td><td>A business rule that picks the processor and the account for a payment, or acts after the bank answers.</td></tr><tr><td><b>Processor</b></td><td>The company that passes our card payment to the card's bank.</td></tr><tr><td><b>Merchant account</b></td><td>Our account at a processor. One processor gives us several: e-commerce, phone-order and recurring.</td></tr><tr><td><b>Rebill</b></td><td>A later charge of a subscription, sent by us with no customer present.</td></tr><tr><td><b>One-time order</b></td><td>An order that a customer places and pays once.</td></tr><tr><td><b>Soft decline</b></td><td>A decline that can clear: do not honor, insufficient funds, issuer unavailable.</td></tr><tr><td><b>Hard decline</b></td><td>A decline that will not clear, for example a closed card.</td></tr><tr><td><b>Network reference</b></td><td>The card scheme's reference from the card's first payment. Later rebills quote it.</td></tr><tr><td><b>Card range</b></td><td>The first digits of a card number, the bank identification number (BIN). They name the card's bank.</td></tr><tr><td><b>Slice</b></td><td>A group of payments that share a market, account type, card range, ship-to state or amount band.</td></tr><tr><td><b>Card scheme</b></td><td>Visa, Mastercard, American Express or a domestic scheme. It sets the rules for its cards.</td></tr><tr><td><b>Chargeback</b></td><td>The card's bank takes the money back from us after a dispute.</td></tr><tr><td><b>Authentication</b></td><td>The bank's identity check on an online card payment, 3-D Secure (3DS).</td></tr><tr><td><b>Parity</b></td><td>Proof that the new engine makes the same decisions as today, before any rule changes where a payment goes.</td></tr><tr><td><b>Pilot</b></td><td>The first rules the new engine runs: the 8 rules that need no parity gate.</td></tr><tr><td><b>Replay</b></td><td>Past orders run through the rules on paper. It is not a live result.</td></tr></table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>The interactive figure "The 14 routing rules", 30 Nov 2026, and its checked facts (PAYMT-400, build\figure-routing-rules\facts.json and decide.mjs). Every rule text and every rule number in Parts 1 to 5 comes from there.</li>
+ <li>Routing rules page "Routing rules that make money", 9 Oct 2026, and routing rules version 0.1, 4 Oct 2026 (orchestrator programme, architecture folder): rule text, parity gate, stages, owner table.</li>
+ <li>Routing rules workbook version 0.2, 8 Oct 2026, sheets TODAY_VS_RULES, RULES and TODAY: payment logs 20 Sep to 5 Oct 2026 (rules 1 and 2).</li>
+ <li>January to April 2026 real-data proof, May 2026 routing study: rules 3, 4, 10 and 11.</li>
+ <li>Request-for-proposal real-data scenarios, 2026 (orchestrator research extract 04): rules 3 and 8. Field-mapping library: rule 14.</li>
+ <li>Fallback audit, 9 Oct 2026 (PAYMT-398): logs 24 Sep to 9 Oct 2026 (rules 5 and 13).</li>
+ <li>Approval rate findings, raw against addressable, built 14 Jun 2026 (rule 7). Decline-code reference note on Visa 65, Sep 2026 (rule 6).</li>
+ <li>Retry rules: the Customer Service guide "Subscription declines" and the guide "The new dunning program, to date", both 30 Nov 2026 (PAYMT-403), from the production business rules read 30 Nov 2026. The 72-hour result: dunning morning findings of 29 Nov 2026.</li>
+ <li>October replay: the orchestrator readiness impact page, headline 84.2% to 89.1% (measured level 84.3%), 4,507 more orders of 91,927. Behind it: the key performance indicator (KPI) pipeline run of 1 Nov 2026, October 1 to 27 (KPI-Rules_Data_Results). Regions, the measured level and the split by rule are summed here from that run's own tables.</li>
+ <li>Full-October replay: the KPI pipeline run of 11 Nov 2026 (store month 2026-10). The rule 5 and rule 7 pools: the pipeline's lever code, which reads declines by class with no channel filter.</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026 for PAYMT-641, backlog item B4.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

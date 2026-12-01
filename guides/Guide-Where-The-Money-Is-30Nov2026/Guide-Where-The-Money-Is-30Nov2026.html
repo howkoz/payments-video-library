@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where The Money Is</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+.good{background:var(--tealbg);border:1px solid #a7ddd3;border-radius:12px;padding:12px 16px;margin:12px 0}.good b{color:var(--teal)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.ne{color:var(--red);font-weight:700}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+</style></head><body><div class="wrap">
+
+<h1>Where the money is</h1>
+<p class="sub">Where a customer's card payment is at each stage: approval, settlement, refund and chargeback. For Finance and Customer Service. Every number carries its own date range.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-Where-The-Money-Is-01Dec2026.mp4">Watch this guide as a 4-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="One card payment passes four stages: the bank approves, the shop claims the money, the processor settles it, and sometimes money goes back. A different record sees each stage.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">One card payment, four stages, three records</text>
+ <text x="20" y="58" font-size="13" fill="#5b6b7d">Above each stage: the record where you read it.</text>
+ <rect x="20" y="74" width="390" height="54" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="215" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Our payment record</text>
+ <text x="215" y="116" text-anchor="middle" font-size="12" fill="#1f2937">kept by our payment service</text>
+ <rect x="440" y="74" width="200" height="54" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="540" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">The processor's files</text>
+ <text x="540" y="116" text-anchor="middle" font-size="12" fill="#1f2937">settlement statement</text>
+ <rect x="670" y="74" width="230" height="54" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="785" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#a16207">Processor console and files</text>
+ <text x="785" y="116" text-anchor="middle" font-size="12" fill="#1f2937">refunds also in the order system</text>
+ <line x1="40" y1="200" x2="880" y2="200" stroke="#9fb0c3" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="105" cy="200" r="26" fill="#1e40af"/><text x="105" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">1</text>
+ <circle cx="320" cy="200" r="26" fill="#1e40af"/><text x="320" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">2</text>
+ <circle cx="540" cy="200" r="26" fill="#0f766e"/><text x="540" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">3</text>
+ <circle cx="785" cy="200" r="26" fill="#a16207"/><text x="785" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">4</text>
+ <path d="M105 130 V170 M320 130 V170 M540 130 V170 M785 130 V170" stroke="#9fb0c3" stroke-width="1.5" stroke-dasharray="4 4"/>
+ <text x="105" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">Approved</text>
+ <text x="105" y="272" text-anchor="middle" font-size="13" fill="#1f2937">the card's bank says yes</text>
+ <text x="105" y="290" text-anchor="middle" font-size="13" fill="#1f2937">and sends a code</text>
+ <text x="320" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">Captured</text>
+ <text x="320" y="272" text-anchor="middle" font-size="13" fill="#1f2937">the shop claims</text>
+ <text x="320" y="290" text-anchor="middle" font-size="13" fill="#1f2937">the approved money</text>
+ <text x="540" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">Settled</text>
+ <text x="540" y="272" text-anchor="middle" font-size="13" fill="#1f2937">the processor pays it</text>
+ <text x="540" y="290" text-anchor="middle" font-size="13" fill="#1f2937">on towards our bank</text>
+ <text x="785" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">Money back</text>
+ <text x="785" y="272" text-anchor="middle" font-size="13" fill="#1f2937">void, refund</text>
+ <text x="785" y="290" text-anchor="middle" font-size="13" fill="#1f2937">or chargeback</text>
+ <rect x="70" y="306" width="285" height="30" rx="15" fill="#eaf0fd"/>
+ <text x="212" y="326" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Most of ours: 1 and 2 in one step</text>
+ <rect x="440" y="306" width="200" height="30" rx="15" fill="#e6f6f3"/>
+ <text x="540" y="326" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Worldpay: middle value 3 days</text>
+ <rect x="670" y="306" width="230" height="30" rx="15" fill="#fdf6e3"/>
+ <text x="785" y="326" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207">Refunds: not in our record</text>
+</svg>
+</div>
+
+<div class="now"><b>Two things to remember.</b> A card payment moves through stages, and a different record holds each stage. A payment that failed once is an attempt. It is not lost money by itself.</div>
+
+<h2>Part 1. The stages money passes</h2>
+<div class="card">
+<svg viewBox="0 0 920 330" role="img" aria-label="Approve, capture and settle run left to right. A void cancels the payment before it settles. A refund sends money back after it settles. A chargeback is the card's bank taking money back after a dispute.">
+ <rect x="0" y="0" width="920" height="330" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Forward, and the three ways back</text>
+ <rect x="20" y="56" width="200" height="70" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="120" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">Approve</text>
+ <text x="120" y="108" text-anchor="middle" font-size="12" fill="#1f2937">authorization code</text>
+ <rect x="270" y="56" width="200" height="70" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="370" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">Capture</text>
+ <text x="370" y="108" text-anchor="middle" font-size="12" fill="#1f2937">the shop claims it</text>
+ <rect x="520" y="56" width="200" height="70" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="620" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Settle</text>
+ <text x="620" y="108" text-anchor="middle" font-size="12" fill="#1f2937">the processor pays it on</text>
+ <rect x="770" y="56" width="130" height="70" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="835" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Our bank</text>
+ <text x="835" y="108" text-anchor="middle" font-size="12" fill="#b91c1c">day: not measured</text>
+ <path d="M220 91 H264" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#m1)"/><path d="M470 91 H514" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#m1)"/><path d="M720 91 H764" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#m1)"/>
+ <line x1="495" y1="140" x2="495" y2="300" stroke="#9fb0c3" stroke-width="1.5" stroke-dasharray="5 5"/>
+ <text x="495" y="316" text-anchor="middle" font-size="12" fill="#5b6b7d">settlement</text>
+ <rect x="150" y="160" width="300" height="56" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="300" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">Void</text>
+ <text x="300" y="204" text-anchor="middle" font-size="12" fill="#1f2937">cancels the payment before it settles</text>
+ <rect x="540" y="160" width="360" height="56" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="720" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">Refund</text>
+ <text x="720" y="204" text-anchor="middle" font-size="12" fill="#1f2937">we send money back after it settles</text>
+ <rect x="540" y="230" width="360" height="56" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="720" y="254" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">Chargeback</text>
+ <text x="720" y="274" text-anchor="middle" font-size="12" fill="#1f2937">the card's bank takes money back after a dispute</text>
+ <rect x="20" y="236" width="430" height="50" rx="10" fill="#eaf0fd"/>
+ <text x="235" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Most of our card payments approve and capture</text>
+ <text x="235" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">in one step: "AuthorizeAndCapture"</text>
+ <defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>The card's bank approves the payment. It sends back an authorization code.</li>
+ <li>The shop then claims the approved money. This step is the capture.</li>
+ <li>The processor settles the payment. It pays the money on towards our bank.</li>
+ <li>Before settlement, a void cancels the payment. After settlement, a refund sends money back.</li>
+ <li>A chargeback is different. The card's bank takes the money back after the cardholder disputes the payment.</li>
+ <li>Most of our card payments approve and capture in one step. Our payment record calls this type "AuthorizeAndCapture".</li>
+ <li>Two other types exist. "IOU" (I owe you) means the order is placed and the money follows. "record" means the order was already paid elsewhere.</li>
+</ul>
+<h3>"Approved" has an exact meaning</h3>
+<ul>
+ <li>In our payment record, "approved" means one thing: the row carries the bank's authorization code.</li>
+ <li>Worldpay rows from January to September 2026 carry no code. The code arrives from 7 October 2026, with the release of 8 October. So 0 of 277,287 Worldpay rows, January to September 2026, carried the flag, although the payments were approved.</li>
+ <li>Not every request to the bank is a sale. From January to September 2026, 18,501 Worldpay rows were card checks, not purchases.</li>
+</ul>
+<div class="warn"><b>"Completed" does not always mean paid.</b> On the European payment page for Klarna and Bancontact, the order reads "Completed" about thirty seconds after it opens. That "Completed" is the promise to pay (the IOU), not the money.</div>
+<div class="good"><b>A failed try is not lost money by itself.</b>
+<ul>
+ <li>In one fault reviewed on 13 September 2026, 60 cards were declined. 45 of the 60 cards were approved again (75.0%).</li>
+ <li>From 1 January to 30 September 2026, all processors: 1,145,509 payment attempts were 991,646 real decisions.</li>
+ <li>The difference comes from cleaning rules. Retries of one order count once, and duplicate orders count once. Card checks and 12,016 card-testing attempts are taken out.</li>
+ <li>Approval reads 882,662 of 1,145,509 raw (77.1%). It reads 857,650 of 991,646 clean (86.5%).</li>
+ <li>Rebills are different. 87,833 of 117,094 declined rebill months were not recovered within 30 days (75.0%), 1 January to 16 October 2026.</li>
+</ul></div>
+
+<h2>Part 2. How long settlement takes on Worldpay, and what we cannot see</h2>
+<div class="card">
+<svg viewBox="0 0 920 390" role="img" aria-label="Worldpay card sales, payments 1 January to 31 October 2026: the settlement date is a middle value of 3 days after the payment. 336,492 of 356,467 sales (94.4%) reach it within five days. The day the money reaches our bank is not established. American Express pays us directly.">
+ <rect x="0" y="0" width="920" height="390" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Worldpay: from the payment to the settlement date</text>
+ <text x="20" y="56" font-size="13" fill="#5b6b7d">Settled card sales, payments dated 1 Jan to 31 Oct 2026. American Express is not in this file.</text>
+ <g font-size="14" text-anchor="middle">
+  <rect x="20" y="80" width="98" height="64" rx="8" fill="#eaf0fd" stroke="#6b8de3"/><text x="69" y="108" font-weight="700" fill="#1e40af">Day 0</text><text x="69" y="128" font-size="12" fill="#1f2937">payment</text>
+  <rect x="128" y="80" width="98" height="64" rx="8" fill="#f4f6f9" stroke="#9fb0c3"/><text x="177" y="117" font-weight="700" fill="#1f2937">Day 1</text>
+  <rect x="236" y="80" width="98" height="64" rx="8" fill="#f4f6f9" stroke="#9fb0c3"/><text x="285" y="117" font-weight="700" fill="#1f2937">Day 2</text>
+  <rect x="344" y="80" width="98" height="64" rx="8" fill="#0f766e"/><text x="393" y="108" font-weight="700" fill="#ffffff">Day 3</text><text x="393" y="128" font-size="12" fill="#ffffff">middle value</text>
+  <rect x="452" y="80" width="98" height="64" rx="8" fill="#f4f6f9" stroke="#9fb0c3"/><text x="501" y="117" font-weight="700" fill="#1f2937">Day 4</text>
+  <rect x="560" y="80" width="98" height="64" rx="8" fill="#f4f6f9" stroke="#9fb0c3"/><text x="609" y="117" font-weight="700" fill="#1f2937">Day 5</text>
+  <rect x="668" y="80" width="232" height="64" rx="8" fill="#f4f6f9" stroke="#9fb0c3" stroke-dasharray="5 4"/><text x="784" y="117" font-weight="700" fill="#5b6b7d">Day 6 and later</text>
+ </g>
+ <path d="M20 160 H658" stroke="#0f766e" stroke-width="3"/><path d="M20 152 V168 M658 152 V168" stroke="#0f766e" stroke-width="3"/>
+ <text x="339" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">336,492 of 356,467 sales (94.4%) by day 5</text>
+ <path d="M668 160 H900" stroke="#9fb0c3" stroke-width="3"/>
+ <text x="784" y="190" text-anchor="middle" font-size="14" fill="#5b6b7d">19,975 later (5.6%)</text>
+ <rect x="20" y="214" width="880" height="48" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="40" y="243" font-size="14" font-weight="700" fill="#b91c1c">NOT ESTABLISHED: the day the money reaches our bank. The settlement date is the statement's date.</text>
+ <rect x="20" y="276" width="430" height="92" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="40" y="302" font-size="15" font-weight="700" fill="#a16207">American Express</text>
+ <text x="40" y="324" font-size="13" fill="#1f2937">American Express pays us directly. None of its</text>
+ <text x="40" y="342" font-size="13" fill="#1f2937">sales appear in the Worldpay settlement file.</text>
+ <text x="40" y="360" font-size="13" fill="#1f2937">No row does not mean "not charged".</text>
+ <rect x="470" y="276" width="430" height="92" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="490" y="302" font-size="15" font-weight="700" fill="#b91c1c">Other processors: NOT ESTABLISHED</text>
+ <text x="490" y="324" font-size="13" fill="#1f2937">Network Merchants Inc. (NMI) gateway, Nuvei Canada,</text>
+ <text x="490" y="342" font-size="13" fill="#1f2937">2C2P, KSNET, Trust Payments. No measured</text>
+ <text x="490" y="360" font-size="13" fill="#1f2937">settlement time was found.</text>
+</svg>
+</div>
+<ul>
+ <li>On Worldpay, a card sale reaches its settlement date a middle value of 3 days after the payment.</li>
+ <li>A middle value (a median) means half the sales took 3 days or less, and half took 3 days or more.</li>
+ <li>336,492 of 356,467 settled sales reached the settlement date within five days (94.4%). The payments are dated 1 January to 31 October 2026.</li>
+ <li>The settlement date is the date on Worldpay's settlement statement. It is not the day the money reaches our bank.</li>
+</ul>
+<h3>What we cannot see</h3>
+<div class="tw"><table>
+ <tr><th>The gap</th><th>What we know</th><th>Proposed owner, to accept or reassign</th></tr>
+ <tr><td><b>The day the money reaches our bank</b></td><td><span class="ne">NOT ESTABLISHED.</span> The count above stops at the statement's settlement date.</td><td>Finance</td></tr>
+ <tr><td><b>Settlement time on the other processors</b></td><td><span class="ne">NOT ESTABLISHED.</span> The NMI gateway, Nuvei Canada, 2C2P, KSNET and Trust Payments have no measured figure.</td><td>Payments</td></tr>
+ <tr><td><b>American Express sales</b></td><td>American Express pays us directly. None of its approvals appear in the Worldpay settlement file. Check the Worldpay console for an American Express sale.</td><td>Not a gap: a different route</td></tr>
+ <tr><td><b>Three Worldpay accounts in our payment record</b></td><td>The Worldpay accounts for United States e-commerce, United States recurring and Canada e-commerce write no row at all. In September 2026, 10,493 of 41,240 Worldpay approvals had no row. The cause is <span class="ne">NOT ESTABLISHED</span> and is open on PAYMT-513. For these accounts, read Worldpay's own file.</td><td>Development lead (PAYMT-513)</td></tr>
+ <tr><td><b>How fresh our copy is</b></td><td>We load Worldpay's settlement file in batches. On 29 November 2026, our copy ran to 19 November 2026.</td><td>Payments</td></tr>
+</table></div>
+
+<h2>Part 3. Refunds and chargebacks</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="Money goes back two ways. A refund, which we send: 12,163 of 775,685 approved payments (1.57%), processors with a refund report. A chargeback, which the card's bank takes: 1,168 of 754,165 approved payments (0.15%), processors with a dispute report. 1 January to 30 September 2026. A rejected refund returned nothing.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Two ways money goes back</text>
+ <text x="20" y="56" font-size="13" fill="#5b6b7d">Approved payments, 1 Jan to 30 Sep 2026, each order counted once. Only processors that send a refund or dispute report.</text>
+ <rect x="20" y="76" width="200" height="200" rx="14" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="120" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">Unicity</text>
+ <text x="120" y="184" text-anchor="middle" font-size="13" fill="#1f2937">holds the settled money</text>
+ <rect x="700" y="76" width="200" height="200" rx="14" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="800" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">Customer's card</text>
+ <text x="800" y="184" text-anchor="middle" font-size="13" fill="#1f2937">the money comes back</text>
+ <path d="M226 120 H690" stroke="#a16207" stroke-width="4" fill="none" marker-end="url(#m2)"/>
+ <rect x="270" y="86" width="380" height="68" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="460" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">Refund: we send it</text>
+ <text x="460" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">12,163 of 775,685 (1.57%)</text>
+ <text x="460" y="150" text-anchor="middle" font-size="12" fill="#5b6b7d">about 1.6 in every 100 approved payments</text>
+ <path d="M226 232 H690" stroke="#b91c1c" stroke-width="4" fill="none" marker-end="url(#m3)"/>
+ <rect x="270" y="198" width="380" height="68" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="460" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">Chargeback: the card's bank takes it</text>
+ <text x="460" y="246" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">1,168 of 754,165 (0.15%)</text>
+ <text x="460" y="262" text-anchor="middle" font-size="12" fill="#5b6b7d">about 1.5 in every 1,000 approved payments</text>
+ <rect x="20" y="294" width="880" height="48" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="40" y="323" font-size="14" font-weight="700" fill="#b91c1c">A "Rejected" refund returned nothing. Check the processor's refund status, not the order system.</text>
+ <defs>
+  <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#a16207" stroke-width="1.8"/></marker>
+  <marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#b91c1c" stroke-width="1.8"/></marker>
+ </defs>
+</svg>
+</div>
+<ul>
+ <li>A refund is money we send back. 12,163 of 775,685 approved payments were refunded (1.57%).</li>
+ <li>The refund count covers the processors with a refund report (all but KSNET Korea, OCBC (Oversea-Chinese Banking Corporation), CyberSource, PayU and Authorize.net).</li>
+ <li>A chargeback is money the card's bank takes back after the cardholder disputes a payment. There were 1,168 chargebacks in 754,165 approved payments (0.15%).</li>
+ <li>The chargeback count covers the processors with a dispute report (Worldpay, Nuvei United States, Nuvei Canada, 2C2P, Trust Payments and PayPal Braintree).</li>
+ <li>Both counts run from 1 January to 30 September 2026. Each order counts once.</li>
+</ul>
+<h3>Where refunds and chargebacks are written</h3>
+<ul>
+ <li>People make refunds in the processors' consoles and in the order system. Refunds never go through our payment service.</li>
+ <li>So our payment record holds 0 of 11,677 refunds that four processors report for 2026. Worldpay is read to 27 October 2026. Nuvei Canada is read to early October, and Nuvei United States and Global Payments to 16 October.</li>
+ <li>The order system and the processors disagree. From 1 January to 28 September 2026, the order system has 10,701 credit orders. The processors have 11,977 refunded orders. The gap is 1,276.</li>
+ <li>The order system records no chargebacks. To 16 October 2026, the processors show 1,227 chargebacks and 185 disputes refunded early. The order system shows 0.</li>
+</ul>
+<div class="warn"><b>A refund counts only if money went back.</b>
+<ul>
+ <li>A "Rejected" refund returned nothing. On Worldpay, 107 of 5,759 refunds were rejected, 1 January to 27 October 2026. All of them look refunded in the order system.</li>
+ <li>On Global Payments, 35 of 298 refunds failed in the same way, 1 January to 16 October 2026.</li>
+ <li>A part refund leaves the rest of the charge with us.</li>
+ <li>Check the refund status at the processor, not in the order system.</li>
+</ul>
+<p class="note">Rejected and failed refunds: design document DD-010 (PAYMT-512).</p></div>
+
+<h2>Part 4. Cards left charged when an order rolls back</h2>
+<div class="card">
+<svg viewBox="0 0 920 380" role="img" aria-label="One order is paid with two cards. Card 1 is charged. Card 2 declines. The order rolls back and is cancelled. Card 1 stays charged, because our payment service has no cancel route for Worldpay, the NMI gateway or Nuvei. A daily watch at 07:25 finds the case, and a person refunds it in the processor console.">
+ <rect x="0" y="0" width="920" height="380" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">One order, two cards, and the order rolls back</text>
+ <rect x="20" y="60" width="170" height="110" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <rect x="40" y="76" width="70" height="44" rx="6" fill="#0f766e"/>
+ <text x="120" y="96" font-size="15" font-weight="700" fill="#0f766e">Card 1</text>
+ <text x="120" y="114" font-size="13" fill="#1f2937">charged</text>
+ <text x="105" y="152" text-anchor="middle" font-size="13" fill="#1f2937">first part of the order</text>
+ <rect x="220" y="60" width="170" height="110" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <rect x="240" y="76" width="70" height="44" rx="6" fill="#b91c1c"/>
+ <text x="320" y="96" font-size="15" font-weight="700" fill="#b91c1c">Card 2</text>
+ <text x="320" y="114" font-size="13" fill="#1f2937">declined</text>
+ <text x="305" y="152" text-anchor="middle" font-size="13" fill="#1f2937">rest of the order</text>
+ <path d="M390 115 H434" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#m4)"/>
+ <rect x="440" y="60" width="200" height="110" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="540" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">The order rolls back</text>
+ <text x="540" y="124" text-anchor="middle" font-size="13" fill="#1f2937">and is cancelled</text>
+ <path d="M640 115 H684" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#m4)"/>
+ <rect x="690" y="60" width="210" height="110" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <rect x="708" y="76" width="70" height="44" rx="6" fill="#0f766e"/>
+ <text x="788" y="96" font-size="15" font-weight="700" fill="#a16207">Card 1</text>
+ <text x="788" y="114" font-size="13" font-weight="700" fill="#a16207">STILL CHARGED</text>
+ <text x="795" y="152" text-anchor="middle" font-size="12" fill="#1f2937">nothing reverses it</text>
+ <rect x="20" y="190" width="880" height="48" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="40" y="219" font-size="14" font-weight="700" fill="#b91c1c">Why: our payment service has no cancel route for Worldpay, the NMI gateway or Nuvei.</text>
+ <rect x="20" y="256" width="420" height="104" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="40" y="282" font-size="15" font-weight="700" fill="#1e40af">The daily watch, 07:25</text>
+ <text x="40" y="304" font-size="13" fill="#1f2937">finds each failed rollback and posts it</text>
+ <text x="40" y="322" font-size="13" fill="#1f2937">to the Payments team. A person then refunds</text>
+ <text x="40" y="340" font-size="13" fill="#1f2937">card 1 in the processor's console.</text>
+ <rect x="460" y="256" width="440" height="104" rx="12" fill="#ffffff" stroke="#9fb0c3"/>
+ <text x="480" y="282" font-size="15" font-weight="700" fill="#1f2937">The watch on 29 Nov 2026</text>
+ <text x="480" y="306" font-size="13" fill="#1f2937">No new failed rollback, and none open from the last 7 days.</text>
+ <text x="480" y="326" font-size="13" fill="#1f2937">18 older charges still not refunded.</text>
+ <text x="480" y="346" font-size="13" fill="#1f2937">The oldest is from 27 June 2026.</text>
+ <defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>A customer can pay one order with two cards.</li>
+ <li>If card 2 declines, the order rolls back and is cancelled.</li>
+ <li>Card 1 stays charged. Our payment service has no cancel route for Worldpay, the NMI gateway or Nuvei.</li>
+ <li>The money goes back only when a person refunds it in the processor's console.</li>
+ <li>A daily watch looks for these cases at 07:25. It posts its result to the Payments team.</li>
+ <li>On 29 November 2026, the watch found no new failed rollback, and none open from the last 7 days. 18 older charges were still not refunded. The oldest is from 27 June 2026.</li>
+ <li>The engineering ticket for the fix is ORD-8774.</li>
+</ul>
+<h3>Two more ways a card stays charged</h3>
+<ul>
+ <li>A retry can charge an order that was already cancelled. In the United States, this happened on 86 orders from June to 6 October 2026, before any refund.</li>
+ <li>A second daily watch lists card charges on orders that were cancelled later. Its own report calls the list unverified. So this guide gives no count from it.</li>
+</ul>
+<div class="warn"><b>NOT ESTABLISHED:</b>
+<ul>
+ <li>How much of the money on these lists has since gone back. The watch closes a case when it finds a refund. Nobody has read a total of the closed cases.</li>
+ <li>The time for a refund to reach the customer's card. No measured figure exists.</li>
+</ul>
+<p>Proposed owner for both: Payments, to accept or reassign.</p></div>
+<h3>What to tell the customer</h3>
+<div class="tw"><table>
+ <tr><th>The customer says</th><th>Say this</th><th>Do not say</th></tr>
+ <tr><td>"My order was cancelled, but my card was charged."</td><td>"Thank you. I will send this to the Payments team to check the card payment." Send the order number and the date to the Payments team.</td><td>"The money goes back on its own."</td></tr>
+ <tr><td>"The refund shows on my order, but I have no money back."</td><td>"I will ask the Payments team to check the refund with the processor."</td><td>"The refund is done, so the money is on its way."</td></tr>
+ <tr><td>"When will my refund reach my card?"</td><td>"I will ask the Payments team to check the refund." The time for a refund to reach a card is <span class="ne">NOT ESTABLISHED</span>.</td><td>Any number of days.</td></tr>
+</table></div>
+
+<h2>Part 5. Where Finance checks each stage</h2>
+<div class="card">
+<svg viewBox="0 0 920 420" role="img" aria-label="Where to check each stage. Approved: our payment record, or Worldpay's own file for three Worldpay accounts. Settled: the processor's files. Refund: the processor console and the order system, never our payment record. Chargeback: the processor's dispute file, never the order system.">
+ <rect x="0" y="0" width="920" height="420" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Each stage, and where to read it</text>
+ <g font-size="13">
+ <rect x="20" y="56" width="200" height="74" rx="10" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="120" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">Approved</text>
+ <rect x="250" y="56" width="650" height="74" rx="10" fill="#ffffff" stroke="#9fb0c3"/>
+ <text x="270" y="82" font-weight="700" fill="#1f2937">Our payment record: the row carries the authorization code.</text>
+ <text x="270" y="102" fill="#b91c1c">Not for three Worldpay accounts: no row at all. Read Worldpay's own file.</text>
+ <text x="270" y="120" fill="#5b6b7d">Worldpay rows Jan to Sep 2026 carry no code. It arrives from 7 Oct 2026 (release of 8 Oct).</text>
+ <rect x="20" y="146" width="200" height="74" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="120" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Settled</text>
+ <rect x="250" y="146" width="650" height="74" rx="10" fill="#ffffff" stroke="#9fb0c3"/>
+ <text x="270" y="172" font-weight="700" fill="#1f2937">The processor's files. Worldpay sends four files that add up to the cash:</text>
+ <text x="270" y="192" fill="#1f2937">sales and refunds, chargebacks, fees and taxes, miscellaneous.</text>
+ <text x="270" y="210" fill="#a16207">American Express: not in the Worldpay file. American Express pays us directly.</text>
+ <rect x="20" y="236" width="200" height="74" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="120" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#a16207">Refund</text>
+ <rect x="250" y="236" width="650" height="74" rx="10" fill="#ffffff" stroke="#9fb0c3"/>
+ <text x="270" y="262" font-weight="700" fill="#1f2937">The processor's console and refund file, and the order system (credit orders).</text>
+ <text x="270" y="282" fill="#b91c1c">Not our payment record: 0 of 11,677 processor refunds, 1 Jan to Oct 2026.</text>
+ <text x="270" y="300" fill="#5b6b7d">Read the processor's status: a "Rejected" refund returned nothing.</text>
+ <rect x="20" y="326" width="200" height="74" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="120" y="368" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c">Chargeback</text>
+ <rect x="250" y="326" width="650" height="74" rx="10" fill="#ffffff" stroke="#9fb0c3"/>
+ <text x="270" y="352" font-weight="700" fill="#1f2937">The processor's chargeback (dispute) file.</text>
+ <text x="270" y="372" fill="#b91c1c">Not the order system: it records 0 chargebacks.</text>
+ <text x="270" y="390" fill="#5b6b7d">To 16 Oct 2026, the processors show 1,227 chargebacks.</text>
+ </g>
+ <path d="M220 93 H246 M220 183 H246 M220 273 H246 M220 363 H246" stroke="#5b6b7d" stroke-width="2"/>
+</svg>
+</div>
+<p>To follow one payment from start to end, read all three records: our payment record, the processor's files and the order system.</p>
+<h3>Each processor uses its own words for the stages</h3>
+<div class="tw"><table>
+ <tr><th>Processor</th><th>How its files show the stages</th></tr>
+ <tr><td><b>Worldpay</b></td><td>An authorizations export shows the approval. A separate settlement statement shows "Sale" and "Refund" rows. Each row is "Settled", "Accepted" or "Rejected".</td></tr>
+ <tr><td><b>NMI gateway</b></td><td>A sale shows "pendingsettlement", then "complete". A void shows "canceled". Refunds are negative rows in two tables.</td></tr>
+ <tr><td><b>Trust Payments</b></td><td>A settled payment shows "Settle Status 100".</td></tr>
+ <tr><td><b>2C2P</b></td><td>A settled payment shows "Settled".</td></tr>
+ <tr><td><b>Braintree (PayPal)</b></td><td>"authorized", "submitted for settlement", "settling", "settled", "voided".</td></tr>
+</table></div>
+<h3>Five checks before you trust a Worldpay number</h3>
+<ul>
+ <li>Read the approval from Worldpay's own files, not from the "approved" flag in our payment record. Worldpay rows from January to September 2026 carry no code. The code arrives from 7 October 2026, with the release of 8 October.</li>
+ <li>An American Express sale has no row in the Worldpay settlement file. Check it in the Worldpay console.</li>
+ <li>A Visa, Mastercard or Discover approval with no "Sale" row, in a month the file covers, did not settle. The customer was not charged.</li>
+ <li>An order paid with two cards has a two-digit leg on the end of its Worldpay order code, for example 147351001. Remove the leg before you match it to the order.</li>
+ <li>The United States dollar files also carry Mexico, Oman, Saudi Arabia and Costa Rica. Filter on "Business unit path" to see the United States only.</li>
+</ul>
+<div class="now"><b>Matching Worldpay fees to sales.</b> Match on the payout batch: funds transfer group, currency and settlement date together. Do not match a fee to a sale by date alone. The fee file stamps an activity date, and the settlement file stamps a settlement date.</div>
+
+<h2>Quick answers</h2>
+<p class="q">A payment was approved today. Where is the money?</p>
+<p>For most of our card payments, approval and capture are one step. On Worldpay, the sale reaches its settlement date a middle value of 3 days later. The day it reaches our bank is NOT ESTABLISHED.</p>
+<p class="q">The Worldpay settlement file has no row for this sale. Was the customer charged?</p>
+<p>First read the card brand. American Express is never in that file, so check the Worldpay console. For Visa, Mastercard or Discover in a month the file covers, no "Sale" row means the sale did not settle.</p>
+<p class="q">The order system says "refunded". Did the money go back?</p>
+<p>Not always. Read the refund status at the processor. A "Rejected" refund returned nothing. A part refund leaves the rest of the charge with us.</p>
+<p class="q">Why does our payment record show no refunds?</p>
+<p>Refunds never go through our payment service. People make them in the processors' consoles and in the order system.</p>
+<p class="q">A payment declined. Is that money lost?</p>
+<p>Not by itself. A declined payment is an attempt. In one fault reviewed on 13 September 2026, 45 of the 60 declined cards were approved again (75.0%).</p>
+<p>Rebills are different. 87,833 of 117,094 declined rebill months were not recovered within 30 days (75.0%). These are rebills in the United States, Canada and Europe, 1 January to 16 October 2026.</p>
+<p class="q">How long until a refund reaches the customer's card?</p>
+<p>NOT ESTABLISHED. No measured figure exists. Do not promise a number of days. Proposed owner: Payments, to accept or reassign.</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>Approval (authorization)</b></td><td>The card's bank says yes to a payment and sends an authorization code.</td></tr>
+ <tr><td><b>Capture</b></td><td>The shop claims the approved money.</td></tr>
+ <tr><td><b>Settle</b></td><td>The processor pays the money on towards our bank.</td></tr>
+ <tr><td><b>Settlement date</b></td><td>The date on the processor's settlement statement. It is not the day the money reaches our bank.</td></tr>
+ <tr><td><b>Middle value (median)</b></td><td>Half the payments are at or below it, and half are at or above it.</td></tr>
+ <tr><td><b>Void</b></td><td>A cancel of a payment before it settles.</td></tr>
+ <tr><td><b>Refund</b></td><td>Money we send back after a payment settles.</td></tr>
+ <tr><td><b>Chargeback</b></td><td>The card's bank takes money back after the cardholder disputes a payment.</td></tr>
+ <tr><td><b>Processor</b></td><td>The company that sends our payment to the card's bank and settles it, for example Worldpay or Nuvei.</td></tr>
+ <tr><td><b>Our payment record</b></td><td>The ledger of our own payment service. It records approvals. It holds no refunds.</td></tr>
+ <tr><td><b>Order system</b></td><td>The system that holds orders and credit orders.</td></tr>
+ <tr><td><b>IOU (I owe you)</b></td><td>A payment type: the order is placed and the money follows.</td></tr>
+ <tr><td><b>NMI gateway</b></td><td>Network Merchants Inc. (NMI), the gateway in front of two United States processors.</td></tr>
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, sent by us with no customer present.</td></tr>
+ <tr><td><b>Roll back</b></td><td>An order that could not be paid in full is undone and cancelled.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>Fact sheet 3, "Where the money is", 26 Nov 2026 (PAYMT-629), rows M01 to M31, and the film script of the same day.</li>
+ <li>Worldpay settlement time: count on the payments database, Worldpay settlement statement, settled sales with payments dated 1 Jan to 31 Oct 2026. Counted 26 Nov 2026 and counted again for this guide on 30 Nov 2026, with the same result.</li>
+ <li>Approval, refund and chargeback rates: the payment performance scorecard workbook (PAYMT-435, rules of PAYMT-432 and PAYMT-434). It covers 1 Jan to 30 Sep 2026 and was measured 20 Oct 2026. Refunds 12,163 of 775,685 and chargebacks 1,168 of 754,165 are the sums of the workbook's processor rows. The baseline note and fact sheet 3 give 12,166 refunded orders, 3 orders more. This guide uses the workbook.</li>
+ <li>Rebills not recovered within 30 days, 87,833 of 117,094: the Decline Intelligence design document (DD-007, PAYMT-475), 1 Jan to 16 Oct 2026. Fact sheet 3 row M19 gives 75% of 117,094. Fact sheet 4 row A06 (PAYMT-628) gives the count.</li>
+ <li>Refunds and chargebacks, the order system against the processors: PAYMT-434, 1 Jan to 28 Sep 2026 (refunds) and to 16 Oct 2026 (chargebacks). Refunds in our payment record and rejected refunds: design document DD-010 (PAYMT-512), its refund table by processor and window.</li>
+ <li>The "approved" flag and the three Worldpay accounts: PAYMT-513, measured 7 Nov 2026.</li>
+ <li>Cards left charged: the daily watch PAYMT-240, run of 29 Nov 2026. Rollback review PAYMT-239 and engineering ticket ORD-8774. Retries on cancelled orders: record of 9 Oct 2026.</li>
+ <li>Attempted is not lost: the review of 13 Sep 2026. "Completed" before payment on the European payment page: record of 17 Sep 2026.</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026, corrected the same day after the Verifier's check.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

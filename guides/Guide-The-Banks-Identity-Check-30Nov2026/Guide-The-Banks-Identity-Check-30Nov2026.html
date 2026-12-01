@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Banks Identity Check</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+a{color:var(--blue)}
+</style></head><body><div class="wrap">
+
+<h1>The bank's identity check</h1>
+<p class="sub">This guide explains 3-D Secure (3DS, short for Three-Domain Secure) and when the card's bank asks a question. It counts the bank windows never returned from, and says what to tell a shopper. For Customer Service and leadership. The numbers are for Europe: the euro, pound sterling and Swiss franc web accounts.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-The-Banks-Identity-Check-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 300" role="img" aria-label="Europe, 9 Sep to 18 Nov 2026: 13,088 bank windows. 9,483 came back and passed, 937 the bank refused, 2,668 never came back.">
+ <rect x="0" y="0" width="920" height="300" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Europe: how 13,088 bank windows ended, 9 Sep to 18 Nov 2026</text>
+ <rect x="30" y="64" width="623" height="64" rx="8" fill="#0f766e"/>
+ <rect x="653" y="64" width="62" height="64" fill="#b91c1c"/>
+ <rect x="715" y="64" width="175" height="64" rx="8" fill="#d97706"/>
+ <rect x="715" y="64" width="12" height="64" fill="#d97706"/>
+ <text x="50" y="104" font-size="18" font-weight="700" fill="#ffffff">Came back and passed: 9,483 (72.5%)</text>
+ <text x="802" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">2,668 (20.4%)</text>
+ <line x1="684" y1="128" x2="684" y2="160" stroke="#b91c1c" stroke-width="2"/>
+ <text x="684" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">The bank said no</text>
+ <text x="684" y="196" text-anchor="middle" font-size="14" fill="#1f2937">937 (7.2%)</text>
+ <line x1="860" y1="128" x2="860" y2="160" stroke="#d97706" stroke-width="2"/>
+ <text x="860" y="178" text-anchor="end" font-size="14" font-weight="700" fill="#a16207">Never came back</text>
+ <text x="860" y="196" text-anchor="end" font-size="14" fill="#1f2937">2,668 of 13,088</text>
+ <rect x="30" y="218" width="860" height="62" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="460" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">About one bank window in five is never returned from.</text>
+ <text x="460" y="268" text-anchor="middle" font-size="14" fill="#1f2937">Phone or tablet 2,524 of 11,475 (22.0%). Computer 142 of 1,593 (8.9%).</text>
+</svg>
+</div>
+
+<div class="now"><b>One message.</b> In Europe, 2,668 of 13,088 bank windows were never returned from (20.4%), 9 Sep to 18 Nov 2026. On a phone or tablet the rate is 22.0% (2,524 of 11,475). On a computer it is 8.9% (142 of 1,593).</div>
+<div class="now"><b>Count bank windows, not shoppers.</b> A shopper who tries again opens a new bank window. That shopper is counted again.</div>
+<div class="now"><b>The interactive figure.</b> <a href="Figure-The-Banks-Identity-Check-30Nov2026.html">The bank's identity check</a>, in this folder, shows the same machine with taps you can open. The figure and the film use the count to 16 Nov 2026: 2,595 of 12,767 (20.3%). This guide uses the newer recount to 18 Nov 2026.</div>
+
+<h2>Part 1. What 3-D Secure is</h2>
+<div class="card">
+<svg viewBox="0 0 920 300" role="img" aria-label="The shopper pays, the card's bank decides to ask or not, the bank window opens, the shopper approves and comes back, then the payment carries on.">
+ <rect x="0" y="0" width="920" height="300" rx="14" fill="#ffffff"/>
+ <rect x="20" y="40" width="160" height="110" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="100" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">1. Checkout</text>
+ <text x="100" y="102" text-anchor="middle" font-size="13" fill="#1f2937">the shopper</text><text x="100" y="120" text-anchor="middle" font-size="13" fill="#1f2937">pays by card</text>
+ <rect x="230" y="40" width="190" height="110" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="325" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">2. The card's bank</text>
+ <text x="325" y="102" text-anchor="middle" font-size="13" fill="#1f2937">decides: ask</text><text x="325" y="120" text-anchor="middle" font-size="13" fill="#1f2937">a question, or not</text>
+ <rect x="470" y="40" width="200" height="110" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="570" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#a16207">3. The bank window</text>
+ <text x="570" y="98" text-anchor="middle" font-size="13" fill="#1f2937">approve in the</text><text x="570" y="116" text-anchor="middle" font-size="13" fill="#1f2937">banking app, or type</text><text x="570" y="134" text-anchor="middle" font-size="13" fill="#1f2937">a text-message code</text>
+ <rect x="720" y="40" width="180" height="110" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="810" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">4. Back at</text>
+ <text x="810" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">the checkout</text>
+ <text x="810" y="124" text-anchor="middle" font-size="13" fill="#1f2937">the payment carries on</text>
+ <path d="M180 95 H224" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+ <path d="M420 95 H464" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+ <path d="M670 95 H714" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+ <path d="M325 150 V178 H810 V156" stroke="#0f766e" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#b2)"/>
+ <text x="567" y="196" text-anchor="middle" font-size="13" fill="#0f766e">no question: straight through</text>
+ <rect x="20" y="214" width="880" height="70" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="40" y="242" font-size="15" font-weight="700" fill="#1f2937">The card's bank runs the check, not Unicity. It comes before the card is charged.</text>
+ <text x="40" y="266" font-size="14" fill="#1f2937">Passing the check is not the bank's yes to the charge. The bank decides the charge after the check.</text>
+ <defs>
+  <marker id="b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker>
+  <marker id="b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#0f766e" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+<ul>
+ <li>3-D Secure (3DS) is the card schemes' identity check on an online card payment.</li>
+ <li>The card's bank runs the check, not Unicity.</li>
+ <li>The check comes before the card is charged.</li>
+ <li>If the bank asks a question, it opens its own window on the shopper's screen.</li>
+ <li>In that window, the shopper approves the payment in the banking app, or types a code from a text message.</li>
+ <li>Which of the two each bank uses is NOT ESTABLISHED.</li>
+ <li>The shopper comes back to the checkout. Then the payment carries on.</li>
+ <li>Passing the check is not the bank's yes to the charge. The bank decides the charge after the check.</li>
+</ul>
+
+<h2>Part 2. The bank decides whether to ask</h2>
+<div class="card">
+<svg viewBox="0 0 920 330" role="img" aria-label="What we send: one-time orders no preference, 977 of 977; first subscription orders challenge mandated, 2,243 of 2,243. What the bank did: window opened for 2,287 of 3,177 one-time requests and 7,961 of 8,802 first subscription requests.">
+ <rect x="0" y="0" width="920" height="330" rx="14" fill="#ffffff"/>
+ <text x="20" y="32" font-size="17" font-weight="700" fill="#1f2937">We send a preference</text>
+ <text x="490" y="32" font-size="17" font-weight="700" fill="#1f2937">The bank decides</text>
+ <rect x="20" y="48" width="420" height="100" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="40" y="76" font-size="15" font-weight="700" fill="#1e40af">One-time order</text>
+ <text x="40" y="102" font-size="15" fill="#1f2937">we send "no preference"</text>
+ <text x="40" y="126" font-size="13" fill="#5b6b7d">977 of 977 requests, 2 to 18 Nov 2026</text>
+ <rect x="20" y="162" width="420" height="100" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="40" y="190" font-size="15" font-weight="700" fill="#a16207">First order of a subscription</text>
+ <text x="40" y="216" font-size="15" fill="#1f2937">we send "challenge mandated" (please ask)</text>
+ <text x="40" y="240" font-size="13" fill="#5b6b7d">2,243 of 2,243 requests, 2 to 18 Nov 2026</text>
+ <path d="M440 98 H480" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+ <path d="M440 212 H480" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+ <text x="490" y="74" font-size="14" fill="#1f2937">Bank window opened</text>
+ <rect x="490" y="84" width="380" height="24" rx="6" fill="#e3e8ee"/><rect x="490" y="84" width="274" height="24" rx="6" fill="#1e40af"/>
+ <text x="500" y="102" font-size="13" font-weight="700" fill="#ffffff">2,287 of 3,177 (72.0%)</text>
+ <text x="490" y="188" font-size="14" fill="#1f2937">Bank window opened</text>
+ <rect x="490" y="198" width="380" height="24" rx="6" fill="#e3e8ee"/><rect x="490" y="198" width="344" height="24" rx="6" fill="#a16207"/>
+ <text x="500" y="216" font-size="13" font-weight="700" fill="#ffffff">7,961 of 8,802 (90.4%)</text>
+ <text x="490" y="128" font-size="12" fill="#5b6b7d">Europe, 23 Sep to 16 Nov 2026</text>
+ <text x="490" y="242" font-size="12" fill="#5b6b7d">Europe, 23 Sep to 16 Nov 2026</text>
+ <rect x="20" y="276" width="880" height="42" rx="10" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="460" y="302" text-anchor="middle" font-size="14" fill="#1f2937">Even when we ask the bank to check, the bank makes the decision.</text>
+ <defs><marker id="c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>With each payment, we tell the bank what we prefer. The bank makes the decision.</li>
+ <li>One-time order in Europe: we send "no preference". This was so on 977 of 977 requests, 2 to 18 Nov 2026.</li>
+ <li>We stopped sending "challenge mandated" on one-time orders on 28 Aug 2026 (ORD-8280, pull request 9410).</li>
+ <li>First order of a subscription in Europe: we send "challenge mandated". This asks the bank to check. It was so on 2,243 of 2,243 requests, 2 to 18 Nov 2026.</li>
+ <li>The reason: the first order sets up the subscription, and every later rebill rests on it.</li>
+ <li>The bank opened its window for 2,287 of 3,177 one-time requests (72.0%), 23 Sep to 16 Nov 2026.</li>
+ <li>The bank opened its window for 7,961 of 8,802 first subscription requests (90.4%), in the same period.</li>
+ <li>Of those requests, 588 one-time and 749 first subscription requests logged neither a question nor no question. They stay in the count.</li>
+ <li>Japan: we send "challenge mandated" on every request, 801 of 801, 2 to 18 Nov 2026. This guide has no Japan numbers for windows never returned from.</li>
+</ul>
+<div class="warn"><b>The check does not run on every path.</b> Never promise a shopper that the bank will ask.
+<ul>
+ <li>Canada: in a read of 27 Sep to 4 Oct 2026, every Worldpay card charge went to the mail order and telephone order (MOTO) account. That was 407 of 407 routing lines. No Canadian card ran the check in that read.</li>
+ <li>A rebill has no shopper at the checkout. Nobody can answer a bank window on a rebill.</li>
+ <li>The full list of checkout paths that show the check is NOT ESTABLISHED. Proposed owner: Payments, to accept or reassign.</li>
+</ul></div>
+
+<h2>Part 3. Yes with no question, or the bank window</h2>
+<div class="card">
+<svg viewBox="0 0 920 360" role="img" aria-label="If the bank asks nothing, the payment carries on. If it asks, the bank window ends three ways: came back and passed, 9,483; came back and the bank said no, 937, which stops; never came back, 2,668, nothing sent on.">
+ <rect x="0" y="0" width="920" height="360" rx="14" fill="#ffffff"/>
+ <rect x="20" y="130" width="150" height="80" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="95" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">The card's bank</text>
+ <text x="95" y="186" text-anchor="middle" font-size="13" fill="#1f2937">ask or not?</text>
+ <path d="M170 150 C210 150 210 60 250 60" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#d1)"/>
+ <rect x="256" y="30" width="250" height="60" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="381" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">No question</text>
+ <text x="381" y="76" text-anchor="middle" font-size="13" fill="#1f2937">the payment carries on at once</text>
+ <path d="M170 190 H250" stroke="#a16207" stroke-width="2" fill="none" marker-end="url(#d2)"/>
+ <rect x="256" y="140" width="200" height="100" rx="12" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="356" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">The bank window</text>
+ <text x="356" y="198" text-anchor="middle" font-size="13" fill="#1f2937">13,088 in Europe</text>
+ <text x="356" y="218" text-anchor="middle" font-size="12" fill="#5b6b7d">9 Sep to 18 Nov 2026</text>
+ <path d="M456 160 C500 160 500 120 540 120" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#d1)"/>
+ <path d="M456 190 H540" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#d3)"/>
+ <path d="M456 220 C500 220 500 270 540 270" stroke="#d97706" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#d2)"/>
+ <rect x="546" y="94" width="350" height="54" rx="10" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="562" y="116" font-size="14" font-weight="700" fill="#0f766e">Came back and passed: 9,483 (72.5%)</text>
+ <text x="562" y="136" font-size="13" fill="#1f2937">we send the payment on to be charged</text>
+ <rect x="546" y="164" width="350" height="54" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="562" y="186" font-size="14" font-weight="700" fill="#b91c1c">Came back, the bank said no: 937 (7.2%)</text>
+ <text x="562" y="206" font-size="13" fill="#1f2937">STOP: the payment ends, nothing is sent on</text>
+ <rect x="546" y="242" width="350" height="54" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="562" y="264" font-size="14" font-weight="700" fill="#a16207">Never came back: 2,668 (20.4%)</text>
+ <text x="562" y="284" font-size="13" fill="#1f2937">no return from the window, nothing is sent on</text>
+ <text x="460" y="336" text-anchor="middle" font-size="13" fill="#5b6b7d">Shares are of 13,088 bank windows. Only the windows that came back and passed carry on.</text>
+ <defs>
+  <marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#0f766e" stroke-width="1.6"/></marker>
+  <marker id="d2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#a16207" stroke-width="1.6"/></marker>
+  <marker id="d3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#b91c1c" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+<p>If the bank asks nothing, the payment carries on at once. If the bank asks, the payment waits at the bank window. The window ends in one of three ways.</p>
+<div class="tw"><table>
+ <tr><th>End</th><th>What happens</th><th>Europe, 9 Sep to 18 Nov 2026</th></tr>
+ <tr><td><b>Came back and passed</b></td><td>The shopper finished the bank's step. We send the payment on to be charged.</td><td>9,483 of 13,088 (72.5%)</td></tr>
+ <tr><td><b>Came back, the bank said no</b></td><td>The bank refused the check. The payment stops. Nothing is sent on.</td><td>937 of 13,088 (7.2%)</td></tr>
+ <tr><td><b>Never came back</b></td><td>No return from the bank window. Nothing is sent on.</td><td>2,668 of 13,088 (20.4%)</td></tr>
+</table></div>
+<ul>
+ <li>"Never came back" agrees with Worldpay's own "Abandoned" flag on 2,621 of 2,622 windows, 9 Sep to 16 Nov 2026.</li>
+ <li>Windows opened in the last 30 minutes of the count are left out, because they can still be open.</li>
+</ul>
+
+<h2>Part 4. Bank windows never returned from, by device</h2>
+<div class="card">
+<svg viewBox="0 0 920 300" role="img" aria-label="Never returned from, Europe, 9 Sep to 18 Nov 2026: phone or tablet 2,524 of 11,475 (22.0%), computer 142 of 1,593 (8.9%).">
+ <rect x="0" y="0" width="920" height="300" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Bank windows never returned from, by device</text>
+ <text x="20" y="56" font-size="13" fill="#5b6b7d">Europe, 9 Sep to 18 Nov 2026. Share of that device's bank windows, scale 0% to 30%.</text>
+ <text x="20" y="104" font-size="15" font-weight="700" fill="#1f2937">Phone or tablet</text>
+ <text x="20" y="124" font-size="12" fill="#5b6b7d">iPhone, iPad or Android</text>
+ <rect x="220" y="86" width="600" height="40" rx="8" fill="#e3e8ee"/><rect x="220" y="86" width="440" height="40" rx="8" fill="#d97706"/>
+ <text x="672" y="112" font-size="16" font-weight="700" fill="#1f2937">22.0% (2,524 of 11,475)</text>
+ <text x="20" y="176" font-size="15" font-weight="700" fill="#1f2937">Computer</text>
+ <text x="20" y="196" font-size="12" fill="#5b6b7d">Windows or Mac</text>
+ <rect x="220" y="158" width="600" height="40" rx="8" fill="#e3e8ee"/><rect x="220" y="158" width="178" height="40" rx="8" fill="#0f766e"/>
+ <text x="410" y="184" font-size="16" font-weight="700" fill="#1f2937">8.9% (142 of 1,593)</text>
+ <line x1="220" y1="208" x2="820" y2="208" stroke="#9fb0c3"/>
+ <text x="220" y="226" text-anchor="middle" font-size="12" fill="#5b6b7d">0%</text>
+ <text x="420" y="226" text-anchor="middle" font-size="12" fill="#5b6b7d">10%</text>
+ <text x="620" y="226" text-anchor="middle" font-size="12" fill="#5b6b7d">20%</text>
+ <text x="820" y="226" text-anchor="middle" font-size="12" fill="#5b6b7d">30%</text>
+ <rect x="20" y="242" width="880" height="44" rx="10" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="460" y="270" text-anchor="middle" font-size="14" fill="#1f2937">Every full week, 14 Sep to 15 Nov 2026: between 18.7% (235 of 1,254) and 22.3% (305 of 1,369).</text>
+</svg>
+</div>
+<ul>
+ <li>Phone or tablet (iPhone, iPad or Android): 2,524 of 11,475 bank windows were never returned from (22.0%).</li>
+ <li>Computer (Windows or Mac): 142 of 1,593 (8.9%).</li>
+ <li>Device not known: 2 of 20. They are in the Europe total and in neither row.</li>
+ <li>The rate is steady. Every full week from 14 Sep to 15 Nov 2026 was between 18.7% (235 of 1,254) and 22.3% (305 of 1,369).</li>
+ <li>Most are first orders of a subscription: 2,071 of the 2,668 (77.6%). We ask the bank to check these by design.</li>
+ <li>That is why the change for one-time orders on 28 Aug 2026 moved the total very little.</li>
+ <li>iPhone against Android, 9 Sep to 18 Nov 2026: Android 1,284 of 5,014 (25.6%), iPhone and iPad 1,240 of 6,461 (19.2%).</li>
+ <li>From 6 to 18 Nov 2026 the gap was 2 points: Android 197 of 774 (25.5%), iPhone and iPad 195 of 831 (23.5%). Always give the dates with this comparison.</li>
+</ul>
+<h3>What we ruled out</h3>
+<p>These three checks are from 13 to 28 Oct 2026. The shop's log is kept about 15 days, so they were not repeated.</p>
+<ul>
+ <li>The bank window did appear: for 468 of 481 windows never returned from (97.3%), and for 1,808 of 1,831 that finished (98.7%).</li>
+ <li>The wait before the window was the same: a middle value of 6.9 seconds against 6.8 seconds.</li>
+ <li>Shoppers who finish spend a middle value of 35.3 seconds on the bank's page.</li>
+</ul>
+<div class="warn"><b>Why shoppers do not come back is NOT ESTABLISHED.</b> Our logs stop when the bank's window opens. PAYMT-458 asks the shop to log two events: "challenge closed by shopper" and "returned from bank". The ticket status was softclose when read on 30 Nov 2026. Proposed owner, from that ticket: the Shop 2.0 storefront team, through Walter Portillo, to accept or reassign.</div>
+<div class="now"><b>Most still pay.</b> Of 2,446 bank windows never returned from with a full week to pay, 1,687 ended in a paid order within 7 days (69.0%). A paid order is the same order, or another paid order by the same customer.</div>
+
+<h2>Part 5. What to tell a shopper stuck at the bank step</h2>
+<div class="card">
+<svg viewBox="0 0 920 340" role="img" aria-label="Find where the shopper is: window open now, left the window, bank said no, or a rebill. Then say the line for that case.">
+ <rect x="0" y="0" width="920" height="340" rx="14" fill="#ffffff"/>
+ <rect x="330" y="18" width="260" height="56" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="460" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Where is the shopper?</text>
+ <text x="460" y="63" text-anchor="middle" font-size="12" fill="#1f2937">Check the order first</text>
+ <path d="M400 74 L120 112" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <path d="M440 74 L345 112" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <path d="M480 74 L575 112" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <path d="M520 74 L800 112" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#e1)"/>
+ <rect x="20" y="118" width="205" height="140" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="122" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#a16207">1. Window open now</text>
+ <text x="36" y="176" font-size="13" fill="#1f2937">Approve in the banking</text>
+ <text x="36" y="196" font-size="13" fill="#1f2937">app, or type the code.</text>
+ <text x="36" y="216" font-size="13" fill="#1f2937">Then come back to the</text>
+ <text x="36" y="236" font-size="13" fill="#1f2937">checkout page.</text>
+ <rect x="245" y="118" width="205" height="140" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="347" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#a16207">2. Left the window</text>
+ <text x="261" y="176" font-size="13" fill="#1f2937">The payment did not</text>
+ <text x="261" y="196" font-size="13" fill="#1f2937">go through. Try again.</text>
+ <text x="261" y="216" font-size="13" fill="#1f2937">If the bank asks, finish</text>
+ <text x="261" y="236" font-size="13" fill="#1f2937">its step and come back.</text>
+ <rect x="470" y="118" width="205" height="140" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="572" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">3. The bank said no</text>
+ <text x="486" y="176" font-size="13" fill="#1f2937">The payment stopped.</text>
+ <text x="486" y="196" font-size="13" fill="#1f2937">Contact the bank, or</text>
+ <text x="486" y="216" font-size="13" fill="#1f2937">use a different card.</text>
+ <rect x="695" y="118" width="205" height="140" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="797" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">4. A rebill</text>
+ <text x="711" y="176" font-size="13" fill="#1f2937">Nobody is at the</text>
+ <text x="711" y="196" font-size="13" fill="#1f2937">checkout. Send it to</text>
+ <text x="711" y="216" font-size="13" fill="#1f2937">the Payments team.</text>
+ <rect x="20" y="272" width="880" height="56" rx="12" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="460" y="296" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">Never promise the check. Say "if your bank asks".</text>
+ <text x="460" y="316" text-anchor="middle" font-size="13" fill="#1f2937">The bank decides, and the check does not run on every path.</text>
+ <defs><marker id="e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<div class="tw"><table>
+ <tr><th>Where the shopper is</th><th>Say this</th><th>Do not say</th></tr>
+ <tr><td><b>1. The bank's window is open now</b></td><td>"Your bank wants to check that it is you. Please approve the payment in your banking app, or type the code your bank sent you. Then come back to the checkout page."</td><td>"We can skip the bank's check."</td></tr>
+ <tr><td><b>2. The shopper left the bank's window, or it closed</b></td><td>"The payment did not go through, because the bank's check was not finished. Please try the payment again. If your bank asks again, finish its step and come back to the checkout page."</td><td>"Your bank declined your card." The bank did not refuse it.</td></tr>
+ <tr><td><b>3. The bank said no to the check</b></td><td>"Your bank did not pass its check, so the payment stopped. Please contact your bank, or use a different card."</td><td>"The payment is still going through."</td></tr>
+ <tr><td><b>4. A rebill was declined because the bank wants the check</b></td><td>Nobody is at the checkout on a rebill. Send it to the Payments team.</td><td>"Your bank will send you a check to finish."</td></tr>
+ <tr><td><b>Before the payment, the shopper asks what will happen</b></td><td>"Your bank may ask you to confirm the payment. If it does, finish its step and come back to the checkout page."</td><td>"Your bank will always ask you to confirm."</td></tr>
+</table></div>
+<p>If the shopper is stuck after a second try, send the order number to the Payments team.</p>
+
+<h2>Part 6. What has been proposed, and what is not known</h2>
+<p>Six fixes have been proposed. None is built. Each ticket status was softclose when read on 30 Nov 2026.</p>
+<div class="tw"><table>
+ <tr><th>Proposed fix</th><th>Ticket</th><th>Proposed owner (accept or reassign)</th></tr>
+ <tr><td>Show Apple Pay on iPhone, and add Google Pay in Europe</td><td>PAYMT-456</td><td>Payments (decision), Walter Portillo (build)</td></tr>
+ <tr><td>One line of help on the bank step on phones: approve in your bank app, then come back</td><td>PAYMT-459</td><td>Shop 2.0 storefront team (lead NOT ESTABLISHED)</td></tr>
+ <tr><td>A reminder about an hour after a bank window is left</td><td>PAYMT-461</td><td>Payments with marketing (marketing owner NOT ESTABLISHED)</td></tr>
+ <tr><td>Two log events, so we can see why shoppers leave</td><td>PAYMT-458</td><td>Shop 2.0 storefront team, through Walter Portillo</td></tr>
+ <tr><td>Test our bank step on Android phones</td><td>PAYMT-457</td><td>Payments with the Shop 2.0 storefront team</td></tr>
+ <tr><td>A warning before the bank step for Postepay cards (Italy)</td><td>PAYMT-460</td><td>Shop 2.0 storefront team (lead NOT ESTABLISHED)</td></tr>
+</table></div>
+<div class="warn"><b>NOT ESTABLISHED</b>
+<ul>
+ <li>Why shoppers do not come back. Proposed owner: the Shop 2.0 storefront team, through Walter Portillo (PAYMT-458).</li>
+ <li>Which banks use the banking app and which use a text-message code. Proposed owner: Payments, to accept or reassign.</li>
+ <li>The full list of checkout paths that show the check. Proposed owner: Payments, to accept or reassign.</li>
+ <li>How many bank windows a fix would bring back. Nothing is built, so nothing is measured. Proposed owner: the owner of each fix ticket.</li>
+ <li>Windows never returned from outside Europe. Proposed owner: Payments, to accept or reassign.</li>
+</ul></div>
+
+<h2>Quick answers</h2>
+<p class="q">Is passing the check the same as the bank's yes to the charge?</p>
+<p>No. The check comes first. The bank decides the charge after the check.</p>
+<p class="q">Can we turn the check off for a shopper?</p>
+<p>No. We send the bank a preference, and the bank decides. For the first order of a subscription in Europe, we ask the bank to check every time.</p>
+<p class="q">Will every shopper see a bank window?</p>
+<p>No. The bank decides, and the check does not run on every path. In the read of 27 Sep to 4 Oct 2026, no Canadian card ran the check. Say "if your bank asks".</p>
+<p class="q">How many shoppers leave at the bank step?</p>
+<p>We count bank windows, not shoppers. In Europe, 2,668 of 13,088 bank windows were never returned from (20.4%), 9 Sep to 18 Nov 2026.</p>
+<p class="q">Why do they leave?</p>
+<p>We do not know. It is NOT ESTABLISHED. Our logs stop when the bank's window opens.</p>
+<p class="q">Did the shopper pay later?</p>
+<p>Check the order. Of 2,446 bank windows never returned from with a full week to pay, 1,687 ended in a paid order within 7 days (69.0%).</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>3-D Secure (3DS)</b></td><td>The card schemes' identity check on an online card payment. Three-Domain Secure is the full name.</td></tr>
+ <tr><td><b>The card's bank</b></td><td>The bank that gave the shopper the card. It decides whether to ask, and it decides the charge.</td></tr>
+ <tr><td><b>Bank window</b></td><td>The bank's own page on the shopper's screen when it asks a question. We count these, not shoppers.</td></tr>
+ <tr><td><b>Never came back</b></td><td>No return from the bank window for that order. Nothing is sent on.</td></tr>
+ <tr><td><b>The bank said no</b></td><td>The shopper came back, but the bank refused the check. The payment stops.</td></tr>
+ <tr><td><b>One-time order</b></td><td>An order that is not part of a subscription.</td></tr>
+ <tr><td><b>First order of a subscription</b></td><td>The order that sets up a subscription. Also called a sign-up.</td></tr>
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, sent by us with no shopper present.</td></tr>
+ <tr><td><b>Mail order and telephone order (MOTO) account</b></td><td>A merchant account meant for orders taken by mail or telephone. The bank's check does not run on it.</td></tr>
+ <tr><td><b>Europe</b></td><td>In this guide: the euro, pound sterling and Swiss franc web accounts.</td></tr>
+ <tr><td><b>Middle value</b></td><td>Half the values are below it and half are above it.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>The Europe recount to 18 Nov 2026: workbook 3DS-Abandoned-Challenges-Europe-18Nov2026.xlsx (PAYMT-433). Sheets: Summary, What changed (sections 2, 3 and 5), By currency and device, By week, Ruled out, Definitions and Data gaps. The weekly counts add the three currencies.</li>
+ <li>What 3-D Secure is, and how many times the bank opens its window, 23 Sep to 16 Nov 2026. Source: the fact sheet "The identity check: 3-D Secure", 16 Nov 2026 (PAYMT-565). Rows F01 to F06, F09 and F10.</li>
+ <li>The interactive figure "The bank's identity check", 30 Nov 2026, in this folder, and the film of 16 Nov 2026 (PAYMT-565). Both use the count to 16 Nov 2026.</li>
+ <li>The six fix tickets PAYMT-456 to PAYMT-461: status and proposed owners read on 30 Nov 2026.</li>
+ <li>Canada: the Canada payment fields workbook of 4 Oct 2026 (in-house orchestrator programme), a read of 27 Sep to 4 Oct 2026.</li>
+ <li>Rebills: the guide "Why a card is declined", 30 Nov 2026 (PAYMT-628).</li>
+ <li>The bank window counts are read from the payments database's stored copy of the payment service log. The "paid within 7 days" count uses the order records pulled on 18 Nov 2026. The three ruled-out checks use the shop's live logs, 13 to 28 Oct 2026.</li>
+ <li>No money values. Written with the training-writing rules. Built 30 Nov 2026.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

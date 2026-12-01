@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Replaced Card Still Works</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2937;--muted:#5b6b7d;--line:#dbe2ea;--teal:#0f766e;--tealbg:#e6f6f3;--gold:#a16207;--goldbg:#fdf6e3;--red:#b91c1c;--redbg:#fdeeee;--blue:#1e40af;--bluebg:#eaf0fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0 0 6px}h2{font-size:24px;margin:40px 0 10px;padding-top:6px;border-top:3px solid var(--line)}h3{font-size:19px;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.warn{background:var(--redbg);border:1px solid #f5c2c2;border-radius:12px;padding:12px 16px;margin:12px 0}.warn b{color:var(--red)}
+.now{background:var(--bluebg);border:1px solid #c7d6f8;border-radius:12px;padding:12px 16px;margin:12px 0}.now b{color:var(--blue)}
+svg{width:100%;height:auto;display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.q{font-weight:700;margin-top:14px}.key{font-size:14px;color:var(--muted)}.src{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+</style></head><body><div class="wrap">
+
+<h1>A replaced card still works</h1>
+<p class="sub">Why a subscription can keep paying after the bank sends the customer a new card, and when it cannot. For Customer Service. Facts as recorded to 30 November 2026.</p>
+<p class="guide-video-link" style="margin:12px 0;font:600 15px 'Segoe UI',Arial,sans-serif"><a href="Guide-Video-A-Replaced-Card-Still-Works-01Dec2026.mp4">Watch this guide as a 3-minute video, voiced</a></p>
+
+<div class="card">
+<svg viewBox="0 0 920 400" role="img" aria-label="The bank sends the customer a new card. Three things can keep the subscription paying: the card updater on Worldpay, the network token on Apple Pay, and the customer adding the new card. Our own network tokens are planned, not live.">
+ <rect x="0" y="0" width="920" height="400" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">The bank sends a new card. What keeps the subscription paying?</text>
+ <rect x="20" y="60" width="170" height="250" rx="14" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <rect x="48" y="80" width="114" height="70" rx="8" fill="#d5dde6" stroke="#9fb0c3"/>
+ <line x1="52" y1="84" x2="158" y2="146" stroke="#b91c1c" stroke-width="3"/>
+ <text x="105" y="170" text-anchor="middle" font-size="13" fill="#5b6b7d">old card on file</text>
+ <rect x="48" y="186" width="114" height="70" rx="8" fill="#c8a24a" stroke="#a16207"/>
+ <text x="105" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">NEW CARD</text>
+ <text x="105" y="278" text-anchor="middle" font-size="13" fill="#1f2937">from the bank:</text>
+ <text x="105" y="296" text-anchor="middle" font-size="13" fill="#1f2937">new date or number</text>
+ <path d="M190 185 H222 M222 92 V290" stroke="#5b6b7d" stroke-width="2" fill="none"/>
+ <path d="M222 92 H236" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#s1)"/>
+ <path d="M222 156 H236" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#s1)"/>
+ <path d="M222 220 H236" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#s1)"/>
+ <path d="M222 290 H236" stroke="#9fb0c3" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#s2)"/>
+ <rect x="242" y="64" width="658" height="56" rx="10" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="260" y="88" font-size="16" font-weight="800" fill="#1e40af">1. Card updater</text>
+ <text x="260" y="109" font-size="13" fill="#1f2937">Worldpay only. The answer comes back inside the payment reply.</text>
+ <text x="884" y="88" text-anchor="end" font-size="16" font-weight="700" fill="#1f2937">1,227 answers in one month</text>
+ <text x="884" y="109" text-anchor="end" font-size="12" fill="#5b6b7d">9 Sep to 8 Oct 2026</text>
+ <rect x="242" y="128" width="658" height="56" rx="10" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="260" y="152" font-size="16" font-weight="800" fill="#0f766e">2. Network token</text>
+ <text x="260" y="173" font-size="13" fill="#1f2937">Apple Pay today. The card network keeps the token current.</text>
+ <text x="884" y="152" text-anchor="end" font-size="16" font-weight="700" fill="#1f2937">4,322 rebills, 0 updater answers</text>
+ <text x="884" y="173" text-anchor="end" font-size="12" fill="#5b6b7d">7 to 25 Oct 2026</text>
+ <rect x="242" y="192" width="658" height="56" rx="10" fill="#0f766e"/>
+ <text x="260" y="216" font-size="16" font-weight="800" fill="#ffffff">3. The customer adds the new card</text>
+ <text x="260" y="237" font-size="13" fill="#e6f6f3">Works on every processor.</text>
+ <text x="884" y="216" text-anchor="end" font-size="16" font-weight="700" fill="#ffffff">821 of 1,025 paid (80.1%)</text>
+ <text x="884" y="237" text-anchor="end" font-size="12" fill="#e6f6f3">a different card, after a dead card, rebills</text>
+ <rect x="242" y="262" width="658" height="56" rx="10" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="260" y="286" font-size="16" font-weight="800" fill="#5b6b7d">4. Our own network tokens</text>
+ <text x="260" y="307" font-size="13" fill="#5b6b7d">Beside each card in our vault, for every processor.</text>
+ <rect x="770" y="276" width="114" height="28" rx="6" fill="#ffffff" stroke="#5b6b7d"/>
+ <text x="827" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="#5b6b7d">PLANNED</text>
+ <rect x="20" y="334" width="880" height="50" rx="10" fill="#fdeeee" stroke="#e8a0a0"/>
+ <text x="40" y="356" font-size="14" font-weight="700" fill="#b91c1c">No updater answer comes back from the Network Merchants Inc. (NMI) gateway or from Nuvei.</text>
+ <text x="40" y="375" font-size="13" fill="#1f2937">0 of 26,334 NMI requests and 0 of 4,593 Nuvei requests used a card stored there. NMI 15 to 25 Oct, Nuvei 14 to 25 Oct 2026.</text>
+ <defs>
+  <marker id="s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker>
+  <marker id="s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#9fb0c3" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+
+<div class="now"><b>The short answer.</b> A subscription keeps paying on a replaced card only in some cases. On Worldpay, the card updater can send us the new details. On Apple Pay, the card network keeps the token current. On every other path, the customer must add the new card.</div>
+
+<div class="now"><b>Two guides, one job.</b> This guide explains what happens when a bank replaces a card. The guide "Why a card is declined" (PAYMT-628) explains every decline reason. The guide "The Network Transaction ID and the network token" (PAYMT-197) explains how a token works.</div>
+
+<h2>Part 1. What happens when a bank replaces a card</h2>
+<div class="card">
+<svg viewBox="0 0 920 380" role="img" aria-label="The saved card stays on the subscription. The bank replaces the card. The rebill uses the old details, and the bank declines it. After a dead card, the same card paid 63 of 4,355 times on the next try. A different card paid 821 of 1,025 times.">
+ <rect x="0" y="0" width="920" height="380" rx="14" fill="#ffffff"/>
+ <rect x="20" y="30" width="200" height="140" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="120" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">1. Saved card</text>
+ <rect x="60" y="74" width="120" height="58" rx="6" fill="#d5dde6" stroke="#9fb0c3"/>
+ <text x="120" y="100" text-anchor="middle" font-size="12" fill="#1f2937">Visa ending 4242</text>
+ <text x="120" y="120" text-anchor="middle" font-size="12" fill="#1f2937">expires 09/26</text>
+ <text x="120" y="156" text-anchor="middle" font-size="13" fill="#5b6b7d">on the subscription</text>
+ <path d="M220 100 H248" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#p1)"/>
+ <rect x="254" y="30" width="200" height="140" rx="12" fill="#fdf6e3" stroke="#d6a84a"/>
+ <text x="354" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#a16207">2. The bank replaces it</text>
+ <text x="354" y="88" text-anchor="middle" font-size="13" fill="#1f2937">expired, lost, stolen,</text>
+ <text x="354" y="108" text-anchor="middle" font-size="13" fill="#1f2937">or the account closed</text>
+ <text x="354" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">new date or new number</text>
+ <path d="M454 100 H482" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#p1)"/>
+ <rect x="488" y="30" width="200" height="140" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="588" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">3. The rebill runs</text>
+ <text x="588" y="88" text-anchor="middle" font-size="13" fill="#1f2937">on the old details</text>
+ <text x="588" y="120" text-anchor="middle" font-size="13" fill="#1f2937">the customer</text>
+ <text x="588" y="140" text-anchor="middle" font-size="13" fill="#1f2937">is not there</text>
+ <path d="M688 100 H716" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#p2)"/>
+ <rect x="722" y="30" width="178" height="140" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="811" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">DECLINED</text>
+ <line x1="740" y1="76" x2="882" y2="76" stroke="#e8a0a0"/>
+ <text x="811" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">"Expired card"</text>
+ <text x="811" y="128" text-anchor="middle" font-size="13" fill="#5b6b7d">or</text>
+ <text x="811" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">"Account Closed"</text>
+ <text x="20" y="208" font-size="16" font-weight="700" fill="#1f2937">After a dead card, the next try for the rebill paid:</text>
+ <rect x="20" y="222" width="430" height="110" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="40" y="252" font-size="16" font-weight="700" fill="#5b6b7d">Same card again</text>
+ <text x="40" y="288" font-size="26" font-weight="700" fill="#1f2937">63 of 4,355 (1.4%)</text>
+ <rect x="40" y="304" width="390" height="12" rx="6" fill="#e3e8ee"/><rect x="40" y="304" width="6" height="12" rx="3" fill="#b91c1c"/>
+ <rect x="470" y="222" width="430" height="110" rx="12" fill="#e6f6f3" stroke="#3fb3a2"/>
+ <text x="490" y="252" font-size="16" font-weight="700" fill="#0f766e">A different card</text>
+ <text x="490" y="288" font-size="26" font-weight="700" fill="#1f2937">821 of 1,025 (80.1%)</text>
+ <rect x="490" y="304" width="390" height="12" rx="6" fill="#cdeee7"/><rect x="490" y="304" width="312" height="12" rx="6" fill="#0f766e"/>
+ <text x="460" y="360" text-anchor="middle" font-size="13" fill="#5b6b7d">Rebills, United States, Canada and Europe, 1 Jan to 16 Oct 2026. Dead card: closed, lost, stolen or invalid. The card digits are made up.</text>
+ <defs>
+  <marker id="p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker>
+  <marker id="p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#b91c1c" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+<ul>
+ <li>A rebill is a later charge of a subscription. It charges the card the customer saved. The customer is not there.</li>
+ <li>Banks replace cards. A card expires, is lost or stolen, or the account closes.</li>
+ <li>The new card has a new expiry date or a new number. Our saved card still holds the old details.</li>
+ <li>If nothing updates the saved card, the bank declines the rebill. The reason is "Expired card" or "Account Closed".</li>
+</ul>
+<p>Trying the old card again rarely fixes this: 63 of 4,355 (1.4%) after a dead card. A different card paid 821 of 1,025 (80.1%).</p>
+<div class="tw"><table>
+ <tr><th>After this decline</th><th>Same card again, next try</th><th>A different card</th></tr>
+ <tr><td><b>Dead card</b> (closed, lost, stolen or invalid)</td><td>63 of 4,355 (1.4%)</td><td>821 of 1,025 (80.1%)</td></tr>
+ <tr><td><b>Expired card</b></td><td>133 of 822 (16.2%)</td><td>74 of 98 (75.5%)</td></tr>
+</table></div>
+<p class="note">Rebills, United States, Canada and Europe, 1 January to 16 October 2026. Measured 31 October 2026. After an expired card, the records do not say why the same card paid: the customer updated the date, or an updater did. That cause is NOT ESTABLISHED for each row.</p>
+
+<h2>Part 2. The card updater answers</h2>
+<div class="card">
+<svg viewBox="0 0 920 500" role="img" aria-label="We send the card number from our own vault to three processors. Only Worldpay sends a card updater answer back. In one month Worldpay sent 1,227 answers: account closed 469, new expiry 372, new number 311, contact the cardholder 75. The NMI gateway and Nuvei send no answer, because we store no cards there.">
+ <rect x="0" y="0" width="920" height="500" rx="14" fill="#ffffff"/>
+ <rect x="20" y="40" width="170" height="300" rx="14" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="105" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">Our card vault</text>
+ <text x="105" y="102" text-anchor="middle" font-size="13" fill="#1f2937">We keep the card.</text>
+ <text x="105" y="122" text-anchor="middle" font-size="13" fill="#1f2937">We send the card</text>
+ <text x="105" y="142" text-anchor="middle" font-size="13" fill="#1f2937">number on each</text>
+ <text x="105" y="162" text-anchor="middle" font-size="13" fill="#1f2937">charge.</text>
+ <rect x="45" y="200" width="120" height="50" rx="6" fill="#d5dde6" stroke="#9fb0c3"/>
+ <text x="105" y="230" text-anchor="middle" font-size="12" fill="#1f2937">saved card</text>
+ <text x="105" y="290" text-anchor="middle" font-size="12" fill="#5b6b7d">subscriptions and</text>
+ <text x="105" y="308" text-anchor="middle" font-size="12" fill="#5b6b7d">card-on-file orders</text>
+ <path d="M190 88 H262" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#u1)"/>
+ <path d="M262 122 H196" stroke="#0f766e" stroke-width="3" fill="none" marker-end="url(#u2)"/>
+ <text x="226" y="80" text-anchor="middle" font-size="11" fill="#5b6b7d">charge</text>
+ <text x="226" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">answer</text>
+ <path d="M190 210 H262" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#u1)"/>
+ <path d="M190 300 H262" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#u1)"/>
+ <rect x="268" y="56" width="250" height="96" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="286" y="84" font-size="16" font-weight="800" fill="#0f766e">Worldpay</text>
+ <text x="286" y="108" font-size="13" fill="#1f2937">The updater answer comes back</text>
+ <text x="286" y="128" font-size="13" fill="#1f2937">inside the payment reply.</text>
+ <rect x="268" y="166" width="250" height="84" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="286" y="192" font-size="16" font-weight="800" fill="#5b6b7d">NMI gateway</text>
+ <text x="286" y="214" font-size="13" fill="#1f2937">0 of 26,334 requests used</text>
+ <text x="286" y="234" font-size="13" fill="#1f2937">a card stored at NMI. No answer.</text>
+ <rect x="268" y="262" width="250" height="84" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2"/>
+ <text x="286" y="288" font-size="16" font-weight="800" fill="#5b6b7d">Nuvei</text>
+ <text x="286" y="310" font-size="13" fill="#1f2937">0 of 4,593 requests used</text>
+ <text x="286" y="330" font-size="13" fill="#1f2937">a card stored at Nuvei. No answer.</text>
+ <text x="548" y="66" font-size="15" font-weight="700" fill="#1f2937">Worldpay updater answers, one month</text>
+ <text x="548" y="86" font-size="12" fill="#5b6b7d">9 Sep to 8 Oct 2026, every Worldpay account</text>
+ <text x="548" y="118" font-size="13" fill="#1f2937">501 account closed</text>
+ <rect x="730" y="106" width="140" height="16" rx="4" fill="#b91c1c"/><text x="876" y="119" font-size="13" font-weight="700" fill="#1f2937">469</text>
+ <text x="548" y="148" font-size="13" fill="#1f2937">502 new expiry date</text>
+ <rect x="730" y="136" width="111" height="16" rx="4" fill="#0f766e"/><text x="847" y="149" font-size="13" font-weight="700" fill="#1f2937">372</text>
+ <text x="548" y="178" font-size="13" fill="#1f2937">500 new card number</text>
+ <rect x="730" y="166" width="93" height="16" rx="4" fill="#1e40af"/><text x="829" y="179" font-size="13" font-weight="700" fill="#1f2937">311</text>
+ <text x="548" y="208" font-size="13" fill="#1f2937">504 contact the cardholder</text>
+ <rect x="730" y="196" width="22" height="16" rx="4" fill="#a16207"/><text x="758" y="209" font-size="13" font-weight="700" fill="#1f2937">75</text>
+ <line x1="548" y1="226" x2="896" y2="226" stroke="#dbe2ea"/>
+ <text x="548" y="250" font-size="15" font-weight="700" fill="#1f2937">Total 1,227</text>
+ <text x="548" y="272" font-size="13" fill="#5b6b7d">508 of them rode on approved charges.</text>
+ <rect x="20" y="370" width="880" height="114" rx="12" fill="#eaf0fd" stroke="#6b8de3"/>
+ <text x="40" y="396" font-size="15" font-weight="700" fill="#1e40af">What we do with a Worldpay answer today</text>
+ <text x="40" y="422" font-size="13" fill="#1f2937">502 new expiry date: we save the new date on the saved card. Live since 16 Oct 2026.</text>
+ <text x="40" y="444" font-size="13" fill="#1f2937">501 account closed: that card is not charged again, for any subscription. Live since 29 Oct 2026.</text>
+ <text x="40" y="466" font-size="13" fill="#1f2937">504 contact the cardholder: counted only, charges do not stop. 500 new number: see "What we cannot tell you".</text>
+ <defs>
+  <marker id="u1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker>
+  <marker id="u2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#0f766e" stroke-width="1.6"/></marker>
+ </defs>
+</svg>
+</div>
+<p>The card updater is a card network service. It is also called the Account Updater. It tells the merchant a card's new number, a new expiry date, or that the account is closed.</p>
+<h3>On Worldpay, the answer comes back</h3>
+<ul>
+ <li>Every Worldpay merchant account is enrolled in the updater. Payments stated this on 13 October 2026.</li>
+ <li>The answer arrives inside the payment reply, with a code: 500, 501, 502 or 504.</li>
+ <li>From 9 September to 8 October 2026, Worldpay sent 1,227 updater answers.</li>
+ <li>Account closed 469, new expiry date 372, new number 311, contact the cardholder 75. 508 rode on approved charges.</li>
+ <li>Worldpay lifecycle refusals with an updater answer said "account closed" (501) 124 of 128 times (96.9%), same month.</li>
+ <li>Of the 372 new expiry dates, 280 were on saved cards: 126 rebills, 84 one-time orders and 70 sign-ups. 92 were on cards typed at the checkout.</li>
+</ul>
+<h3>What we do with the answer</h3>
+<div class="tw"><table>
+ <tr><th>Answer</th><th>What happens today</th><th>Live since</th></tr>
+ <tr><td><b>502 new expiry date</b></td><td>We save the new date on the saved card.</td><td>16 Oct 2026. Octopus pull request 10201, Pablo Ferrari.</td></tr>
+ <tr><td><b>501 account closed</b></td><td>That card is not charged again, for any subscription. It stays blocked until the card has a new number or a new expiry date, or a successful payment with the customer present. Entering the same closed card again does not unblock it.</td><td>29 Oct 2026. Octopus pull requests 10462 and 10478, Devin Stockwell.</td></tr>
+ <tr><td><b>504 contact the cardholder</b></td><td>Counted only. Charges do not stop.</td><td>29 Oct 2026 (rules workbook, 10 Nov 2026).</td></tr>
+ <tr><td><b>500 new card number</b></td><td>See "What we cannot tell you" below.</td><td>NOT ESTABLISHED</td></tr>
+</table></div>
+<p class="note">Dates are the merge dates. Each change reached production the same day. How many saved cards were changed or blocked since then is not measured.</p>
+<h3>On the Network Merchants Inc. (NMI) gateway and Nuvei, nothing comes back</h3>
+<ul>
+ <li>An updater checks only the cards stored at its own processor.</li>
+ <li>We keep the card in our own vault. We send the card number on every charge.</li>
+ <li>NMI gateway: 0 of 26,334 requests used a card stored at NMI, 15 to 25 October 2026.</li>
+ <li>Nuvei: 0 of 4,593 requests used a card stored at Nuvei, 14 to 25 October 2026.</li>
+ <li>So the updater at these two processors has none of our cards to check. No answer comes back.</li>
+</ul>
+<div class="warn"><b>The United States and Canada.</b> In the United States, ordinary saved cards on subscriptions go through the NMI gateway. In Canada, they go through Nuvei. Worldpay carries only the Apple Pay and Google Pay subscription charges there. Devin Stockwell recorded this on 13 October 2026. On the NMI gateway, 11 to 24 October 2026, 662 of 5,611 rebill refusals (11.8%) were "Account Closed" (496) or "Expired card" (166).</div>
+
+<h2>Part 3. Why a phone wallet card keeps working</h2>
+<div class="card">
+<svg viewBox="0 0 920 430" role="img" aria-label="An Apple Pay rebill carries a network token. The card network keeps the token current when the bank replaces the card. 4,322 Apple Pay rebill requests got 0 updater answers. A closed account still declines: 425 times. Our own network tokens are planned, not live.">
+ <rect x="0" y="0" width="920" height="430" rx="14" fill="#ffffff"/>
+ <text x="20" y="34" font-size="18" font-weight="700" fill="#1f2937">Apple Pay: the token stays, the card behind it changes</text>
+ <rect x="20" y="56" width="150" height="230" rx="22" fill="#f4f6f9" stroke="#5b6b7d" stroke-width="2"/>
+ <rect x="40" y="86" width="110" height="64" rx="8" fill="#1e40af"/>
+ <text x="95" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">NETWORK</text>
+ <text x="95" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">TOKEN</text>
+ <text x="95" y="176" text-anchor="middle" font-size="12" fill="#1f2937">Apple Pay on</text>
+ <text x="95" y="194" text-anchor="middle" font-size="12" fill="#1f2937">the phone</text>
+ <text x="95" y="262" text-anchor="middle" font-size="12" fill="#5b6b7d">the same token</text>
+ <text x="95" y="278" text-anchor="middle" font-size="12" fill="#5b6b7d">every month</text>
+ <path d="M150 118 H222" stroke="#1e40af" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+ <rect x="228" y="56" width="250" height="230" rx="14" fill="#eaf0fd" stroke="#6b8de3" stroke-width="2"/>
+ <text x="353" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">The card network</text>
+ <text x="353" y="104" text-anchor="middle" font-size="12" fill="#1f2937">links the token to a card</text>
+ <rect x="252" y="122" width="90" height="56" rx="6" fill="#d5dde6" stroke="#9fb0c3"/>
+ <line x1="256" y1="126" x2="338" y2="174" stroke="#b91c1c" stroke-width="3"/>
+ <text x="297" y="196" text-anchor="middle" font-size="12" fill="#5b6b7d">old card</text>
+ <path d="M342 150 H362" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#t1)"/>
+ <rect x="366" y="122" width="90" height="56" rx="6" fill="#c8a24a" stroke="#a16207"/>
+ <text x="411" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">NEW CARD</text>
+ <text x="411" y="196" text-anchor="middle" font-size="12" fill="#5b6b7d">new card</text>
+ <text x="353" y="234" text-anchor="middle" font-size="13" fill="#1f2937">The bank reissues the card.</text>
+ <text x="353" y="254" text-anchor="middle" font-size="13" fill="#1f2937">The network moves the link.</text>
+ <path d="M478 150 H520" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#t1)"/>
+ <rect x="526" y="56" width="374" height="110" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="546" y="86" font-size="15" font-weight="700" fill="#0f766e">Apple Pay rebills, 7 to 25 Oct 2026</text>
+ <text x="546" y="120" font-size="24" font-weight="700" fill="#1f2937">4,322 requests</text>
+ <text x="546" y="148" font-size="14" fill="#1f2937">0 updater answers received</text>
+ <rect x="526" y="176" width="374" height="110" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="546" y="204" font-size="15" font-weight="700" fill="#b91c1c">A closed account still declines</text>
+ <text x="546" y="238" font-size="24" font-weight="700" fill="#1f2937">425 "Closed account"</text>
+ <text x="546" y="266" font-size="13" fill="#1f2937">same two accounts: United States 348, Canada 77</text>
+ <rect x="20" y="310" width="880" height="104" rx="12" fill="#f4f6f9" stroke="#9fb0c3" stroke-width="2" stroke-dasharray="6 4"/>
+ <rect x="770" y="324" width="114" height="28" rx="6" fill="#ffffff" stroke="#5b6b7d"/>
+ <text x="827" y="343" text-anchor="middle" font-size="13" font-weight="800" fill="#5b6b7d">PLANNED</text>
+ <text x="40" y="340" font-size="15" font-weight="700" fill="#5b6b7d">Next: our own network tokens, not live</text>
+ <text x="40" y="364" font-size="13" fill="#1f2937">A token beside each card in our vault, under Unicity's own Token Requestor ID.</text>
+ <text x="40" y="386" font-size="13" fill="#1f2937">The aim: every saved card works like Apple Pay, at every processor that accepts it.</text>
+ <text x="40" y="404" font-size="13" fill="#1f2937">The card number stays as the fallback.</text>
+ <defs><marker id="t1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<ul>
+ <li>A network token is a stand-in card number. Visa or Mastercard issues it for one card and one company.</li>
+ <li>An Apple Pay payment carries a network token, not the card number.</li>
+ <li>When the bank reissues the card, the card network keeps the token current. There is no new number for an updater to send.</li>
+ <li>From 7 to 25 October 2026, we sent 4,322 Apple Pay rebill requests on the United States recurring account and the Canada web account.</li>
+ <li>3,411 were in the United States and 911 in Canada.</li>
+ <li>Worldpay sent 0 updater answers on them.</li>
+ <li>A token does not save a closed account. The same two accounts returned "Closed account" (bank code 46) 425 times (United States 348, Canada 77).</li>
+</ul>
+<h3>Our own network tokens are planned, not live</h3>
+<ul>
+ <li>On 4 November 2026, the vault held 678,792 saved cards. 636,026 were plain card numbers.</li>
+ <li>The rest were tokens: 34,548 Apple Pay, 929 Google Pay and 7,289 other stored tokens.</li>
+ <li>The vault holds the cards for subscriptions and for card-on-file orders.</li>
+ <li>Unicity does not have its own Token Requestor ID yet. This is our company's registration at Visa and Mastercard to ask for tokens.</li>
+ <li>The plan, set on 15 October 2026, is to ask Visa and Mastercard directly, under our own ID.</li>
+ <li>A token that a processor owns does not count. It cannot move with us to another processor.</li>
+</ul>
+<div class="now"><b>Do not mix the two.</b> The network token stands in for the card. The Network Transaction ID (NTI) is the receipt number of a subscription's first payment. A new card does not change how the NTI works. The guide "The Network Transaction ID and the network token" (PAYMT-197) explains both.</div>
+
+<h2>Part 4. What to tell a customer with a new card</h2>
+<div class="card">
+<svg viewBox="0 0 920 420" role="img" aria-label="The customer says the bank sent a new card. Was the last order declined? If yes, read the reason: expired or closed means add the current card, then use Send Now. If no, ask the customer to add the new card now, because the update is not on every card.">
+ <rect x="0" y="0" width="920" height="420" rx="14" fill="#ffffff"/>
+ <rect x="230" y="20" width="460" height="56" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="460" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">The customer: "My bank sent me a new card."</text>
+ <path d="M460 76 V96" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+ <rect x="280" y="102" width="360" height="52" rx="26" fill="#fdf6e3" stroke="#d6a84a" stroke-width="2"/>
+ <text x="460" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#a16207">1. Was the last order declined?</text>
+ <path d="M280 128 H160 V178" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+ <path d="M640 128 H760 V178" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+ <text x="220" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">YES</text>
+ <text x="700" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">NO</text>
+ <rect x="20" y="184" width="420" height="150" rx="12" fill="#fdeeee" stroke="#e8a0a0" stroke-width="2"/>
+ <text x="40" y="212" font-size="15" font-weight="700" fill="#b91c1c">2. Read the reason on the order</text>
+ <text x="40" y="238" font-size="13" fill="#1f2937">"Expired card" or "Account Closed": no retry.</text>
+ <text x="40" y="266" font-size="14" font-weight="700" fill="#1f2937">3. Say:</text>
+ <text x="40" y="288" font-size="13" fill="#1f2937">"Please add your current card. Then use Send Now</text>
+ <text x="40" y="308" font-size="13" fill="#1f2937">if you want this month's order."</text>
+ <rect x="480" y="184" width="420" height="150" rx="12" fill="#e6f6f3" stroke="#3fb3a2" stroke-width="2"/>
+ <text x="500" y="212" font-size="15" font-weight="700" fill="#0f766e">2. Say:</text>
+ <text x="500" y="238" font-size="13" fill="#1f2937">"Please add your new card to your subscription now.</text>
+ <text x="500" y="260" font-size="13" fill="#1f2937">Your bank may send us the new details, but not on</text>
+ <text x="500" y="282" font-size="13" fill="#1f2937">every card. Adding it makes sure the next order</text>
+ <text x="500" y="304" font-size="13" fill="#1f2937">is paid."</text>
+ <rect x="20" y="350" width="880" height="54" rx="12" fill="#f4f6f9" stroke="#9fb0c3"/>
+ <text x="40" y="374" font-size="14" font-weight="700" fill="#b91c1c">Do not say: "Your new card updates by itself." "We will keep trying the old card."</text>
+ <text x="40" y="394" font-size="13" fill="#1f2937">The same closed card does not unblock it. A new number, a new expiry date or a paid order with the customer present does.</text>
+ <defs><marker id="c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#5b6b7d" stroke-width="1.6"/></marker></defs>
+</svg>
+</div>
+<p>One answer works on every path: the customer adds the new card.</p>
+<div class="tw"><table>
+ <tr><th>The customer says</th><th>Say this</th><th>Do not say</th></tr>
+ <tr><td><b>"My bank sent me a new card."</b> No order declined yet.</td><td>"Please add your new card to your subscription now. Your bank may send us the new details, but not on every card. Adding it makes sure the next order is paid."</td><td>"Your new card updates by itself."</td></tr>
+ <tr><td><b>"My order was declined. My card expired."</b></td><td>"The card on your subscription needs to be replaced. Please add your current card, then use Send Now if you want this month's order."</td><td>"We will keep trying it."</td></tr>
+ <tr><td><b>"My order was declined. My bank closed the account."</b></td><td>"Your bank says this card account is closed. Please add your current card, or a different card. Then use Send Now if you want this month's order."</td><td>"Enter the same card again and it will work."</td></tr>
+ <tr><td><b>"I pay with Apple Pay. Do I need to do anything?"</b></td><td>"Apple Pay uses a stand-in number that the card network keeps up to date. If your bank closed the account, please add a different card."</td><td>"Apple Pay never declines."</td></tr>
+ <tr><td><b>"My card was replaced, but my subscription still paid. How?"</b></td><td>"Your bank or the card network sent us the new details." For the exact reason on one order, ask the Payments team.</td><td>A guess about which tool did it.</td></tr>
+</table></div>
+<div class="now"><b>United States and Canada rebills.</b> An expired or closed card is in the UPDATE group. The system does not retry it. The customer must add a new card. The retry days are in the guide "The new dunning program, to date" (PAYMT-403). The decline groups are in the Customer Service guide "Subscription declines" (PAYMT-403).</div>
+
+<h2>What we cannot tell you</h2>
+<div class="warn"><b>NOT ESTABLISHED.</b> These facts are not in any record read for this guide. Each has a proposed owner, to accept or reassign.
+<ul>
+ <li>How many saved cards got a new expiry date since 16 October 2026, and how many closed cards were blocked since 29 October 2026. Not measured. Proposed owner: Devin Stockwell, author of the monthly saved-card outcome report (UnityDB pull request 291).</li>
+ <li>What happens to a new card number (answer 500). Devin Stockwell's recap of 9 October 2026 says Worldpay swaps the number on its side, and we see only the new expiry date. Worldpay has not confirmed this in writing. Proposed owner: Payments.</li>
+ <li>Whether the NMI updater can check cards that we send it. Payments asked NMI support on 28 October 2026 (ticket 1338770). NMI's AI assistant replied the same day. By NMI's documentation, the updater checks only cards stored in NMI's Customer Vault or NMI subscriptions. A list of cards we send is not a documented option. No human answer is on record. The ticket closed as solved on 2 November 2026. Proposed owner: Payments.</li>
+ <li>Whether Nuvei's updater is switched on for our Canada account. Proposed owner: Payments.</li>
+ <li>Whether Google Pay rebills behave like Apple Pay. No Google Pay rebills ran on the United States recurring account or the Canada web account. Proposed owner: Payments.</li>
+ <li>Worldpay's own confirmation of why Apple Pay rebills get no updater answer. The reason above comes from vendor documentation. Proposed owner: Payments.</li>
+ <li>How many dead or expired rebills an updater or a network token would save. Proposed owner: Payments.</li>
+</ul></div>
+
+<h2>Quick answers</h2>
+<p class="q">The bank sent the customer a new card. Does the subscription stop?</p>
+<p>It depends on the path. On Worldpay, the updater can send us a new expiry date. On Apple Pay, the network keeps the token current. On the NMI gateway and Nuvei, nothing updates the card. The customer must add it.</p>
+<p class="q">Can we try the old card once more?</p>
+<p>After a dead card, the same card paid on the next try 63 of 4,355 times (1.4%). A different card paid 821 of 1,025 times (80.1%). Ask for the new card.</p>
+<p class="q">The customer entered the same closed card again. Why is it still declined?</p>
+<p>A card that the updater reports closed stays blocked. It clears with a new number, a new expiry date, or a successful payment with the customer present. Ask for the current card.</p>
+<p class="q">Do we have network tokens?</p>
+<p>Today we see them work on Apple Pay rebills. Google Pay is NOT ESTABLISHED. Our own network tokens for every saved card are planned, not live.</p>
+<p class="q">Is the network token the same as the Network Transaction ID?</p>
+<p>No. The token stands in for the card. The NTI is the receipt number of a subscription's first payment.</p>
+
+<h2>Words in this guide</h2>
+<table class="key">
+ <tr><td><b>Rebill</b></td><td>A later charge of a subscription, sent by us with no customer present.</td></tr>
+ <tr><td><b>Saved card</b></td><td>A card the customer saved with us, for a subscription or for later orders (card on file).</td></tr>
+ <tr><td><b>Card vault</b></td><td>Where Unicity keeps its customers' saved cards.</td></tr>
+ <tr><td><b>Card updater (Account Updater)</b></td><td>A card network service that tells a merchant a card's new number, new expiry date, or that the account is closed.</td></tr>
+ <tr><td><b>Network token</b></td><td>A stand-in card number from Visa or Mastercard for one card and one company. The network keeps it current when the bank reissues the card.</td></tr>
+ <tr><td><b>Token Requestor ID</b></td><td>A company's registration at Visa or Mastercard to ask for tokens. The tokens belong to that company.</td></tr>
+ <tr><td><b>Network Transaction ID (NTI)</b></td><td>The receipt number of a subscription's first payment. A different thing from a network token.</td></tr>
+ <tr><td><b>Processor</b></td><td>The company that sends our payment to the card's bank, for example Worldpay or Nuvei.</td></tr>
+ <tr><td><b>NMI gateway</b></td><td>The Network Merchants Inc. (NMI) card gateway, used for United States subscriptions.</td></tr>
+ <tr><td><b>Dead card</b></td><td>A card that is closed, lost, stolen or invalid.</td></tr>
+ <tr><td><b>Send Now</b></td><td>The customer, or Customer Service, places the subscription order right away.</td></tr>
+</table>
+
+<p class="src"><b>Sources.</b></p>
+<ul class="src">
+ <li>Fact sheet 6, "A replaced card still works", 26 Nov 2026 (PAYMT-631), and the film script of the same day.</li>
+ <li>The Decline Intelligence design document (DD-007, ticket PAYMT-475): rebills, United States, Canada and Europe, 1 Jan to 16 Oct 2026, measured 31 Oct 2026.</li>
+ <li>Worldpay updater answers by order type, 9 Sep to 8 Oct 2026 (posted to ORD-8590 on 8 Oct 2026). The answers to the dunning questions of 13 Oct 2026 (PAYMT-414).</li>
+ <li>The answers to dunning questions 10 to 14, 26 Oct 2026 (PAYMT-440). The payment service log, 7 to 25 Oct 2026. The NMI and Nuvei documentation.</li>
+ <li>Devin Stockwell's dunning group messages of 9 and 13 Oct 2026. The release records of 17 and 30 Oct 2026 (Octopus pull requests 10201, 10462 and 10478). The email to NMI support of 28 Oct 2026.</li>
+ <li>The Customer Service guide "Subscription declines" of 30 Nov 2026 (PAYMT-403), from the production rules read on 30 Nov 2026. The rules workbook of 10 Nov 2026 (PAYMT-403).</li>
+ <li>The card vault count of 4 Nov 2026 (PAYMT-441). The network tokens project page and the guide "The Network Transaction ID and the network token", 28 Nov 2026 (PAYMT-197).</li>
+ <li>Written with the training-writing rules: one idea per sentence, short sentences. No money values. Built 30 Nov 2026.</li>
+</ul>
+</div>
+<style id="theme-toggle-style">/* theme-toggle-v2 */
+html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
+html.dark body { background: #ffffff; }
+html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
+#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
+  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
+  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#theme-toggle:hover { background: #eef3ff; }
+@media print { #theme-toggle { display: none; } }
+</style>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
+<script id="theme-toggle-script">
+(function () {
+  var root = document.documentElement, key = 'theme:' + location.pathname;
+  var btn = document.getElementById('theme-toggle');
+  function set(dark) {
+    root.classList.toggle('dark', dark);
+    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
+  }
+  try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !root.classList.contains('dark');
+      set(dark);
+      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>
