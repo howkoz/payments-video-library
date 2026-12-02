@@ -49,6 +49,17 @@ main.groups{display:block}.grp{margin:0 0 34px}.gh{font-size:22px;margin:0 0 4px
 .gs{color:var(--mute);margin:0 0 12px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
 .grid.tall{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 dialog.tall{width:min(440px,94vw)}dialog.tall video{max-height:82vh}
+/* Folding groups on the online page (Howard, 2 Dec 2026): every group opens folded; click its title or arrow to open */
+.gh{cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px}
+.gh .tog{border:1px solid var(--line);background:var(--card);color:var(--mute);width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;flex:none}
+.gh .tog:hover{border-color:var(--accent);color:var(--accent)}
+.gh .tog span{display:inline-block;transition:transform .15s}
+.grp:not(.shut) .gh .tog span{transform:rotate(90deg)}
+.grp.shut{margin:0 0 10px}
+.grp.shut > :not(.gh){display:none}
+.grp.shut .gh{margin:0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:19px}
+.xall{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+.xall:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:520px){header,main,.key{padding-left:16px;padding-right:16px}main,.grid,.grid.tall{grid-template-columns:1fr}}
 </style></head><body>
 <header>
@@ -920,5 +931,17 @@ v.addEventListener('timeupdate',()=>{const bs=[...ch.querySelectorAll('button')]
 document.addEventListener('click',e=>{const a=e.target.closest('[data-play]');if(!a)return;e.preventDefault();d.classList.toggle('tall',!!a.dataset.tall);v.src=a.dataset.play;setup(a.dataset.play);dt.textContent=a.dataset.title;d.showModal();v.play().catch(()=>{})});
 d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();ch.innerHTML=''});
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
+// Folding groups (2 Dec 2026): online page only, where the cards sit in groups. Each group opens folded.
+(function(){const grps=[...document.querySelectorAll('section.grp')];if(!grps.length)return;
+  const xa=document.createElement('button');xa.className='xall';xa.type='button';document.querySelector('.bar').insertBefore(xa,q);
+  function upd(){xa.textContent=grps.some(g=>g.classList.contains('shut'))?'Expand all':'Collapse all'}
+  function setShut(g,shut){g.classList.toggle('shut',shut);const b=g.querySelector('.tog');b.setAttribute('aria-expanded',String(!shut));b.title=shut?'Open this group':'Fold this group';upd()}
+  grps.forEach(g=>{const h=g.querySelector('.gh'),b=document.createElement('button');b.className='tog';b.type='button';b.innerHTML='<span>&#9654;</span>';h.insertBefore(b,h.firstChild);setShut(g,true);
+    h.addEventListener('click',()=>setShut(g,!g.classList.contains('shut')))});
+  xa.onclick=()=>{const open=grps.some(g=>g.classList.contains('shut'));grps.forEach(g=>setShut(g,!open))};
+  // a search opens the groups that have a match
+  function openMatches(){if(!q.value.trim())return;grps.forEach(g=>{if([...g.querySelectorAll('.card')].some(c=>c.style.display!=='none'))setShut(g,false)})}
+  q.addEventListener('input',openMatches);openMatches();
+})();
 </script>
 </body></html>
