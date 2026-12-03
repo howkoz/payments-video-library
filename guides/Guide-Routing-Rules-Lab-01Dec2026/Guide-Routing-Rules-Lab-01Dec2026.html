@@ -1,21 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Routing Rules Guide</title>
 <style>
-:root{--bg:#f3f5f8;--panel:#ffffff;--ink:#1f2937;--muted:#5f6b7d;--line:#d6dde6;--navy:#1F3864;--accent:#2f9e6a;--warn:#b7791f}
+:root{--page:#e4e8ee;--sheet:#f7f8fa;--card:#ffffff;--line:#dfe4eb;--line2:#eef1f5;--ink:#1f2937;--head:#0f172a;
+--muted:#64748b;--soft:#334155;--means:#1d4ed8;--unk-bg:#fff8e1;--unk-line:#f2c94c;--shadow:0 2px 10px rgba(0,0,0,.06);
+--good:#15803d;--bad:#b91c1c;--warn:#b45309;--info:#1d4ed8;--neutral:#64748b;--btn:#ffffff;--btn-ink:#1e3a8a}
+:root[data-theme="dark"]{--page:#1c2129;--sheet:#252b35;--card:#2e3642;--line:#3d4655;--line2:#363e4b;--ink:#e2e8f0;
+--head:#f1f5f9;--muted:#9aa7b8;--soft:#cbd5e1;--means:#60a5fa;--unk-bg:#3a3424;--unk-line:#a88a3a;
+--shadow:0 2px 14px rgba(0,0,0,.35);--good:#4ade80;--bad:#f87171;--warn:#fbbf24;--info:#60a5fa;--neutral:#a3b1c2;
+--btn:#2e3642;--btn-ink:#e2e8f0}
+body{background:var(--page);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+#op-theme{position:fixed;top:10px;right:12px;z-index:10;font:600 12px 'Segoe UI',Arial,sans-serif;padding:5px 12px;
+border-radius:8px;border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);cursor:pointer}
+@media print{#op-theme{display:none}}
+
+:root{--bg:var(--page);--panel:var(--card);--navy:#1F3864;--warnbg:#fff8e6;--th:#eef2f7;--figbg:#ffffff}
+:root[data-theme="dark"]{--navy:#93b4e8;--warnbg:var(--unk-bg);--th:var(--line2);--figbg:#ffffff}
+:root{--warn:#b7791f}:root[data-theme="dark"]{--warn:#fbbf24}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',Arial,sans-serif}
-main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+main{max-width:980px;margin:18px auto;padding:28px 28px 60px;background:var(--sheet);border-radius:14px;box-shadow:var(--shadow)}
 h1{font-size:30px;margin:0 0 6px;color:var(--navy)}h2{font-size:22px;margin:38px 0 10px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px}
 h3{font-size:17px;margin:22px 0 6px}.lede{color:var(--muted);margin:0 0 18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
-figure{margin:16px 0}figure img,figure svg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.card{background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+figure{margin:16px 0}figure img,figure svg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--figbg)}
 figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 ol.steps{padding-left:24px}ol.steps li{margin:5px 0}
-.warn{border-left:4px solid var(--warn);background:#fff8e6;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f7}
-.key{font-size:13px;color:var(--muted)}code{background:#eef2f7;border-radius:4px;padding:1px 5px}
+.warn{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--th)}
+.key{font-size:13px;color:var(--muted)}code{background:var(--th);border-radius:4px;padding:1px 5px}
+:root[data-theme="dark"] figure svg{filter:invert(.88) hue-rotate(180deg);border-color:var(--line)}:root[data-theme="dark"] figure img{border-color:var(--line)}
 </style></head>
-<body><main>
+<body><button id="op-theme" type="button" aria-label="Switch between light and dark">Dark</button><main>
 <h1>Routing rules in the orchestrator lab: a guide</h1>
 <p class="lede">How the lab decides where each payment goes, and how you create, test, replay and publish a routing rule. 1 December 2026. Test data only. No real money moves.</p>
 
@@ -156,35 +171,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <tr><td>Surcharges and version comparison in live traffic</td><td>Planned next.</td></tr>
 <tr><td>Global Payments</td><td>No statement on file, so no rate. Its payments are left out of a replay.</td></tr></table>
 <p class="key">Words used: BIN, bank identification number (the card prefix). 3-D Secure, the bank's check that the shopper is the card holder. Slice, the payments with the same ship state, source and card prefix. Rebill, a subscription payment the merchant starts.</p>
-</main><style id="theme-toggle-style">/* theme-toggle-v3 */
-html.dark { filter: invert(0.88) hue-rotate(180deg); background: #ffffff; }
-html.dark body { background: #ffffff; }
-html.dark img, html.dark video, html.dark picture { filter: invert(1) hue-rotate(180deg); }
-#theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 2147483000; padding: 6px 12px;
-  border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff; color: #1e3a8a;
-  font: 600 12px 'Segoe UI', Arial, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-#theme-toggle:hover { background: #eef3ff; }
-@media print { #theme-toggle { display: none; } }
-</style>
-<button id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>
-<script id="theme-toggle-script">
-(function () {
-  var root = document.documentElement, key = 'theme:' + location.pathname;
-  var btn = document.getElementById('theme-toggle');
-  function set(dark) {
-    root.classList.toggle('dark', dark);
-    if (btn) { btn.textContent = dark ? 'Light' : 'Dark'; }
-  }
-  var h = /theme=(dark|light)/.exec(location.hash || '');
-  if (h) { set(h[1] === 'dark'); try { localStorage.setItem(key, h[1]); } catch (e) {} }
-  else { try { set(localStorage.getItem(key) === 'dark'); } catch (e) { set(false); } }
-  if (btn) {
-    btn.addEventListener('click', function () {
-      var dark = !root.classList.contains('dark');
-      set(dark);
-      try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {}
-    });
-  }
-})();
-</script>
+</main><script>(function(){var r=document.documentElement,k='theme:'+location.pathname,b=document.getElementById('op-theme');
+function s(d){r.setAttribute('data-theme',d?'dark':'light');if(b){b.textContent=d?'Light':'Dark';}}
+var h=/theme=(dark|light)/.exec(location.hash||'');
+if(h){s(h[1]==='dark');try{localStorage.setItem(k,h[1]);}catch(e){}}else{try{s(localStorage.getItem(k)==='dark');}catch(e){s(false);}}
+if(b){b.addEventListener('click',function(){var d=r.getAttribute('data-theme')!=='dark';s(d);try{localStorage.setItem(k,d?'dark':'light');}catch(e){}});}
+})();</script>
 </body></html>
