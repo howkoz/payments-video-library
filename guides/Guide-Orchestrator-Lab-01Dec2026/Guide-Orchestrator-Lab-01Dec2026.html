@@ -85,7 +85,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <li>In the lab folder, run <code>py -I lab\lab_server.py</code>.</li>
 <li>Open <code>http://127.0.0.1:8811</code> in the browser on this computer.</li>
 </ol>
-<div class="warn">If the browser says "This site can't be reached", the lab server stopped. Start it again with step 1, or ask Claude to start it. The address works only on this computer.</div>
+<div class="warn">If the browser says "This site can't be reached", the lab server stopped. Start it again with step 1. The address works only on this computer.</div>
 <table><tr><th>Symptom</th><th>Do this</th></tr>
 <tr><td>"This site can't be reached"</td><td>Start the server (step 1).</td></tr>
 <tr><td>A change to the lab code does not show</td><td>Stop the server and start it again.</td></tr>
@@ -184,8 +184,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <h2>8. Chargebacks, chargeback alerts and refunds</h2>
 <p>The left menu has a <b>Disputes and refunds</b> group, straight after Orders. It starts folded, like Payment admin, to keep the menu short: click the heading to open it, and it opens itself when you are on one of its three pages. Its three pages show real rows, copied read only from the processors' own files and from the MidMetrics alert service. They are not lab payments, and the test-payment button does not change them. Each page works in all six looks, from Traffic lights to Workbook.</p>
 <table><tr><th>Page</th><th>What it holds</th></tr>
-<tr><td>Chargebacks</td><td>4,803 dispute lines from five processors: Worldpay, Nuvei US, Nuvei Canada, Braintree and Trust Payments, October 2024 to December 2026. A case can appear at more than one stage (first chargeback, representment, reversal), so these are dispute lines, not always distinct cases.</td></tr>
-<tr><td>Chargeback alerts</td><td>8,091 alert cases from MidMetrics: Ethoca and Verifi alerts and Visa Rapid Dispute Resolution (RDR) cases. 7,422 of 8,091 are resolved, which usually means the charge was refunded before it could become a chargeback. Visa RDR rows carry no currency in the export.</td></tr>
+<tr><td>Chargebacks</td><td>4,802 dispute lines from five processors: Worldpay, Nuvei US, Nuvei Canada, Braintree and Trust Payments, October 2024 to December 2026. A case can appear at more than one stage (first chargeback, representment, reversal), so these are dispute lines, not always distinct cases.</td></tr>
+<tr><td>Chargeback alerts</td><td>8,091 alert cases from MidMetrics: Ethoca and Verifi alerts and Visa Rapid Dispute Resolution (RDR) cases. 7,422 of 8,091 are resolved. Visa RDR rows carry no currency in the export.</td></tr>
 <tr><td>Refunds</td><td>44,063 refund lines from four processors: Worldpay, Nuvei US and Global Payments (both through the NMI gateway exports) and Trust Payments. The lab's own mock refunds stay on the Payments pages and in the Log.</td></tr></table>
 <ol class="steps">
 <li>Open <b>Refunds</b>, <b>Chargebacks</b> or <b>Chargeback alerts</b> in the left menu.</li>
@@ -233,7 +233,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <tr><td>Worldpay</td><td>cancelOrRefund</td><td>Yes, refund with the amount</td><td>refund with the amount. Worldpay confirms later with a REFUNDED notice.</td><td>orderCode</td></tr>
 <tr><td>Nuvei</td><td>voidTransaction, best case up to 24 hours after the sale</td><td>No</td><td>refundTransaction with the amount</td><td>relatedTransactionId</td></tr>
 <tr><td>Trust Payments</td><td>TRANSACTIONUPDATE to settle status 3</td><td>Yes, lower the amount to settle</td><td>REFUND, with no amount for a full refund</td><td>parenttransactionreference</td></tr></table>
-<p class="key">Not established: no vendor publishes a refund day limit. Trust's API reference needs a sign-in, so its exact cancel field is not confirmed from Trust's own page. Notes: 99-research\09-REFUNDS-FOUR-PROCESSORS-02Dec2026.md.</p>
+<p class="key">Not established: the refund day limit. No number of days was found in the vendor documents read. Trust's API reference needs a sign-in, so its exact cancel field is not confirmed from Trust's own page. Notes: 99-research\09-REFUNDS-FOUR-PROCESSORS-02Dec2026.md.</p>
 <figure><img src="img/19-refund-confirm.png" alt="The refund confirmation"><figcaption>Figure 14. The confirmation names the amount, the processor's call and the reference before anything runs.</figcaption></figure>
 
 <h2>10. Batch refund from a CSV file</h2>
@@ -267,7 +267,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <p>The Log is never cleared by the lab's Clear payments button. After a few months it holds a full history that can be analysed directly. Every field is described in <code>LOG-FORMAT.md</code>. To load fresh real examples, run <code>py -I lab\log_from_datadog.py</code>.</p>
 
 <h2>12. Reports</h2>
-<p>Reports is in the left menu under Records. It runs reports on the real payment log in the lab: 384,257 requests to a processor from 9 September to 1 December 2026. Refund reports use the lab's mock refunds.</p>
+<p>Reports is in the left menu under Records. It runs reports on the real payment log in the lab: 389,459 requests to a processor from 9 September to 2 December 2026. Refund reports use the lab's mock refunds.</p>
 <table><tr><th>Part</th><th>What it does</th></tr>
 <tr><td>Report library</td><td>6 ready-made reports: daily sales, daily declines, approval by processor by day, sales by processor, declines by account, refunds</td></tr>
 <tr><td>Create your own</td><td>Choose what to count (sales, all tries, declines or refunds) and group it by up to 3 things. Save it to My reports.</td></tr>
@@ -282,9 +282,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 </ol>
 <figure><img src="img/25-report-summary.png" alt="A report summary"><figcaption>Figure 17. Approval by processor, November 2026: 122,143 tries, 71,735 approved, 25,397 refused. Approval 73.9%.</figcaption></figure>
 <figure><img src="img/26-report-lines.png" alt="The lines behind one row"><figcaption>Figure 18. The lines behind one row: Worldpay on 1 November. Each line is one request to a processor.</figcaption></figure>
-<div class="warn">Email is a mock. A schedule or Send now puts the email and its CSV in the Outbox. Nothing leaves the computer. In the lab, a daily report covers the last day in the payment log, 1 December 2026.</div>
+<div class="warn">Email is a mock. A schedule or Send now puts the email and its CSV in the Outbox. Nothing leaves the computer. In the lab, a daily report covers the last day in the payment log, 2 December 2026, a part day.</div>
 <p>Approval and refusals count Worldpay, NMI and Nuvei only, because the lab reads their result words. Other processors' tries (for example Braintree's "SETTLING") are counted on their own as "result not read". So refusals in Reports match the Decline reasons page.</p>
-<p>Money is never added across currencies. Worldpay records amounts in minor units, so the lab converts them. 32,993 approved NMI payments have no currency or amount in the log: they count as payments, and their amount shows as not recorded. The lines of a row always add up to that row.</p>
+<p>Money is never added across currencies. Worldpay records amounts in minor units, so the lab converts them. 34,446 approved NMI payments have no currency or amount in the log: they count as payments, and their amount shows as not recorded. The lines of a row always add up to that row.</p>
 
 <h2>13. Routing lab</h2>
 <p>Routing lab replays every real payment chain of August 2026 through one rule: the cheapest processor that keeps approval. Approval comes from six months of history on the same ship state, source and card prefix. Fees come from each processor's contract rate for the card.</p>
@@ -314,7 +314,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <figure><img src="img/08-replay.png" alt="Replay of a month"><figcaption>Figure 22. Replay of Canada online, August 2026: expected fees CAD 50,949 to CAD 49,010, approvals 6,570 to 6,726.</figcaption></figure>
 
 <h2>15. Traffic routing, changes and approvals</h2>
-<p>Traffic routing shows where each payment goes, one table for each market. Each row is one rule: which payments, and where they go. A bar shows a split. Rules are checked top to bottom, and the first that fits decides. Where the Routing rules page decides lab payments, the card shows its version, for example <b>Routing rules v3</b>.</p>
+<p>Traffic routing shows where each payment goes, one table for each market and payment type. Each row is one rule: which payments, and where they go. A bar shows a split. Rules are checked top to bottom, and the first that fits decides. Where the Routing rules page decides lab payments, the card shows its version, for example <b>Routing rules v3</b>.</p>
 <figure><img src="img/27-traffic-routing.png" alt="Traffic routing"><figcaption>Figure 23. Traffic routing. Canada cards split 50% Worldpay and 50% Nuvei. Change a split is on the right.</figcaption></figure>
 <p>A change to a split needs approval. In the lab you choose who you are acting as, so you can play every part. Marcus Bell is a member. Priya Natarajan and Unicity Admin are admins.</p>
 <ol class="steps">
