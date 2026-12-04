@@ -33,22 +33,22 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 </style></head>
 <body><button id="op-theme" type="button" aria-label="Switch between light and dark">Dark</button><main>
 <h1>The orchestrator lab: a guide to the whole site</h1>
-<p class="lede">What the lab is, how it works underneath, and how to use every page. 1 December 2026, updated 2 December 2026 with the Log, refunds, the card library, dates, reports and approvals. Test data only. No real money moves.</p>
+<p class="lede">What the lab is, how it works underneath, and how to use every page. 1 December 2026, updated 2 December 2026 with the Log, refunds, the card library, dates, reports and approvals, and 4 December 2026 with chargebacks, chargeback alerts and refunds from the processors' files, dispute cards, movable cards and See-the-data windows on the Acme and Simplified views, and the six rate cards that now open the Traffic lights Overview. Test data only. No real money moves.</p>
 
-<div class="card"><b>In one minute.</b> The lab is our own copy of the orchestrator, on this computer only. It uses the developers' own tables and copies their rules from their code. It reads six months of real payment history and the processor statements. Scripted processors answer every payment, so nothing is charged. You use it to run test payments, replay a real month through a new routing rule, and build and publish routing rules. You can also refund a paid payment, refund many orders from a CSV file, and read every request and reply in the Log. Refunds are a mock-up: no processor is called. You are the only approver for now.</div>
+<div class="card"><b>In one minute.</b> The lab is our own copy of the orchestrator, on this computer only. It uses the developers' own tables and copies their rules from their code. It reads six months of real payment history and the processor statements. Scripted processors answer every payment, so nothing is charged. You use it to run test payments, replay a real month through a new routing rule, and build and publish routing rules. You can also refund a paid payment, refund many orders from a CSV file, and read every request and reply in the Log. Refunds are a mock-up: no processor is called. Since 4 December it also shows our real chargebacks, chargeback alerts and refunds, copied from the processors' own files. You are the only approver for now.</div>
 
 <div class="card toc"><b>Contents</b><br>
-1. What is on the site<br>2. How it works underneath<br>3. Start the site, and when it will not load<br>4. Overview<br>5. Run a test payment<br>6. The three hidden failures<br>7. Payments and Orders<br>8. Refund a payment<br>9. Batch refund from a CSV file<br>10. The Log<br>11. Routing lab<br>12. Routing rules<br>13. Traffic routing and the other portal pages<br>14. Refresh the data<br>15. What the lab is not</div>
+1. What is on the site<br>2. How it works underneath<br>3. Start the site, and when it will not load<br>4. Overview<br>5. Run a test payment<br>6. The three hidden failures<br>7. Payments and Orders<br>8. Chargebacks, chargeback alerts and refunds<br>9. Refund a payment<br>10. Batch refund from a CSV file<br>11. The Log<br>12. Reports<br>13. Routing lab<br>14. Routing rules<br>15. Traffic routing, changes and approvals<br>16. Refresh the data<br>17. What the lab is not</div>
 
 <h2>1. What is on the site</h2>
-<p>The site is the proposed portal design, filled with lab data. The lab adds its own pages and one button. Since 2 December it also adds a Refund button on paid payments, a Batch refund window, and the Log at the bottom of the left menu.</p>
-<figure><svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
-<rect width="940" height="330" fill="#ffffff"/>
-<rect x="20" y="20" width="200" height="290" rx="12" fill="#22324a"/>
+<p>The site is the proposed portal design, filled with lab data. The lab adds its own pages and one button. Since 2 December it also adds a Refund button on paid payments, a Batch refund window, and the Log at the bottom of the left menu. Since 4 December a Disputes and refunds group after Orders shows our real chargebacks, chargeback alerts and refunds.</p>
+<figure><svg viewBox="0 0 940 352" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<rect width="940" height="352" fill="#ffffff"/>
+<rect x="20" y="20" width="200" height="312" rx="12" fill="#22324a"/>
 <text x="40" y="52" font-size="15" font-weight="700" fill="#ffffff">Left menu</text>
-<g font-size="12.5" fill="#c5d0de"><text x="40" y="82">Overview</text><text x="40" y="104">Payments</text><text x="40" y="126">Orders</text><text x="40" y="148">Traffic routing</text></g>
-<g font-size="12.5" font-weight="700" fill="#8fd0bd"><text x="40" y="170">Routing rules (lab)</text><text x="40" y="192">Routing lab (lab)</text></g>
-<g font-size="12.5" fill="#c5d0de"><text x="40" y="214">Processor accounts, Payment form</text><text x="40" y="236">Webhooks, Changes and approvals</text><text x="40" y="258">Team and roles, Company</text><text x="40" y="280">Help and glossary</text></g>
+<g font-size="12.5" fill="#c5d0de"><text x="40" y="82">Overview</text><text x="40" y="104">Payments</text><text x="40" y="126">Orders</text></g>
+<g font-size="12.5" font-weight="700" fill="#8fd0bd"><text x="40" y="148">Disputes and refunds (lab)</text><text x="40" y="170">Routing rules (lab)</text><text x="40" y="192">Routing lab (lab)</text></g>
+<g font-size="12.5" fill="#c5d0de"><text x="40" y="214">Traffic routing</text><text x="40" y="236">Processor accounts, Payment form</text><text x="40" y="258">Webhooks, Changes and approvals</text><text x="40" y="280">Team and roles, Company</text><text x="40" y="302">Help and glossary</text></g>
 <rect x="250" y="20" width="320" height="86" rx="10" fill="#e8f1fb" stroke="#a9c3e6"/><text x="266" y="46" font-size="14" font-weight="700" fill="#1F3864">Overview, Payments, Orders</text><text x="266" y="68" font-size="12" fill="#1f2937">Fill from the lab's payments: every test</text><text x="266" y="86" font-size="12" fill="#1f2937">payment you run shows here.</text>
 <rect x="250" y="122" width="320" height="86" rx="10" fill="#eaf5ee" stroke="#9fcfb0"/><text x="266" y="148" font-size="14" font-weight="700" fill="#14532d">Routing rules (lab)</text><text x="266" y="170" font-size="12" fill="#1f2937">Build, test, replay and publish routing.</text><text x="266" y="188" font-size="12" fill="#1f2937">The published version decides test payments.</text>
 <rect x="250" y="224" width="320" height="86" rx="10" fill="#eaf5ee" stroke="#9fcfb0"/><text x="266" y="250" font-size="14" font-weight="700" fill="#14532d">Routing lab (lab)</text><text x="266" y="272" font-size="12" fill="#1f2937">The rate rule replayed on August 2026,</text><text x="266" y="290" font-size="12" fill="#1f2937">priced at each card's contract rate.</text>
@@ -92,7 +92,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <tr><td>On a phone-sized window there is no left menu</td><td>Click <b>Menu</b> at the top left.</td></tr></table>
 
 <h2>4. Overview</h2>
-<p>The Overview page shows the lab's payments in four looks: Traffic lights, Statement, Briefing and Workbook. The filters change every figure.</p>
+<p>The Overview page has six looks. A. Acme view and B. Simplified view read the real payment log. The other four, C. Traffic lights to F. Workbook, show the lab's payments. The filters change every figure.</p>
+<p>On A. Acme view, three cards at the end of the grid show refunds, chargebacks and chargeback alerts from the processors' own files, compared with the prior period of the same length. They follow the top-bar dates only: the processor and currency pickers do not apply, because those files name processors their own way. B. Simplified view shows the same three in a plain row called Money going back. Each card opens its page.</p>
+<p>Every card on these two looks is backed by the real data, and you can see it: click <b>See the data</b> on a card and a window opens with the figures behind it (day by day, by processor, by reason), with a button to the page that holds more. You can also move the cards: <b>Arrange cards</b> on the Acme view and <b>Move the cards</b> on the Simplified view let you drag them into your own order, kept in your browser only, with a button back to the standard layout. On these two looks the market picker means that market's currency in the payment log (United States is USD, Canada is CAD, United Kingdom is GBP), and the currency for amounts is picked in the top filter row. Refunds and chargebacks follow the market and currency too; alert cases carry no reliable currency, so only the dates narrow them.</p>
 <figure><img src="img/11-overview.png" alt="Overview, traffic lights, with lab payments"><figcaption>Figure 3. Overview with lab payments. The waiting note shows when a payment has no answer yet.</figcaption></figure>
 <table><tr><th>Outcome</th><th>What it means in the lab</th></tr>
 <tr><td>Paid</td><td>A processor approved the payment.</td></tr>
@@ -102,7 +104,15 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <tr><td>Checkout unfinished</td><td>The payment expired with no try.</td></tr></table>
 
 <h3>Add a card from the card library</h3>
-<p>The Spotlight row at the top holds the cards you watch most. You can add ready-made cards from the card library. You never write a formula. Each card has one formula, written and checked once, so every person sees the same number.</p>
+<p>The Spotlight row at the top holds the cards you watch most. From 4 December 2026 it starts with six rate cards in one row, so the main rates are the first thing anyone sees. The same six-card row also sits at the top of the Acme view and the Simplified view, so every look that has cards or charts starts with the same rates. All six are real data. The cards themselves show only the label, the number and an Open link, so the row stays quiet; the counts and the window behind each number are in this table, in the card library and behind See the data. The market, currency and provider pickers narrow every card (a market means its currency), with one exception: alert cases carry no reliable currency or processor, so the Alert rate card keeps the unfiltered pair.</p>
+<table><tr><th>Card</th><th>How it is counted</th></tr>
+<tr><td>Approval rate</td><td>Approved of approved plus refused, last 90 days of the payment log, on the processors the lab reads (Worldpay, NMI and Nuvei). The same counting as Reports.</td></tr>
+<tr><td>Retry approval rate</td><td>Payments that needed more than one try and were paid in the end, from the six-month chain model (March to August 2026).</td></tr>
+<tr><td>Refund rate</td><td>Refund lines divided by approved payments, both last 90 days.</td></tr>
+<tr><td>Chargeback rate</td><td>Dispute lines divided by approved payments, both last 90 days, the way the card schemes count their monthly ratios. Red from 0.9%: Visa calls that excessive.</td></tr>
+<tr><td>Alert rate</td><td>Alert cases divided by approved payments, both last 90 days.</td></tr>
+<tr><td>Processing rate</td><td>What processing costs us: each account's all-in fees divided by the money it processed, from that account's newest processor statement, per account (the Merchant Identifier, MID) and currency. For example WorldPay-JPY 3.71% and Nuvei-US 3.50%. Statement months under 10,000 in volume are left out, because their rates mislead. The currency and provider pickers narrow the accounts shown.</td></tr></table>
+<p>You can still swap any of them: add ready-made cards from the card library. You never write a formula. Each card has one formula, written and checked once, so every person sees the same number.</p>
 <ol>
 <li>On the Overview, click <b>+ Add a card</b>.</li>
 <li>Read the card's live number and its <b>How it is counted</b> line.</li>
@@ -120,7 +130,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <tr><td>Errors by account</td><td>Processor errors by the account that took the try.</td></tr>
 <tr><td>Way to pay</td><td>Card or wallet, as a share of paid payments.</td></tr>
 <tr><td>Processor reply time</td><td>95 in every 100 replies came faster than this. It uses the real examples in the Log, so market filters do not apply.</td></tr>
-<tr><td>Average payment</td><td>Average paid amount in each currency.</td></tr></table>
+<tr><td>Average payment</td><td>Average paid amount in each currency.</td></tr>
+<tr><td>Chargebacks</td><td>Dispute lines dated in the last 90 days, from the processors' own files. Real rows, not lab payments.</td></tr>
+<tr><td>Chargeback alerts</td><td>Alert cases opened in the last 90 days: Ethoca, Verifi and Visa Rapid Dispute Resolution (RDR).</td></tr>
+<tr><td>Refunds from the processors</td><td>Refund lines dated in the last 90 days, from the processors' own files.</td></tr>
+<tr><td>Approval rate, Retry approval rate, Refund rate, Chargeback rate, Alert rate, Processing rate</td><td>The six rate cards the Spotlight starts with (the table above). They live in the library too, so a removed one can be put back.</td></tr></table>
 <figure><img src="img/22-spotlight-library.png" alt="The Spotlight with two library cards"><figcaption>Figure 5. Two library cards in the Spotlight. Approval by processor: Worldpay 23 of 31, Nuvei 5 of 6, NMI 3 of 3, which adds up to 31 of 40.</figcaption></figure>
 <div class="warn">Your Spotlight layout is kept in your own browser only. Other people do not see your cards. If a card you need is not in the library, ask Payments. Each card is built once, then everyone can add it.</div>
 
@@ -167,7 +181,26 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <p>Payments lists every lab payment with its outcome, way to pay, number of tries and the last account tried. Click a row to open it. Orders groups payments by order number.</p>
 <figure><img src="img/15-payments.png" alt="The Payments page with lab payments"><figcaption>Figure 9. Payments. The outcome chips filter the list.</figcaption></figure>
 
-<h2>8. Refund a payment</h2>
+<h2>8. Chargebacks, chargeback alerts and refunds</h2>
+<p>The left menu has a <b>Disputes and refunds</b> group, straight after Orders. It starts folded, like Payment admin, to keep the menu short: click the heading to open it, and it opens itself when you are on one of its three pages. Its three pages show real rows, copied read only from the processors' own files and from the MidMetrics alert service. They are not lab payments, and the test-payment button does not change them. Each page works in all six looks, from Traffic lights to Workbook.</p>
+<table><tr><th>Page</th><th>What it holds</th></tr>
+<tr><td>Chargebacks</td><td>4,803 dispute lines from five processors: Worldpay, Nuvei US, Nuvei Canada, Braintree and Trust Payments, October 2024 to December 2026. A case can appear at more than one stage (first chargeback, representment, reversal), so these are dispute lines, not always distinct cases.</td></tr>
+<tr><td>Chargeback alerts</td><td>8,091 alert cases from MidMetrics: Ethoca and Verifi alerts and Visa Rapid Dispute Resolution (RDR) cases. 7,422 of 8,091 are resolved, which usually means the charge was refunded before it could become a chargeback. Visa RDR rows carry no currency in the export.</td></tr>
+<tr><td>Refunds</td><td>44,063 refund lines from four processors: Worldpay, Nuvei US and Global Payments (both through the NMI gateway exports) and Trust Payments. The lab's own mock refunds stay on the Payments pages and in the Log.</td></tr></table>
+<ol class="steps">
+<li>Open <b>Refunds</b>, <b>Chargebacks</b> or <b>Chargeback alerts</b> in the left menu.</li>
+<li>Filter with the dropdowns at the top. Every choice shows its own count, and the other dropdowns re-count. Chargebacks filters by processor, Merchant Identifier (MID), stage, reason code, currency and card. Chargeback alerts filters by family, provider, merchant, MID and status. Refunds filters by processor, status, currency and card.</li>
+<li>Read the months picture below the filters: one bar per month. It redraws with every filter and every date change.</li>
+<li>Search for a case, an order, a reason, the card's first digits (BIN) or its last four.</li>
+<li>Pick dates in the top bar to narrow the window. The counts, the money and the months picture all follow the dates.</li>
+<li>Click <b>Export CSV</b> to download what the filters show, up to 50,000 lines.</li>
+</ol>
+<figure><img src="img/33-chargebacks.png" alt="The Chargebacks page with its filters"><figcaption>Figure 10. Chargebacks: the months picture, the filters with their counts, and the newest lines first.</figcaption></figure>
+<p>The three pages also have cards in the card library (section 4), so anyone can put chargebacks, alerts or processor refunds in the Spotlight on the Overview. The Chargeback rate, Alert rate and Refund rate cards there divide these rows by approved payments, and A. Acme view and B. Simplified view carry their own three dispute cards.</p>
+<figure><img src="img/34-disputes-cards.png" alt="The three dispute cards in the card library"><figcaption>Figure 11. The three cards in the card library: 492 dispute lines, 531 alert cases and 3,847 refund lines in the last 90 days.</figcaption></figure>
+<div class="warn">A MID is the Merchant Identifier, the processor's account number for us. The pages read the lab's own copy of the rows, refreshed only when <code>link_disputes.py</code> is run (section 16), so the newest line can be a few days old.</div>
+
+<h2>9. Refund a payment</h2>
 <p>Every paid payment has a <b>Refund</b> button. It is on the Payments page, the Orders page and in a payment's details. The refund uses the reference already on that payment, so nobody types it again. This is a mock-up: no processor is called.</p>
 <figure><svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
 <rect width="940" height="210" fill="#ffffff"/>
@@ -183,7 +216,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <rect x="630" y="70" width="130" height="70" rx="10" fill="#fef2f2" stroke="#f87171"/><text x="695" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Confirm</text><text x="695" y="122" text-anchor="middle" font-size="12" fill="#4b5563">cannot be undone</text>
 <path d="M760 105 H795" stroke="#6b7280" stroke-width="2" marker-end="url(#ra)"/>
 <rect x="800" y="70" width="120" height="70" rx="10" fill="#ecfdf5" stroke="#10b981"/><text x="860" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Result</text><text x="860" y="122" text-anchor="middle" font-size="12" fill="#4b5563">and the Log</text>
-</svg><figcaption>Figure 10. A refund in four steps. Whether the payment has settled decides the call.</figcaption></figure>
+</svg><figcaption>Figure 12. A refund in four steps. Whether the payment has settled decides the call.</figcaption></figure>
 <ol class="steps">
 <li>Find the payment on <b>Payments</b>. Search by order number, for example 5678.</li>
 <li>Click <b>Refund</b> on its line.</li>
@@ -192,7 +225,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <li>Click <b>Continue</b>. Read the confirmation: the amount, the call the processor gets, and the reference.</li>
 <li>Click <b>Confirm refund</b>. The result shows the refund reference and the request and reply.</li>
 </ol>
-<figure><img src="img/18-refund-window.png" alt="The Refund window"><figcaption>Figure 11. The Refund window on a Worldpay payment. The reference comes from the payment line.</figcaption></figure>
+<figure><img src="img/18-refund-window.png" alt="The Refund window"><figcaption>Figure 13. The Refund window on a Worldpay payment. The reference comes from the payment line.</figcaption></figure>
 <div class="warn">If the payment has not settled yet, some processors cannot refund part of it. Partial is then greyed out. In the lab, click <b>Settle it now (lab)</b> to treat that payment as settled. Real payments settle when the processor's daily batch closes.</div>
 <p>Each processor has its own rules. The lab follows them, from each vendor's developer documents.</p>
 <table><tr><th>Processor</th><th>Full refund before settlement</th><th>Partial before settlement</th><th>After settlement</th><th>Reference used</th></tr>
@@ -201,9 +234,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <tr><td>Nuvei</td><td>voidTransaction, best case up to 24 hours after the sale</td><td>No</td><td>refundTransaction with the amount</td><td>relatedTransactionId</td></tr>
 <tr><td>Trust Payments</td><td>TRANSACTIONUPDATE to settle status 3</td><td>Yes, lower the amount to settle</td><td>REFUND, with no amount for a full refund</td><td>parenttransactionreference</td></tr></table>
 <p class="key">Not established: no vendor publishes a refund day limit. Trust's API reference needs a sign-in, so its exact cancel field is not confirmed from Trust's own page. Notes: 99-research\09-REFUNDS-FOUR-PROCESSORS-02Dec2026.md.</p>
-<figure><img src="img/19-refund-confirm.png" alt="The refund confirmation"><figcaption>Figure 12. The confirmation names the amount, the processor's call and the reference before anything runs.</figcaption></figure>
+<figure><img src="img/19-refund-confirm.png" alt="The refund confirmation"><figcaption>Figure 14. The confirmation names the amount, the processor's call and the reference before anything runs.</figcaption></figure>
 
-<h2>9. Batch refund from a CSV file</h2>
+<h2>10. Batch refund from a CSV file</h2>
 <p>Use a batch refund for duplicate orders or a fraud attack. Once you have the bad orders, you refund them all at once. Each order gets a full refund. This is a mock-up: no processor is called.</p>
 <ol class="steps">
 <li>Open <b>Payments</b> or <b>Orders</b> and click <b>Batch refund from a CSV</b>.</li>
@@ -214,10 +247,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <li>Click <b>Refund</b>. Read the result for each order: refunded, refund requested, failed or skipped, with the reason.</li>
 <li>Click <b>Download results CSV</b> to keep the outcome.</li>
 </ol>
-<figure><img src="img/20-batch-preview.png" alt="The batch refund preview"><figcaption>Figure 13. The preview. Two orders cannot be refunded: one is listed twice, and 5678 has no payment. Nothing runs until you tick the box.</figcaption></figure>
+<figure><img src="img/20-batch-preview.png" alt="The batch refund preview"><figcaption>Figure 15. The preview. Two orders cannot be refunded: one is listed twice, and 5678 has no payment. Nothing runs until you tick the box.</figcaption></figure>
 <div class="warn">An order listed twice is refunded once only. An order that is already refunded is skipped. Every refund and the batch itself go to the Log, with the batch number.</div>
 
-<h2>10. The Log</h2>
+<h2>11. The Log</h2>
 <p>The Log is the last item in the left menu. It keeps every payment action with the full request we send and the full reply we get back. Setup and settings changes are not in the Log.</p>
 <table><tr><th>Source</th><th>What it holds</th></tr>
 <tr><td>Lab payment</td><td>Every try the lab sends to a scripted processor, and every lookup for a lost answer</td></tr>
@@ -229,11 +262,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <li>Click an entry to see the request and the reply side by side.</li>
 <li>Click <b>Export JSON lines</b> or <b>Export CSV</b> to download what the filters show.</li>
 </ol>
-<figure><img src="img/21-log.png" alt="The Log with an entry open"><figcaption>Figure 14. The Log with one real NMI sale open. The name, address, card and passwords are masked.</figcaption></figure>
+<figure><img src="img/21-log.png" alt="The Log with an entry open"><figcaption>Figure 16. The Log with one real NMI sale open. The name, address, card and passwords are masked.</figcaption></figure>
 <div class="warn">The real examples are masked before they are loaded. Card numbers keep the last four digits only. The security code, expiry, name, address, email, phone, IP address and tokens are replaced. A final check drops any pair that still holds personal data. On 2 December, 3 of 643 pairs were dropped and 60 were loaded, 15 for each processor.</div>
 <p>The Log is never cleared by the lab's Clear payments button. After a few months it holds a full history that can be analysed directly. Every field is described in <code>LOG-FORMAT.md</code>. To load fresh real examples, run <code>py -I lab\log_from_datadog.py</code>.</p>
 
-<h2>11. Reports</h2>
+<h2>12. Reports</h2>
 <p>Reports is in the left menu under Records. It runs reports on the real payment log in the lab: 384,257 requests to a processor from 9 September to 1 December 2026. Refund reports use the lab's mock refunds.</p>
 <table><tr><th>Part</th><th>What it does</th></tr>
 <tr><td>Report library</td><td>6 ready-made reports: daily sales, daily declines, approval by processor by day, sales by processor, declines by account, refunds</td></tr>
@@ -247,25 +280,25 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <li>Click <b>Download CSV</b> for the summary, or <b>Download these lines</b> for the lines.</li>
 <li>To send it by email, click <b>Schedule email</b>. Choose daily or weekly, the time and the addresses.</li>
 </ol>
-<figure><img src="img/25-report-summary.png" alt="A report summary"><figcaption>Figure 15. Approval by processor, November 2026: 122,143 tries, 71,735 approved, 25,397 refused. Approval 73.9%.</figcaption></figure>
-<figure><img src="img/26-report-lines.png" alt="The lines behind one row"><figcaption>Figure 16. The lines behind one row: Worldpay on 1 November. Each line is one request to a processor.</figcaption></figure>
+<figure><img src="img/25-report-summary.png" alt="A report summary"><figcaption>Figure 17. Approval by processor, November 2026: 122,143 tries, 71,735 approved, 25,397 refused. Approval 73.9%.</figcaption></figure>
+<figure><img src="img/26-report-lines.png" alt="The lines behind one row"><figcaption>Figure 18. The lines behind one row: Worldpay on 1 November. Each line is one request to a processor.</figcaption></figure>
 <div class="warn">Email is a mock. A schedule or Send now puts the email and its CSV in the Outbox. Nothing leaves the computer. In the lab, a daily report covers the last day in the payment log, 1 December 2026.</div>
 <p>Approval and refusals count Worldpay, NMI and Nuvei only, because the lab reads their result words. Other processors' tries (for example Braintree's "SETTLING") are counted on their own as "result not read". So refusals in Reports match the Decline reasons page.</p>
 <p>Money is never added across currencies. Worldpay records amounts in minor units, so the lab converts them. 32,993 approved NMI payments have no currency or amount in the log: they count as payments, and their amount shows as not recorded. The lines of a row always add up to that row.</p>
 
-<h2>12. Routing lab</h2>
+<h2>13. Routing lab</h2>
 <p>Routing lab replays every real payment chain of August 2026 through one rule: the cheapest processor that keeps approval. Approval comes from six months of history on the same ship state, source and card prefix. Fees come from each processor's contract rate for the card.</p>
-<figure><img src="img/16-routing-lab.png" alt="Routing lab"><figcaption>Figure 17. Routing lab. United States online: fees USD 17,952 lower for the month. Canada online: CAD 5,485 lower. Approval does not drop.</figcaption></figure>
+<figure><img src="img/16-routing-lab.png" alt="Routing lab"><figcaption>Figure 19. Routing lab. United States online: fees USD 17,952 lower for the month. Canada online: CAD 5,485 lower. Approval does not drop.</figcaption></figure>
 <ol class="steps">
 <li>Open <b>Routing lab</b> in the left menu.</li>
 <li>Use <b>Price by</b> to switch between the contract rate for the card and one rate per processor.</li>
 <li>Use <b>Approval may drop by</b> to allow 0, 0.5, 1 or 2 points lower approval. Each change replays August in 5 to 10 seconds.</li>
 <li>Click <b>Evidence</b> to see where the saving comes from, card by card. Click <b>How the rule decides</b> and <b>Limits</b> for the method and what the replay cannot tell you.</li>
 </ol>
-<figure><img src="img/17-saving-by-card.png" alt="Where the saving comes from, by card"><figcaption>Figure 18. Where the saving comes from. Debit cards cost 1.24 to 1.54% on Worldpay and 3.77% on NMI.</figcaption></figure>
+<figure><img src="img/17-saving-by-card.png" alt="Where the saving comes from, by card"><figcaption>Figure 20. Where the saving comes from. Debit cards cost 1.24 to 1.54% on Worldpay and 3.77% on NMI.</figcaption></figure>
 <p>Limits includes a failover check. Only 49 of 281,412 NMI tries came after a Worldpay try on the same order. So the approval comparison is fair.</p>
 
-<h2>13. Routing rules</h2>
+<h2>14. Routing rules</h2>
 <p>Routing rules is where you build where payments go. The full guide to this page is <i>Guide-Routing-Rules-Lab-01Dec2026</i>. In short:</p>
 <ol class="steps">
 <li>Choose the market and the payment type.</li>
@@ -276,13 +309,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <li>On <b>Replay a month</b>, compare the draft with the live version on August 2026.</li>
 <li>On <b>Check and publish</b>, check the draft, write why, and publish.</li>
 </ol>
-<figure><img src="img/04-editor.png" alt="The rule editor"><figcaption>Figure 19. The rule editor. Conditions inside a group are joined by AND, and groups by OR. A rule sends to a priority list, a percentage split or a split between lists.</figcaption></figure>
+<figure><img src="img/04-editor.png" alt="The rule editor"><figcaption>Figure 21. The rule editor. Conditions inside a group are joined by AND, and groups by OR. A rule sends to a priority list, a percentage split or a split between lists.</figcaption></figure>
 <div class="warn">You are the only approver for now. Publish applies at once. Drafts are kept until you publish or discard them, even after a reload.</div>
-<figure><img src="img/08-replay.png" alt="Replay of a month"><figcaption>Figure 20. Replay of Canada online, August 2026: expected fees CAD 50,949 to CAD 49,010, approvals 6,570 to 6,726.</figcaption></figure>
+<figure><img src="img/08-replay.png" alt="Replay of a month"><figcaption>Figure 22. Replay of Canada online, August 2026: expected fees CAD 50,949 to CAD 49,010, approvals 6,570 to 6,726.</figcaption></figure>
 
-<h2>14. Traffic routing, changes and approvals</h2>
+<h2>15. Traffic routing, changes and approvals</h2>
 <p>Traffic routing shows where each payment goes, one table for each market. Each row is one rule: which payments, and where they go. A bar shows a split. Rules are checked top to bottom, and the first that fits decides. Where the Routing rules page decides lab payments, the card shows its version, for example <b>Routing rules v3</b>.</p>
-<figure><img src="img/27-traffic-routing.png" alt="Traffic routing"><figcaption>Figure 21. Traffic routing. Canada cards split 50% Worldpay and 50% Nuvei. Change a split is on the right.</figcaption></figure>
+<figure><img src="img/27-traffic-routing.png" alt="Traffic routing"><figcaption>Figure 23. Traffic routing. Canada cards split 50% Worldpay and 50% Nuvei. Change a split is on the right.</figcaption></figure>
 <p>A change to a split needs approval. In the lab you choose who you are acting as, so you can play every part. Marcus Bell is a member. Priya Natarajan and Unicity Admin are admins.</p>
 <ol class="steps">
 <li>On <b>Changes and approvals</b>, set <b>Acting as</b> to Marcus Bell.</li>
@@ -291,26 +324,27 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <li>Act as Unicity Admin and click <b>Approve</b>: 2 of 2, ready to apply.</li>
 <li>Click <b>Apply</b>. The lab's routing changes, and new test payments follow the new split.</li>
 </ol>
-<figure><img src="img/28-approvals.png" alt="A change at 1 of 2 approvals"><figcaption>Figure 22. A change at 1 of 2 approvals. Marcus asked, Priya approved, and one more admin must approve.</figcaption></figure>
+<figure><img src="img/28-approvals.png" alt="A change at 1 of 2 approvals"><figcaption>Figure 24. A change at 1 of 2 approvals. Marcus asked, Priya approved, and one more admin must approve.</figcaption></figure>
 <div class="warn">If an admin asks for a change, their own approval counts as the first. Nobody can approve the same change twice. A Live change to routing needs 2 admins. A Test change needs 1: untick <b>Count new requests as Live</b> to try that. These rules come from the developers' approvals document.</div>
 <p>Processor accounts, Payment form, Webhooks, Team and roles and Company show the portal design with the 23 November Test copy. They do not change lab payments.</p>
 
-<h2>15. Refresh the data</h2>
+<h2>16. Refresh the data</h2>
 <table><tr><th>Script (in lab)</th><th>What it does</th><th>When to run it</th></tr>
 <tr><td><code>link_payments.py</code></td><td>Copies history, rates, contract rate cards and the failover check from the payments database, read only.</td><td>After a new month of data is loaded</td></tr>
+<tr><td><code>link_disputes.py</code></td><td>Copies chargebacks, chargeback alerts and refunds from the payments database, read only.</td><td>Whenever fresher dispute rows are wanted</td></tr>
 <tr><td><code>replay.py</code></td><td>Reruns the Routing lab replay.</td><td>After link_payments.py</td></tr>
 <tr><td><code>seed.py</code></td><td>Rebuilds the lab database from nothing. The old file is archived.</td><td>Only to start again: run link_payments.py after it</td></tr>
 <tr><td><code>run_scenarios.py</code></td><td>Rebuilds the lab and runs one payment of each script.</td><td>Only to start again</td></tr></table>
 <div class="warn">seed.py and run_scenarios.py remove the history, the rate cards and every published Routing rules version from the lab. Run link_payments.py and replay.py after them.</div>
 
-<h2>16. What the lab is not</h2>
+<h2>17. What the lab is not</h2>
 <table><tr><th>Not</th><th>What it means</th></tr>
 <tr><td>A live system</td><td>No processor is called and no money moves. Every answer comes from a script.</td></tr>
 <tr><td>A refund tool</td><td>Refunds are a mock-up. The request is written in each processor's shape, but it is never sent.</td></tr>
 <tr><td>A forecast</td><td>Replay figures are expected values from history for one month.</td></tr>
 <tr><td>The developers' build</td><td>It copies their rules. Rebills, 3-D Secure challenges and the billing address check are simpler in the lab.</td></tr>
 <tr><td>Complete pricing</td><td>Global Payments has no statement, so no rate. Contract minimum volumes are not on file.</td></tr></table>
-<p class="key">Words used: BIN, bank identification number (the card prefix). Chain, the tries on the same card for the same amount within 48 hours, counted once. Slice, the payments with the same ship state, source and card prefix. Rebill, a subscription payment the merchant starts. 3-D Secure, the bank's check that the shopper is the card holder. Source: online (ecom), phone (moto) or rebill (rec). Settled, the processor's daily batch has passed the payment to the bank. Void, a cancel of the whole payment before it settles. CSV, comma-separated values (a simple spreadsheet file). JSON lines, one record per line in JavaScript Object Notation.</p>
+<p class="key">Words used: BIN, bank identification number (the card prefix). Chain, the tries on the same card for the same amount within 48 hours, counted once. Slice, the payments with the same ship state, source and card prefix. Rebill, a subscription payment the merchant starts. 3-D Secure, the bank's check that the shopper is the card holder. Source: online (ecom), phone (moto) or rebill (rec). Settled, the processor's daily batch has passed the payment to the bank. Void, a cancel of the whole payment before it settles. MID, merchant identifier, the processor's account number for us. RDR, Rapid Dispute Resolution, Visa's programme that refunds a disputed charge automatically before it becomes a chargeback. CSV, comma-separated values (a simple spreadsheet file). JSON lines, one record per line in JavaScript Object Notation.</p>
 </main><script>(function(){var r=document.documentElement,k='theme:'+location.pathname,b=document.getElementById('op-theme');
 function s(d){r.setAttribute('data-theme',d?'dark':'light');if(b){b.textContent=d?'Light':'Dark';}}
 var h=/theme=(dark|light)/.exec(location.hash||'');
