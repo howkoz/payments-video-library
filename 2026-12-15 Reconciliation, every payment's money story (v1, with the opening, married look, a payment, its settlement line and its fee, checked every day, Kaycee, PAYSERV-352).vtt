@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:11.949 --> 00:00:14.722
+Reconciliation, every payment's money story.
+
+00:00:18.809 --> 00:00:21.326
+Today, nobody can say each morning which
+
+00:00:21.412 --> 00:00:22.862
+of yesterday's payments the processor
+
+00:00:23.033 --> 00:00:23.886
+actually paid out.
+
+00:00:24.441 --> 00:00:27.001
+In October, one thousand five hundred and
+
+00:00:27.044 --> 00:00:29.049
+fifty-six Worldpay approvals had no
+
+00:00:29.134 --> 00:00:29.834
+settlement line.
+
+00:00:30.151 --> 00:00:31.985
+One thousand five hundred and forty were
+
+00:00:32.071 --> 00:00:34.161
+American Express, which never appears in
+
+00:00:34.204 --> 00:00:34.904
+this file.
+
+00:00:35.015 --> 00:00:37.276
+Sixteen were not, and nobody sees them
+
+00:00:37.319 --> 00:00:38.044
+unless someone asks.
+
+00:00:41.598 --> 00:00:43.134
+This is the plan, not yet built.
+
+00:00:43.816 --> 00:00:45.096
+It starts at the moment of approval.
+
+00:00:45.490 --> 00:00:46.471
+When a payment is approved,
+
+00:00:46.940 --> 00:00:48.604
+the Orchestrator will write down what
+
+00:00:48.647 --> 00:00:49.347
+should happen next:
+
+00:00:49.799 --> 00:00:50.993
+a settlement line is owed,
+
+00:00:51.292 --> 00:00:53.297
+for this amount, under the order code the
+
+00:00:53.340 --> 00:00:54.108
+processor was given.
+
+00:00:57.624 --> 00:01:00.013
+Every day, each processor's files will
+
+00:01:00.056 --> 00:01:00.633
+come in:
+
+00:01:00.653 --> 00:01:02.317
+transactions, settlements,
+
+00:01:02.701 --> 00:01:03.725
+fees and disputes.
+
+00:01:04.451 --> 00:01:06.115
+Every row will become a clean line.
+
+00:01:06.621 --> 00:01:08.285
+A broken row will be held back with
+
+00:01:08.328 --> 00:01:09.565
+its reason, never dropped,
+
+00:01:09.906 --> 00:01:11.912
+and a file that does not arrive will
+
+00:01:11.954 --> 00:01:12.654
+be flagged.
+
+00:01:15.897 --> 00:01:17.006
+Then the daily match.
+
+00:01:17.518 --> 00:01:19.353
+Each processor will have its own rule:
+
+00:01:19.822 --> 00:01:21.699
+which key to search, which fields must
+
+00:01:21.870 --> 00:01:23.833
+agree, how much difference is tolerated,
+
+00:01:24.174 --> 00:01:26.008
+and how many working days before a line
+
+00:01:26.094 --> 00:01:26.794
+is late.
+
+00:01:26.947 --> 00:01:28.910
+When everything agrees, the line is posted.
+
+00:01:32.043 --> 00:01:33.536
+One real order from Japan.
+
+00:01:34.048 --> 00:01:36.138
+Approved on the third of November for two
+
+00:01:36.224 --> 00:01:37.504
+hundred and twenty thousand yen.
+
+00:01:37.973 --> 00:01:40.277
+Six days later its settlement line arrived
+
+00:01:40.405 --> 00:01:41.105
+for the same amount:
+
+00:01:41.515 --> 00:01:42.215
+a clean match.
+
+00:01:42.624 --> 00:01:45.012
+Its fee line, seven thousand eight hundred
+
+00:01:45.141 --> 00:01:47.402
+and four yen, gives the payment its cost.
+
+00:01:51.007 --> 00:01:52.884
+What does not agree will become a case.
+
+00:01:53.482 --> 00:01:54.762
+Late is a timing case.
+
+00:01:55.231 --> 00:01:56.724
+Wrong is an integrity case.
+
+00:01:57.279 --> 00:01:59.071
+Each one will have an owner and an
+
+00:01:59.114 --> 00:02:01.417
+age, and every fix will be written down
+
+00:02:01.460 --> 00:02:02.160
+with a reason.
+
+00:02:02.399 --> 00:02:03.466
+Nothing is overwritten.
+
+00:02:06.685 --> 00:02:09.116
+For Finance, every payout batch will say
+
+00:02:09.159 --> 00:02:09.970
+what the bank should show.
+
+00:02:10.397 --> 00:02:12.530
+That Japan batch held sixty-two sales,
+
+00:02:12.914 --> 00:02:14.023
+each with its own fee line,
+
+00:02:14.493 --> 00:02:16.412
+so its expected deposit can be worked out
+
+00:02:16.498 --> 00:02:17.198
+line by line.
+
+00:02:17.516 --> 00:02:19.734
+Finance will match it and send back the
+
+00:02:19.777 --> 00:02:20.477
+bank reference.
+
+00:02:22.950 --> 00:02:23.650
+Reconciliation:
+
+00:02:24.358 --> 00:02:26.704
+expect every payment, check every file,
+
+00:02:27.131 --> 00:02:27.831
+every day.
+
+00:02:28.198 --> 00:02:29.136
+What matches will close.
+
+00:02:29.606 --> 00:02:31.712
+What does not match will have an owner.
+
