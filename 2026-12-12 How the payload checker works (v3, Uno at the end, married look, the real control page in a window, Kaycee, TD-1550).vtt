@@ -1,0 +1,185 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:02.170
+The payload checker, on one page.
+
+00:00:03.966 --> 00:00:05.716
+The payload checker reads what we send a
+
+00:00:05.736 --> 00:00:07.282
+payment processor, field by field,
+
+00:00:07.302 --> 00:00:08.394
+against written rules.
+
+00:00:08.414 --> 00:00:11.738
+Four hundred and thirty-nine rules,
+
+00:00:11.758 --> 00:00:13.541
+across seven processors.
+
+00:00:13.561 --> 00:00:15.193
+Now it runs from one page:
+
+00:00:15.213 --> 00:00:16.546
+pick, press, read.
+
+00:00:19.555 --> 00:00:21.024
+Step one is where to look.
+
+00:00:21.044 --> 00:00:22.170
+Pick the processor:
+
+00:00:22.190 --> 00:00:23.396
+all seven are here.
+
+00:00:23.416 --> 00:00:25.464
+Pick the country, or any country.
+
+00:00:25.484 --> 00:00:27.781
+Pick how far back, from one hour to
+
+00:00:27.801 --> 00:00:29.331
+fourteen days.
+
+00:00:29.351 --> 00:00:30.343
+And pick the result:
+
+00:00:30.363 --> 00:00:32.555
+approved, declined, or both.
+
+00:00:35.620 --> 00:00:37.285
+Step two is which payments.
+
+00:00:37.305 --> 00:00:39.899
+Plus and minus set how many of each kind:
+
+00:00:39.919 --> 00:00:41.567
+a one-time order from the shop,
+
+00:00:41.587 --> 00:00:43.441
+one from the portal, a rebill,
+
+00:00:43.461 --> 00:00:44.971
+or a subscription sign-up.
+
+00:00:44.991 --> 00:00:46.340
+Then press the one button.
+
+00:00:49.293 --> 00:00:51.533
+The page finds those real payments in the
+
+00:00:51.553 --> 00:00:52.613
+logs and checks them.
+
+00:00:52.633 --> 00:00:53.933
+The answer comes first.
+
+00:00:53.953 --> 00:00:55.953
+Then one row per payment:
+
+00:00:55.973 --> 00:00:58.233
+the order number, where it came from,
+
+00:00:58.253 --> 00:01:00.573
+whether the bank approved or declined it,
+
+00:01:00.593 --> 00:01:02.033
+and its errors and warnings.
+
+00:01:05.183 --> 00:01:06.250
+Looking for one order?
+
+00:01:06.270 --> 00:01:07.145
+Type its number.
+
+00:01:07.165 --> 00:01:09.659
+The page finds every call we sent for
+
+00:01:09.679 --> 00:01:11.724
+it in the last fourteen days,
+
+00:01:11.744 --> 00:01:13.013
+on any processor.
+
+00:01:13.033 --> 00:01:14.733
+This Nuvei order had three calls,
+
+00:01:14.753 --> 00:01:15.803
+and three errors.
+
+00:01:18.856 --> 00:01:20.716
+The full report opens by itself.
+
+00:01:20.736 --> 00:01:22.016
+The counts are on top.
+
+00:01:22.036 --> 00:01:24.536
+Each payment has a card that names its
+
+00:01:24.556 --> 00:01:26.516
+order, its result, the rule,
+
+00:01:26.536 --> 00:01:28.456
+the field, what was sent,
+
+00:01:28.476 --> 00:01:29.256
+and the source.
+
+00:01:29.276 --> 00:01:31.436
+A workbook holds the same rows.
+
+00:01:34.445 --> 00:01:36.087
+The second tab is what we check.
+
+00:01:36.107 --> 00:01:38.755
+Every rule is listed, with why it matters
+
+00:01:38.775 --> 00:01:39.570
+and its source.
+
+00:01:39.590 --> 00:01:41.898
+Filter by processor, country,
+
+00:01:41.918 --> 00:01:44.312
+currency or level, or search for a word.
+
+00:01:44.332 --> 00:01:48.219
+Worldpay in Mexico shows eighty-nine rules.
+
+00:01:48.239 --> 00:01:49.765
+Nothing outside this list is looked at.
+
+00:01:52.593 --> 00:01:53.627
+Two things to know.
+
+00:01:53.647 --> 00:01:56.591
+Worldpay answers in about ten seconds.
+
+00:01:56.611 --> 00:01:58.167
+The other six take about a minute,
+
+00:01:58.187 --> 00:02:00.040
+because the page reads their payments one
+
+00:02:00.060 --> 00:02:00.979
+by one.
+
+00:02:00.999 --> 00:02:02.009
+And it only reads:
+
+00:02:02.029 --> 00:02:03.293
+it never changes a payment.
+
+00:02:05.358 --> 00:02:06.518
+The payload checker:
+
+00:02:06.538 --> 00:02:08.258
+pick, press, read.
+
+00:02:08.278 --> 00:02:11.038
+Every rule on show, and nothing blocked,
+
+00:02:11.058 --> 00:02:12.598
+because it only reports.
+
